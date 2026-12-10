@@ -56,12 +56,12 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline
  .pierz-panel.pierz-map-only{display:none}
  .pierz-mobile-map-toggle{display:inline-flex;position:absolute;top:12px;left:12px;z-index:21;box-shadow:var(--pierz-shadow)}
  .pierz-panel .provider-row{min-height:96px;gap:10px;padding-inline:16px}
- .pierz-panel .provider-row .pierz-avatar{--avatar-size:50px; width:50px;height:50px}
+ .pierz-panel .provider-row .pierz-avatar{width:50px;height:50px}
  .pierz-header>div{padding-inline:16px}
  .pierz-section{padding:20px 16px}
  .pierz-section-title{font-size:16px}
  .pierz-explore-header{padding:16px}
- .pierz-footer{padding:16px!important}
+ .pierz-footer{padding:16px}
  .pierz-scroll{scrollbar-width:none}
  .pierz-chip{min-height:44px;padding-inline:10px}
  .pierz-map-zoom{top:12px;right:12px;bottom:auto}
