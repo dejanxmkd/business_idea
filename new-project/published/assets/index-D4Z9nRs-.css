@@ -86,3 +86,7 @@
 .pierz-status{font-size:var(--type-caption);line-height:1.4}
 @media(max-width:420px){.pierz-home-name{font-size:var(--type-body-sm)}.pierz-home-meta{font-size:var(--type-caption)}.pierz-home-card{gap:8px}.pierz-home-price>strong{font-size:var(--type-display-sm)}}
 @media(max-width:767px){.pierz-search .pierz-embedded-input{font-size:16px}.pierz-location{font-size:16px}}
+
+/* Compact Explore price typography. */
+.pierz-home-price>strong{font-size:18px;font-weight:600;line-height:1.25}
+@media(max-width:420px){.pierz-home-price>strong{font-size:16px}}
