@@ -18,12 +18,12 @@ export const styles = sortCx({
  },
  colors:{
  primary:{root:"bg-primary text-primary-foreground hover:bg-primary-hover data-[pressed]:bg-primary-hover disabled:bg-primary-disabled disabled:text-foreground"},
- secondary:{root:"border border-foreground bg-background text-foreground hover:bg-muted"},
+ secondary:{root:"border border-border bg-background text-foreground hover:bg-muted"},
  tertiary:{root:"text-foreground hover:bg-muted"},
  "link-color":{root:"text-foreground underline-offset-4 hover:underline"},
  "link-gray":{root:"text-muted-foreground underline-offset-4 hover:underline"},
  "primary-destructive":{root:"bg-destructive text-primary-foreground hover:opacity-90"},
- "secondary-destructive":{root:"border border-input bg-background text-destructive hover:bg-muted"},
+ "secondary-destructive":{root:"border border-border bg-background text-destructive hover:bg-muted"},
  "tertiary-destructive":{root:"text-destructive hover:bg-muted"},
  "link-destructive":{root:"text-destructive underline-offset-4 hover:underline"}
  }

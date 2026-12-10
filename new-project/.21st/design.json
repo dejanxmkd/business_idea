@@ -27,6 +27,10 @@
     {
       "name": "Washer overview refinement",
       "value": "Compact portrait and metadata, two icon-led facts, flat icon service pricing rows, concise drop-off/acceptance notes; Start order CTA with arrow opens configuration."
+    },
+    {
+      "name": "Soft interaction styling",
+      "value": "Borderless selectable rows with soft hover/selected backgrounds; semantic status pills; home icons with borderless chips; light secondary outlines; text-only Start order."
     }
   ]
 }

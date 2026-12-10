@@ -65,6 +65,10 @@
  --border:#dddddd; --hairline-soft:#ebebeb; --input:#c1c1c1; --ring:#222222;
  --destructive:#c13515; --success:#176346; --success-soft:#f7f7f7;
  --warning:#805200; --warning-soft:#f7f7f7;
+ --status-waiting-bg:#fff3dc; --status-waiting-text:#805200;
+ --status-active-bg:#edf4fa; --status-active-text:#315a79;
+ --status-success-bg:#e8f5ed; --status-success-text:#176346;
+ --status-ended-bg:#fceceb; --status-ended-text:#a12c27;
  --rating:#222222; --rating-fill:#222222;
  --inverse:#222222; --inverse-foreground:#ffffff; --disabled:#6a6a6a;
  --map-canvas:#f2f2f2; --scrollbar:#c1c1c1;

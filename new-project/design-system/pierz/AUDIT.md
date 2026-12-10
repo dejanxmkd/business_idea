@@ -56,3 +56,6 @@ User clarified Configure is an action, not a tab. Overview is the default profil
 
 ## Washer Overview polish
 User screenshot: reduce empty spacing and improve visual hierarchy. Neutral icons only where they help identify information, two-column availability, portrait grouped with location/rating, compact rates with right-aligned currency and unit, concise drop-off and lock notes. Friendly Start order label avoids technical Configure or premature booking confirmation. Preserved flow, all prices and acceptance rule. Source-level Unslop/UX Pro Max guidance consulted. Added overview smoke assertions; no manual visual review claimed.
+
+## Soft interaction pass
+User requested removal of internal option separators and CTA arrow, Airbnb-like status pills and icon category controls. All status types mapped to shared semantic tokens; reused same status renderer in list, detail, chat, timeline and updates. Secondary outline fixed at shared button source, not screen overrides. Kept list section boundaries and map markers. Both skill guidelines consulted, computed-style checks added. No manual visual inspection claimed.
