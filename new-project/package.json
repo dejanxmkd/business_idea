@@ -7,26 +7,13 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "setup:ui": "shadcn add",
     "setup:skills": "npx --yes --package ui-ux-pro-max-cli uipro init --ai universal && npx --yes skills add https://github.com/heydamir/unslop --skill unslop --agent codex --yes",
     "setup": "npm install"
   },
   "dependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "tailwindcss": "^4.0.0",
-    "@tailwindcss/vite": "^4.0.0",
-    "lucide-react": "latest",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "tailwind-merge": "^3.0.0",
-    "radix-ui": "^1.4.3",
-    "next-themes": "^0.4.6",
-    "sonner": "^2.0.0",
-    "tw-animate-css": "^1.3.0",
     "leaflet": "^1.9.4",
-    "react-aria-components": "^1.21.1",
-    "@fontsource-variable/inter": "^5.2.6",
     "@mui/material": "^7.3.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
@@ -40,7 +27,6 @@
     "@vitejs/plugin-react": "^4.3.0",
     "typescript": "^5.7.0",
     "vite": "^6.0.0",
-    "shadcn": "latest",
     "@types/leaflet": "^1.9.16"
   }
 }
