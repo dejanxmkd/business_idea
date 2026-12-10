@@ -1,9 +1,4 @@
-# PIERZ initial customer design direction
-
-User-approved structure takes precedence over generic skill suggestions: a persistent fullscreen map, separate floating left navigation, separate left washer drawer, and no new pages. The list alone scrolls. Search, city, service chips and four filters stay visible; heading compacts during scroll. On phones the same drawer becomes a bottom sheet above bottom navigation. The initial geography is Trójmiasto (All, Gdańsk, Sopot, Gdynia).
-
-Visual direction: practical, compact, Uber-inspired service marketplace. Neutral white surfaces, graphite text, restrained blue focus/selection, subtle green availability text, no decorative gradients. Square rounded avatar tiles; available capacity in kg is emphasized, not per-kg prices. Initials and demo records are placeholders. Controls use official shadcn primitives and Lucide icons.
-
-This first version is layout and browsing only; no order creation, payments, or chat yet. Chat must only become available after an order is created/accepted. No pickup/delivery. The map uses CARTO light tiles with OpenStreetMap attribution and demo markers.
-
-The four filter definitions (sort, capacity, availability, rating) and neutral palette are provisional implementation decisions. English and Polish UI strings are provided. UI/UX Pro Max and Unslop written guidelines were consulted, but their scripts and automated checks were not executed in this environment.
+# PIERZ — Customer visual system
+Customer-only. Trójmiasto. Floating navigation and persistent drawer on desktop; plain neutral workspace, no map API or map controls. Mobile uses full available space above five-item navigation.
+White surfaces, neutral-100 canvas, neutral-900 primary, neutral-600 secondary, neutral-500 metadata, amber rating stars, green/amber statuses. System sans-serif. 12px metadata, 14px body, 15–16px provider names, 18px screen title, 20–24px totals. 4px spacing scale, 20px drawer padding, 16px on small screens; 44px secondary controls, 48px primary buttons, 52px square avatars; 8px controls and 16px panels. Quiet shadows. Lucide and shadcn remain.
+No gradients, decorative effects, welcome headlines or new features. Sticky header/footer; content only scrolls. Preserve pricing, accepted-order-only messaging, order lifecycle and local demo state.

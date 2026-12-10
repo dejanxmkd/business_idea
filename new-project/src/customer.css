@@ -1,17 +1,27 @@
 html,body,#root{height:100%;margin:0;overflow:hidden}
 body{font-family:ui-sans-serif,system-ui,sans-serif}
 button{cursor:pointer}
-.pierz-marker{background:none!important;border:0!important}
-.pierz-marker span{display:grid;place-items:center;min-height:36px;border:1px solid #e5e5e5;background:white;border-radius:8px;font:600 13px/1 system-ui,sans-serif;color:#171717;box-shadow:0 2px 6px #0002;white-space:nowrap}
-.pierz-marker.is-active span,.pierz-marker:hover span{background:#171717;color:white;border-color:#171717}
-.pierz-map-pop{min-width:190px;font:13px/1.5 system-ui,sans-serif}
-.pierz-map-pop img{float:left;border-radius:8px;object-fit:cover;margin:0 10px 6px 0}
-.pierz-map-pop p{margin:4px 0!important;color:#525252}
-.pierz-map-pop button{clear:both;display:block;width:100%;margin-top:10px;padding:10px;background:#171717;color:white;border-radius:8px}
-.leaflet-container{font-family:inherit!important}
+button:disabled{cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #525252;outline-offset:2px}
+.pierz-panel,.pierz-nav{box-shadow:0 2px 12px rgb(0 0 0/.035)}
+.pierz-scroll{scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
+.nav-label{max-width:100%;white-space:normal;line-height:1.15;text-align:center}
+.service-chip-list{scrollbar-width:thin;scrollbar-color:#e5e5e5 transparent}
+.pierz-header [data-slot=select-trigger] svg{flex-shrink:0}
+.pierz-header [data-slot=input]{outline:none}
+.pierz-scroll [data-slot=slider]{min-height:44px}
+.pierz-scroll [data-slot=slider-thumb]{width:24px;height:24px}
+.pierz-scroll [data-slot=checkbox]{width:20px;height:20px}
+@media(min-width:768px) and (max-width:900px){.pierz-panel{width:400px}}
 @media(max-width:767px){
- .pierz-nav{inset:auto 0 0;height:calc(68px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);border-top:1px solid #e5e5e5;align-items:center}
- .pierz-panel{inset:18% 8px calc(76px + env(safe-area-inset-bottom));}
- .leaflet-bottom{bottom:68px!important}
+ .pierz-nav{inset:auto 0 0;height:calc(68px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);border-top:1px solid #e5e5e5;align-items:center;box-shadow:none}
+ .pierz-nav button{height:56px;font-size:10px;gap:4px}
+ .pierz-nav button svg{width:22px;height:22px}
+ .pierz-panel{inset:8px 8px calc(76px + env(safe-area-inset-bottom));border-radius:16px}
+ .pierz-panel .provider-row{padding-inline:16px;gap:8px}
+ .pierz-header>div,.pierz-footer{padding-inline:16px}
+ .pierz-panel .service-chip-list button{flex-shrink:0}
+ .pierz-scroll{scrollbar-width:none}
 }
+@media(max-width:389px){.pierz-nav button{font-size:9px}.pierz-panel .provider-row{padding-inline:12px}.pierz-header>div,.pierz-footer{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
