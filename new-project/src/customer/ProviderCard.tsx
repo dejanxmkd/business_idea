@@ -1,4 +1,4 @@
-import {Star} from "lucide-react"
+import {Star} from "@/material-icons"
 import {initialConfig,money,starting,type Provider,type MainService,type Lang} from "./model"
 
 // Shared, non-interactive content: the parent row or map marker owns navigation.
