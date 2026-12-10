@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
-import {Box,Button,IconButton,Paper,Popper,Stack,Divider,Card,CardContent,CardActions} from "../baseweb-ui"
+import {Box,Button,IconButton,Paper,Popper,Stack,Divider,Card,CardContent,CardActions} from "../shadcn-ui"
 import {Plus as Add,Minus as Remove} from "lucide-react"
 import {ProviderCard} from "./ProviderCard"
 import {money,starting,type Provider,type MainService,type Lang} from "./model"
