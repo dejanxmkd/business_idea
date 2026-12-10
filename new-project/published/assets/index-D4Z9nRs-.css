@@ -20,3 +20,11 @@
 .pierz-search>button svg{width:16px;height:16px}
 .pierz-search>button:hover{background:transparent}
 .pierz-location>svg:last-child{margin-left:4px}
+
+/* Published Pages release: preserve slider positioning and keyboard focus. */
+[data-slot=slider-track]>span:first-child{background:var(--surface-strong)}
+[data-slot=slider-track]>span:nth-child(2){background:var(--primary)}
+[data-slot=slider-thumb]{width:30px;height:22px;border-radius:9999px;border:1px solid var(--input);box-shadow:0 2px 5px rgb(0 0 0/.08);background:var(--background)}
+.service-chip-list .pierz-chip-label,.service-chip-list .pierz-chip[aria-pressed=true] .pierz-chip-label{font-weight:500}
+.pierz-search>button{display:flex;align-items:center;justify-content:center}
+.pierz-location>svg:last-child{margin-left:0;margin-right:0}
