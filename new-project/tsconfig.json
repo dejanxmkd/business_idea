@@ -17,7 +17,8 @@
       "@/*": [
         "./src/*"
       ]
-    }
+    },
+    "noImplicitAny": false
   },
   "include": [
     "src/main.tsx",
