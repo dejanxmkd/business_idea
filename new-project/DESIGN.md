@@ -1,0 +1,19 @@
+# PIERZ DESIGN.md — Customer experience
+
+## Authority and source
+PIERZ is a consumer laundry marketplace, not Airbnb. This design system adapts the interaction and visual principles of the community Airbnb reference in https://github.com/nexu-io/open-design/tree/main/design-systems/airbnb (DESIGN.md, tokens.css, USAGE.md, component manifest). It is not an official Airbnb system or a reproduction of Airbnb branding. Use this file, AGENTS.md, and the original UI/UX Pro Max and Unslop skills before editing UI.
+
+## Foundation
+One system sans-serif family. Ink #222222, white #fff, cloud #f7f7f7, secondary text #6a6a6a, hairline #e6e6e6, input boundary #b0b0b0, error #c13515. Primary actions remain near-black, never Airbnb coral. No gradients, large marketing headlines, decorative imagery, or extraneous cards. Semantic green/amber and gold ratings retain meaning. Tokens in src/index.css are the source of truth. Use 4px spacing scale, 16–24px content gutters, 8–12px control/photo corners, 20px shell and modal corners. Typography: 22px screen titles, 18px section titles, 16px names and principal controls, 14px body, 12px metadata. Use tabular price figures.
+
+## Shell
+64px floating icon-only rail without logo, accessible name and shadcn tooltip. Single 448px floating content panel, 16px edge margin, 16px rail gap. All nested screens remain in panel. Header and action footer fixed within panel; middle scrolls. Mobile fills available height above bottom navigation. Plain neutral canvas; no map API. Illustrative clickable price tags with shadcn HoverCard, synchronized with list/filters. No claim of GPS positions.
+
+## Shared controls
+Use official shadcn primitives and adapt their styles centrally. Button: 44px standard, 48px primary, dark fill / white text; outline secondary with visible border; ghost for contextual actions. Icon targets 44–48px. All controls need keyboard focus, disabled state and meaningful label. Input and select: white, 48px, 8–10px radius, visible neutral border; ink focus ring, error red and helper copy. Textarea same language. Chips: compact pill multi-select, pressed state exposed. Service/extras: full-width selectable button rows with check indicator and price. Softener: two mutually exclusive toggle buttons, no visible radio controls. Slider: one per order, 44px touch zone, 26px thumb. Dialog: 20px radius, concise title, description, explicit actions. Tooltip is informational; interactive content belongs in HoverCard.
+
+## Screen patterns
+Explore: matching search/location fields, wrap service chips, compact sorting/availability controls, result count and provider rows with square 64px image (52px mobile), name, rating, location, services, turnaround and price. Details: expanded provider header, compact header on scroll, grouped service, weight, preferences, extras and instructions. Sticky total and full-width Continue. Checkout: provider summary, itemized price, delivery/collection instructions (personal drop-off only). Orders: segmented Active/Past, compact rows and meaningful statuses. Order details: status first, provider, approved/revised pricing, chronological timeline and permitted sticky actions. Chat: conversation list, order-linked header, restrained bubbles, sticky composer and read-only terminal history. Updates: compact chronological rows. Profile: identity then settings, labeled form controls, language choices, validation and sticky Save. Review: five gold stars, optional text, sticky Submit.
+
+## Business and UX invariants
+Customer only; no provider/admin dashboards. No transport services. Chat only after accepted order. Existing local demo data, pricing, fixed extra weight brackets, order lifecycle and language preserved. No new business features. Respect reduced motion, keyboard navigation, focus visibility, responsive sizing and readable contrast. Do not call UI fully verified until build and browser checks finish.
