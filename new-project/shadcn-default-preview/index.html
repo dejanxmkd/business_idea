@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PIERZ</title>
+<style>#pierz-start{font:500 14px/1.5 system-ui,sans-serif;color:#6a6a6a;display:grid;place-items:center;min-height:100dvh;background:#f7f7f7;text-align:center;padding:24px;box-sizing:border-box}body{margin:0}#pierz-start a{color:#222;text-decoration:underline}</style>
+  <script type="module" crossorigin src="./assets/index-BQzfkRuR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DVnh6xkQ.css">
+</head>
+<body>
+<div id="root"><div id="pierz-start" role="status">Wczytywanie PIERZ…</div></div>
+<script>
+(function(){
+ var raw=document.querySelector('script[type="module"][src="/src/main.tsx"]');
+ if(raw && location.hostname.endsWith(".github.io")){
+  location.replace(new URL("./published/"+location.search+location.hash,location.href).href);
+  return;
+ }
+ function recover(){
+  var start=document.getElementById("pierz-start");
+  if(start){start.innerHTML='<div>Nie udało się wczytać aplikacji. <a href="">Odśwież stronę / Reload</a></div>';}
+ }
+ window.addEventListener("error",function(event){if(event.target&&event.target.tagName==="SCRIPT")recover();else if(event instanceof ErrorEvent)recover();},true);
+ setTimeout(recover,15000);
+})();
+</script>
+<noscript>PIERZ requires JavaScript.</noscript>
+</body></html>
