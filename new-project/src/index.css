@@ -1,5 +1,10 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "tw-animate-css";
+/* Compile only active PIERZ source; exclude archived kits, skill examples and published bundles. */
+@source "./App.tsx";
+@source "./main.tsx";
+@source "./customer";
+@source "./components/untitled";
 
 @custom-variant dark (&:is(.dark *));
 @theme inline {

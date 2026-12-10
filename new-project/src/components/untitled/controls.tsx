@@ -1,9 +1,8 @@
 import type {ComponentProps,ReactNode} from "react"
-import {Input as AriaInput, TextArea as AriaTextArea, Select as AriaSelect, SelectValue, Button as AriaButton, Popover, ListBox, ListBoxItem, Modal, ModalOverlay, Dialog, Heading, Text} from "react-aria-components"
+import {Input as AriaInput, TextArea as AriaTextArea, Select as AriaSelect, SelectValue, Button as AriaButton, Popover, ListBox, ListBoxItem} from "react-aria-components"
 import {ChevronDown,Check} from "lucide-react"
 import {Button as UntitledButton} from "./button"
 import {cx} from "./cx"
-import {Slider as UntitledSlider} from "./slider"
 
 type ButtonProps=Omit<ComponentProps<"button">,"onClick"> & {variant?:"default"|"outline"|"ghost"|"secondary"|"destructive"|"link";size?:"default"|"sm"|"lg"|"icon";onClick?:()=>void}
 export function Button({variant="default",size="default",className,children,disabled,onClick,onMouseEnter,onMouseLeave,onFocus,onBlur,...props}:ButtonProps){
@@ -24,14 +23,4 @@ export function SelectField({value,onChange,label,options,icon,className,trigger
    <ListBox className="max-h-64 overflow-auto outline-none" items={options}>{item=><ListBoxItem id={item.id} textValue={item.label} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md px-3 text-sm outline-none data-[focused]:bg-muted data-[selected]:font-semibold">{({isSelected})=><>{item.label}{isSelected&&<Check className="size-4"/>}</>}</ListBoxItem>}</ListBox>
   </Popover>
  </AriaSelect>
-}
-export function Slider({min,max,step,value,onValueChange,...props}:{min:number;max:number;step:number;value:number[];onValueChange:(v:number[])=>void;"aria-label":string}){
- return <UntitledSlider {...props} minValue={min} maxValue={max} step={step} value={value[0]} onChange={v=>onValueChange([Number(v)])} formatOptions={{maximumFractionDigits:1}} labelFormatter={v=>v+" kg"}/>
-}
-export function ConfirmDialog({open,onOpenChange,title,description,children}:{open:boolean;onOpenChange:(v:boolean)=>void;title?:string;description?:string;children:ReactNode}){
- return <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-[120] grid place-items-center bg-black/35 p-4">
-  <Modal className="w-full max-w-[400px] rounded-2xl border border-border bg-background p-6 shadow-xl outline-none">
-   <Dialog className="outline-none"><Heading slot="title" className="text-xl font-semibold tracking-tight">{title}</Heading><Text slot="description" className="mt-2 block text-sm leading-6 text-muted-foreground">{description}</Text><div className="mt-6">{children}</div></Dialog>
-  </Modal>
- </ModalOverlay>
 }

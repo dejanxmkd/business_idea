@@ -11,3 +11,5 @@ Source-level nine passes:
 9. Motion: restrained transitions and reduced-motion override; independent map chunk.
 CI validates build, joined search, city dropdown, fullscreen bounds, mobile toggle, customer navigation and acceptance chat gate. Visual screenshots produced by tests are not a substitute for human inspection.
 Unslop: Damir Sokolovsky, CC BY 4.0. Untitled UI upstream: MIT. 
+
+Performance follow-up: Tailwind sources explicitly limited to active customer files, excluding archived kits and generated bundles. Details slider and confirmation dialog lazy-loaded on demand. Map remains independent.
