@@ -1,26 +1,22 @@
 import type {ComponentProps,ReactNode} from "react"
-import {Input as AriaInput, TextArea as AriaTextArea, Select as AriaSelect, SelectValue, Button as AriaButton, Popover, ListBox, ListBoxItem} from "react-aria-components"
+import {useState,useRef} from "react"
+import {Button as MuiButton,ButtonBase,Chip,InputBase,Menu,MenuItem} from "@mui/material"
 import {ChevronDown,Check} from "lucide-react"
-import {Button as UntitledButton} from "./button"
 import {cx} from "./cx"
-
 type ButtonProps=Omit<ComponentProps<"button">,"onClick"> & {variant?:"default"|"outline"|"ghost"|"secondary"|"destructive"|"link";size?:"default"|"sm"|"lg"|"icon";onClick?:()=>void}
-export function Button({variant="default",size="default",className,children,disabled,onClick,onMouseEnter,onMouseLeave,onFocus,onBlur,...props}:ButtonProps){
- const color=variant==="default"?"primary":variant==="destructive"?"primary-destructive":variant==="ghost"?"tertiary":variant==="link"?"link-gray":"secondary"
- return <UntitledButton {...(props as unknown as Parameters<typeof UntitledButton>[0])} data-slot="button" data-variant={variant} data-size={size} color={color} size={size==="sm"?"sm":size==="lg"?"lg":"md"} isDisabled={disabled} onPress={onClick?()=>onClick():undefined} onHoverStart={onMouseEnter?()=>{(onMouseEnter as ()=>void)()}:undefined} onHoverEnd={onMouseLeave?()=>{(onMouseLeave as ()=>void)()}:undefined} onFocus={onFocus as unknown as Parameters<typeof UntitledButton>[0]["onFocus"]} onBlur={onBlur as unknown as Parameters<typeof UntitledButton>[0]["onBlur"]} className={cx(size==="icon"&&"size-11 rounded-full p-0",className)}>{children}</UntitledButton>
+export function Button({variant="default",size="default",className,children,disabled,onClick,...props}:ButtonProps){
+ const common={...props,disabled,onClick,className,"data-slot":"button","data-variant":variant,"data-size":size,disableRipple:true}
+ if(className?.split(" ").includes("pierz-chip"))return <ButtonBase {...common} component="button" className={className}><Chip component="span" label={children} sx={{height:"auto",background:"transparent","& .MuiChip-label":{p:0,overflow:"visible"}}}/></ButtonBase>
+ if(variant==="ghost"||size==="icon")return <ButtonBase {...common} component="button" className={cx(size==="icon"&&"size-11 rounded-full p-0",className)}>{children}</ButtonBase>
+ return <MuiButton {...common} variant={variant==="default"||variant==="destructive"?"contained":variant==="link"?"text":"outlined"} color={variant==="destructive"?"error":"primary"} size={size==="sm"?"small":size==="lg"?"large":"medium"}>{children}</MuiButton>
 }
 export function Input({className,appearance="default",...props}:ComponentProps<"input">&{appearance?:"default"|"embedded"}){
- return <AriaInput {...(props as ComponentProps<typeof AriaInput>)} data-slot="input" className={cx("w-full min-w-0 text-foreground outline-none placeholder:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive disabled:opacity-50",appearance==="embedded"?"pierz-embedded-input h-full bg-transparent p-0 text-sm":"h-14 rounded-sm border border-input bg-background px-3 text-base focus:border-field-focus focus:bg-subtle",className)}/>
+ const {ref,...rest}=props
+ return <InputBase inputRef={ref} inputProps={rest} className={cx("w-full min-w-0",appearance==="embedded"?"pierz-mui-embedded h-full":"h-14 rounded-sm border border-input bg-background",className)} sx={{fontSize:appearance==="embedded"?14:16,"& input":{padding:appearance==="embedded"?0:"12px",height:"auto",font:"inherit"}}}/>
 }
-export function Textarea({className,...props}:ComponentProps<"textarea">){
- return <AriaTextArea {...(props as ComponentProps<typeof AriaTextArea>)} data-slot="textarea" className={cx("min-h-24 w-full resize-y rounded-sm border border-input bg-background px-3 py-3 text-base outline-none placeholder:text-muted-foreground focus:border-field-focus focus:bg-subtle disabled:opacity-50",className)}/>
-}
+export function Textarea({className,...props}:ComponentProps<"textarea">){const {ref,...rest}=props;return <InputBase multiline inputRef={ref} inputProps={rest} className={cx("w-full rounded-sm border border-input bg-background px-3 py-3",className)} sx={{fontSize:16,"& textarea":{minHeight:96,resize:"vertical"}}}/>}
 type Option={id:string;label:string}
 export function SelectField({value,onChange,label,options,icon,className,triggerClassName,appearance="default"}:{value:string;onChange:(v:string)=>void;label:string;options:Option[];icon?:ReactNode;className?:string;triggerClassName?:string;appearance?:"default"|"joined"|"compact"}){
- return <AriaSelect aria-label={label} selectedKey={value} onSelectionChange={key=>{if(key!==null)onChange(String(key))}} className={cx("min-w-0",className)}>
-  <AriaButton data-slot="select-trigger" className={cx("flex h-12 w-full items-center gap-3 bg-background px-3.5 text-left text-sm font-medium outline-ring",appearance==="joined"?"pierz-location":appearance==="compact"?"pierz-sort-trigger":"rounded-sm border border-input focus-visible:outline-2 focus-visible:outline-offset-2",triggerClassName)}>{icon}<SelectValue className="min-w-0 flex-1 truncate"/><ChevronDown className="size-4 shrink-0 text-muted-foreground"/></AriaButton>
-  <Popover placement="bottom start" offset={6} className="z-[100] min-w-[var(--trigger-width)] rounded-md border border-border bg-background p-1 pierz-elevated">
-   <ListBox className="max-h-64 overflow-auto outline-none" items={options}>{item=><ListBoxItem id={item.id} textValue={item.label} className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-sm px-3 text-sm outline-none data-[focused]:bg-subtle data-[selected]:bg-selected data-[selected]:text-foreground data-[selected]:font-medium">{({isSelected})=><>{item.label}{isSelected&&<Check className="size-4"/>}</>}</ListBoxItem>}</ListBox>
-  </Popover>
- </AriaSelect>
+ const anchor=useRef<HTMLButtonElement>(null),[open,setOpen]=useState(false)
+ return <div className={cx("min-w-0",className)}><ButtonBase ref={anchor} onClick={()=>setOpen(true)} aria-label={label} aria-haspopup="listbox" aria-expanded={open} className={cx("flex h-12 w-full items-center gap-3 bg-background px-3.5 text-left text-sm font-medium",appearance==="joined"?"pierz-location":appearance==="compact"?"pierz-sort-trigger":"rounded-sm border border-input",triggerClassName)}>{icon}<span className="min-w-0 flex-1 truncate">{options.find(o=>o.id===value)?.label}</span><ChevronDown className="size-4 shrink-0 text-muted-foreground"/></ButtonBase><Menu anchorEl={anchor.current} open={open} onClose={()=>setOpen(false)} slotProps={{paper:{sx:{minWidth:anchor.current?.offsetWidth,maxHeight:256}},list:{role:"listbox","aria-label":label}}}>{options.map(o=><MenuItem key={o.id} role="option" aria-selected={o.id===value} selected={o.id===value} onClick={()=>{onChange(o.id);setOpen(false)}} sx={{minHeight:44,display:"flex",justifyContent:"space-between"}}>{o.label}{o.id===value&&<Check size={16}/>}</MenuItem>)}</Menu></div>
 }
