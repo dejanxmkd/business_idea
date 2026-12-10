@@ -1,4 +1,4 @@
-import {Avatar,Box,Stack,Typography,Rating,Divider} from "@mui/material"
+import {Avatar,Box,Stack,Typography,Rating,Divider} from "../baseweb-ui"
 import {type Provider,type Order,type Lang} from "./model"
 
 function ReviewRow({name,photo,rating,body,meta}:{name:string;photo?:string;rating:number;body:string;meta?:string}){
