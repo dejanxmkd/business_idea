@@ -20,7 +20,7 @@
     }
   },
   "include": [
-    "src",
+    "src/main.tsx",
     "vite.config.ts"
   ]
 }
