@@ -38,3 +38,6 @@ Supersedes Ocean Blue. Source tokens, type, radii, white surfaces, quiet neutral
 
 ## Washer listing reference refinement
 Shared ProviderCard for Explore and map preview. Unslop review: one visual focus (portrait), 12px gap, flat hairline, ink rating, neutral metadata, exact per-kg price, no invented included services. UI/UX Pro Max: large clickable row, keyboard focus preserved, responsive wrapping, reserved image dimensions and lazy loading. No added dependency or altered pricing, order, chat or filters.
+
+## Compact Explore filter polish
+Found inherited secondary Button outline and old pressed-state Rausch CSS. Replace with explicit ghost controls and neutral inner pills; remove old rules and mobile padding overrides. Search remains joined, 44px segments, flat border. Results and sort/24h share a row. New computed-style tests verify single category row, neutral state, no outline, header height, 44px targets, category/sort/time interactions. Prior card smoke failed on a fully transparent Tailwind shadow serialization; remove the row shadow declaration and explicitly set none. Both skill guidelines applied, no unrelated screen changes.

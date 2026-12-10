@@ -11,6 +11,10 @@
     {
       "name": "Washer listing layout",
       "value": "User screenshot reference: larger rectangular portrait left, name/rating upper right, location/turnaround/capacity, price and quoted service at bottom; flat list, responsive wraps"
+    },
+    {
+      "name": "Compact Explore controls",
+      "value": "44px joined search segments, text-only 30px chips within 44px targets, one combined results/sort/24h row; neutral colors and no borders on chips"
     }
   ]
 }
