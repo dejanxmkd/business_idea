@@ -47,3 +47,6 @@ Removed redundant photo/metadata from fixed header and scroll-dependent compact 
 
 ## Price tag cleanup
 Removed mixed Tailwind/CSS shadow, border and active state classes. Dedicated visual pill inside 44px hit target. Deterministic collision filtering uses original demo positions and active provider priority. No new dependency. Fixed prior profile Tabs TypeScript narrowing error in duplicated shell. New smoke checks hit size and non-overlap; both design skill guidelines consulted, no manual visual review claimed.
+
+## Clarified home service tags
+User meant All/Washing/Drying/Ironing, not map prices. Replace space-between with left-aligned natural sizing and 6px gaps. Thin outline, neutral selected treatment, 44px touch targets, unchanged multi-select and 24h control. Restore previous map appearance and remove unrelated marker test; retain profile-tab build fix. Source review using both skills; runtime checks in CI.

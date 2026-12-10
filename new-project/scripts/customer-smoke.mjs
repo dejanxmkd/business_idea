@@ -50,11 +50,14 @@ try {
   })
   assert.equal(colors.primary.toLowerCase(),"#e00b41")
   assert.equal(colors.nav,"rgb(242, 242, 242)")
-  assert.equal(colors.chip,"rgb(34, 34, 34)")
+  assert.equal(colors.chip,"rgb(242, 242, 242)")
   const headerHeight=await page.locator(".pierz-explore-header").evaluate(el=>el.getBoundingClientRect().height)
   assert(headerHeight<=228,"Explore filters too tall: "+headerHeight)
   const chipBoxes=await page.locator(".pierz-chip").evaluateAll(els=>els.map(el=>({top:el.getBoundingClientRect().top,border:getComputedStyle(el).borderTopWidth,color:getComputedStyle(el.querySelector(".pierz-chip-label")).color})))
   assert(chipBoxes.every(c=>c.top===chipBoxes[0].top&&c.border==="0px"&&c.color!=="rgb(224, 11, 65)"),"Filter row wraps or inherits outline/Rausch")
+  const gap=await page.locator(".pierz-chip").evaluateAll(els=>els.slice(1).map((el,i)=>el.getBoundingClientRect().left-els[i].getBoundingClientRect().right))
+  assert(gap.every(g=>Math.abs(g-6)<1),"Service tags must have consistent 6px spacing")
+  assert.equal(await page.locator(".pierz-chip[aria-pressed=true] .pierz-chip-label").evaluate(el=>getComputedStyle(el).borderTopColor),"rgb(34, 34, 34)")
   await page.locator(".pierz-chip").nth(1).click()
   assert.equal(await page.locator(".pierz-chip").nth(1).getAttribute("aria-pressed"),"true")
   await page.locator(".pierz-chip").first().click()
@@ -79,12 +82,6 @@ try {
    return {ok:p.width>=60&&p.height>=88&&n.left>p.right&&v.right<=r.right+1&&v.bottom<=r.bottom+1&&row.scrollWidth<=row.clientWidth+1,price:price.textContent}
   }))
   assert(cards.length>0&&cards.every(c=>c.ok&&c.price.includes("/kg")),"Washer row geometry or price")
-  if(width>=768){
-   await page.locator(".pierz-price-marker").first().waitFor()
-   const markers=await page.locator(".pierz-price-marker").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect(),pill=el.querySelector(".pierz-price-pill").getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,pill:pill.height}}))
-   assert(markers.every(m=>m.h>=44&&m.pill<=32),"Map marker hit area or visual height")
-   assert(markers.every((m,i)=>markers.every((n,j)=>i===j||m.x+m.w<=n.x||n.x+n.w<=m.x||m.y+m.h<=n.y||n.y+n.h<=m.y)),"Overlapping price tags")
-  }
   await check("explore")
   await page.locator(".provider-row").first().click()
   await page.getByRole("button",{name:"Dalej",exact:true}).waitFor()

@@ -19,6 +19,10 @@
     {
       "name": "Washer profile tabs",
       "value": "Google Maps-inspired compact back chevron + name, classic Overview / Configure / Reviews tabs, configure default, preserve local config across tabs"
+    },
+    {
+      "name": "Service tag refinement",
+      "value": "Left-aligned natural-width category chips, fixed 6px gap, 32px visual pill, 44px target, light outline, subtle selected fill + ink border. Previous map-tag change reverted as not requested."
     }
   ]
 }

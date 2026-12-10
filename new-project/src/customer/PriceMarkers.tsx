@@ -5,12 +5,12 @@ import {Plus,Minus} from "lucide-react"
 import {ProviderCard} from "./ProviderCard"
 import {Button} from "@/components/untitled/controls"
 import {HoverCard} from "radix-ui"
-import {starting,type Provider,type MainService,type Lang} from "./model"
+import {money,starting,type Provider,type MainService,type Lang} from "./model"
 
 type Props={mobileMap:boolean;city:string;providers:Provider[];chosen:MainService[];lang:Lang;active:number|null;onSelect:(p:Provider)=>void;onHover:(id:number|null)=>void}
 export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSelect,onHover}:Props){
  const tr=(pl:string,en:string)=>lang==="pl"?pl:en
- const sorted=[...providers].sort((a,b)=>Number(b.id===active)-Number(a.id===active)||a.id-b.id)
+ const sorted=[...providers].sort((a,b)=>a.id-b.id)
  const canvas=useRef<HTMLDivElement>(null)
  const map=useRef<L.Map|null>(null)
  const [view,setView]=useState(0)
@@ -43,27 +43,15 @@ export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSele
   return map.current?.latLngToContainerPoint([lat,lng])
  }
  void view
- // Keep tags at their true demo coordinates. Defer crowded prices until zoom,
- // with the active provider always taking priority over nearby labels.
- const occupied:{x:number;y:number}[]=[]
- const visible=sorted.flatMap(p=>{
-  const pos=point(p),el=canvas.current
-  if(!pos||!el||(!desktop&&!mobileMap))return []
-  const left=desktop?(el.clientWidth<=900?496:528):0
-  if(pos.x<left+44||pos.x>el.clientWidth-44||pos.y<(desktop?26:76)||pos.y>el.clientHeight-(desktop?32:110))return []
-  if(occupied.some(q=>Math.abs(q.x-pos.x)<88&&Math.abs(q.y-pos.y)<48))return []
-  // Avoid the floating zoom controls.
-  if(pos.x>el.clientWidth-84&&(desktop?pos.y>el.clientHeight-154:pos.y<128))return []
-  occupied.push(pos)
-  return [{p,pos}]
- })
  return <section className={"pierz-price-workspace "+(mobileMap?"pierz-map-expanded":"")} aria-label={tr("Ceny usługodawców – widok demonstracyjny","Provider prices – demonstration view")}>
   <div ref={canvas} className="pierz-map-tiles"/>
-  <div className="pierz-map-marker-layer">{visible.map(({p,pos})=>{
-   const price=new Intl.NumberFormat(lang==="pl"?"pl-PL":"en-PL",{minimumFractionDigits:2,maximumFractionDigits:2}).format(starting(p,chosen)/100)+" zł"
+  <div className="pierz-map-marker-layer">{(desktop||mobileMap)&&sorted.map(p=>{
+   const price=money(starting(p,chosen),lang)
    const selected=active===p.id
+   const pos=point(p)
+   if(!pos||!canvas.current||pos.x<(desktop?(canvas.current.clientWidth<=900?530:562):45)||pos.y<40||pos.x>canvas.current.clientWidth-45||pos.y>canvas.current.clientHeight-(desktop?30:110))return null
    return <div key={p.id} className="pierz-map-anchor" style={{left:pos.x,top:pos.y,zIndex:selected?2:1}}><HoverCard.Root openDelay={120} closeDelay={180}>
-    <HoverCard.Trigger asChild><button type="button" className="pierz-price-marker" data-active={selected?"true":"false"} aria-label={p.name+" · "+price+"/kg"} onMouseEnter={()=>onHover(p.id)} onMouseLeave={()=>onHover(null)} onFocus={()=>onHover(p.id)} onBlur={()=>onHover(null)} onClick={()=>onSelect(p)}><span className="pierz-price-pill">{price}</span></button></HoverCard.Trigger>
+    <HoverCard.Trigger asChild><button type="button" className={"pierz-price-marker inline-flex h-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold tabular-nums shadow-sm "+(selected?"border-foreground bg-foreground text-primary-foreground hover:bg-foreground":"border-border bg-background text-foreground hover:border-foreground")} aria-label={p.name+" · "+price} onMouseEnter={()=>onHover(p.id)} onMouseLeave={()=>onHover(null)} onFocus={()=>onHover(p.id)} onBlur={()=>onHover(null)} onClick={()=>onSelect(p)}>{price}</button></HoverCard.Trigger>
     <HoverCard.Portal><HoverCard.Content side="top" sideOffset={10} collisionPadding={16} className="z-[100] w-80 max-w-[calc(100vw-32px)] rounded-md border border-border bg-background p-3 pierz-elevated outline-none" onMouseEnter={()=>onHover(p.id)} onMouseLeave={()=>onHover(null)}>
      <ProviderCard provider={p} chosen={chosen} lang={lang} compact/>
      <Button className="mt-3 h-12 w-full" onClick={()=>onSelect(p)}>{tr("Wybierz","Select provider")}</Button>
