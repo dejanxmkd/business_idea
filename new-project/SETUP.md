@@ -1,18 +1,19 @@
-# PIERZ setup
+# Setup
 
-From this directory, using Node.js and Python 3:
+Run from new-project:
 
 ```sh
 npm install
-npm run setup
 npm run dev
+npm run build
 ```
 
-The setup initializes official shadcn/ui with Tailwind v4 and adds the common UI primitives. Run setup:ui only once on an uninitialized project. The skills command installs UI/UX Pro Max and Unslop into the project for agent use. Review and commit the generated files and lockfile.
+shadcn UI source components are committed under src/components/ui, with components.json, shared class utility and neutral theme tokens. Add future components using `npx shadcn@latest add <component>`.
 
-Upstream:
-- https://ui.shadcn.com/docs/installation/vite
-- https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
-- https://github.com/heydamir/unslop
+Original skill instructions, core scripts and project-relevant data are committed in .agents/skills. For a complete upstream installation or refresh, consult the official sources:
 
-Initial configuration is committed; package installation and build have not yet been executed because the editing environment cannot reach npm.
+- https://github.com/heydamir/unslop (CC BY 4.0)
+- https://github.com/nextlevelbuilder/ui-ux-pro-max-skill (MIT)
+- https://ui.shadcn.com/docs/installation/vite (MIT)
+
+Network/DNS access to npm and direct GitHub cloning is blocked in the editing runtime. Dependency installation, script execution and build remain unverified. Some auxiliary skill images, tests and datasets are not included.

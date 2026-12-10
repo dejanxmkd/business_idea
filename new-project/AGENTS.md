@@ -1,8 +1,7 @@
-# PIERZ — development instructions
+# PIERZ — development rules
 
-- Build with React, TypeScript, Tailwind CSS and official shadcn/ui components. Use shared semantic theme tokens and Lucide icons.
-- Before UI design, consult the installed UI/UX Pro Max skill. After implementation, consult Unslop to remove generic AI-looking patterns and review hierarchy, typography, spacing, accessibility and responsive behavior.
-- Do not claim a skill was run if its files are unavailable. Install the upstream skills with `npm run setup:skills`.
-- Favor a clean, practical, mobile-first marketplace experience with consistent components and clear customer/washer workflows.
-- Implement only requested features. Do not invent business rules or change unrelated existing UI.
-- All work for this project stays in this directory.
+Before every UI task, read README.md and both upstream skill instructions in .agents/skills/ui-ux-pro-max/SKILL.md and .agents/skills/unslop/SKILL.md. Follow their applicable references; do not claim scripts were run if they were not. Use UI/UX Pro Max before design, official shadcn/ui primitives from src/components/ui for implementation, and Unslop for the final review. Inspect upstream scripts before execution.
+
+Build mobile-first with React, TypeScript, Tailwind CSS, shadcn/ui and Lucide. Use semantic theme tokens, consistent typography and spacing, keyboard accessibility and responsive layouts. Preserve approved design and business rules. Implement only requested features.
+
+Skill files are vendored for project use. Some upstream auxiliary datasets, tests and image assets are not yet copied; consult their original repositories if needed. No dependency installation or build has been verified.
