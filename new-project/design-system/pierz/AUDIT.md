@@ -32,3 +32,6 @@ Source review found no gradient, fake badge, decorative emoji or active archived
 
 ## Minimal list refinement
 User explicitly rejected card styling. Preserve product and structure. Unslop: eliminate boxed selections and filled status pills, reduce avatar size, align pricing and metadata, remove redundant shadows, simplify tabs, retain one divider and one accent. Preserve full map, compound search, controls, touch targets, and customer rules. Browser smoke adds flat-row style checks.
+
+## Uploaded Airbnb DESIGN.md implementation
+Supersedes Ocean Blue. Source tokens, type, radii, white surfaces, quiet neutral selections and black stars replace prior palette globally. Keep flat provider/service/order lists, existing layout and interaction primitives. Deep Rausch CTA and ink disabled label are contrast adaptations, 48px joined search segments are deliberate layout preservation. Source leaves map appearance, hover/loading and full error states unspecified; retain current behavior. No Cereal redistribution, no travel-specific features. Both skills consulted; CI runs UX Pro Max and browser checks; visual inspection not inferred from screenshot generation.

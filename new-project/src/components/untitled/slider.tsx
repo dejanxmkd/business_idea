@@ -43,7 +43,7 @@ export const Slider = ({ labelPosition = "default", minValue = 0, maxValue = 100
                         <>
                             <span className="absolute top-1/2 h-2 w-full -translate-y-1/2 rounded-full bg-muted" />
                             <span
-                                className="absolute top-1/2 h-2 w-full -translate-y-1/2 rounded-full bg-primary"
+                                className="absolute top-1/2 h-2 w-full -translate-y-1/2 rounded-full bg-foreground"
                                 style={{
                                     left: `${left * 100}%`,
                                     width: `${width * 100}%`,
@@ -58,7 +58,7 @@ export const Slider = ({ labelPosition = "default", minValue = 0, maxValue = 100
                                         index={index}
                                         className={({ isFocusVisible, isDragging }) =>
                                             cx(
-                                                "top-1/2 box-border size-[26px] cursor-grab rounded-full bg-background shadow-sm ring-1 ring-input ring-inset",
+                                                "top-1/2 box-border size-[26px] cursor-grab rounded-full bg-background ring-1 ring-foreground ring-inset",
                                                 isFocusVisible && "outline-2 outline-offset-2 outline-ring",
                                                 isDragging && "cursor-grabbing",
                                             )

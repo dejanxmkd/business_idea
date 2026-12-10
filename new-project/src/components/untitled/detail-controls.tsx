@@ -5,9 +5,9 @@ export function Slider({min,max,step,value,onValueChange,...props}:{min:number;m
  return <UntitledSlider {...props} minValue={min} maxValue={max} step={step} value={value[0]} onChange={v=>onValueChange([Number(v)])} formatOptions={{maximumFractionDigits:1}} labelFormatter={v=>v+" kg"}/>
 }
 export function ConfirmDialog({open,onOpenChange,title,description,children}:{open:boolean;onOpenChange:(v:boolean)=>void;title?:string;description?:string;children:ReactNode}){
- return <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-[120] grid place-items-center bg-black/35 p-4">
-  <Modal className="w-full max-w-[400px] max-h-[calc(100dvh-32px)] overflow-y-auto rounded-2xl border border-border bg-background p-6 shadow-xl outline-none">
-   <Dialog className="outline-none"><Heading slot="title" className="text-xl font-semibold tracking-tight">{title}</Heading><Text slot="description" className="mt-2 block text-sm leading-6 text-muted-foreground">{description}</Text><div className="mt-6">{children}</div></Dialog>
+ return <ModalOverlay isOpen={open} onOpenChange={onOpenChange} isDismissable className="fixed inset-0 z-[120] grid place-items-center bg-black/50 p-4">
+  <Modal className="w-full max-w-[400px] max-h-[calc(100dvh-32px)] overflow-y-auto rounded-md border border-border bg-background p-6 pierz-elevated outline-none">
+   <Dialog className="outline-none"><Heading slot="title" className="text-[22px] font-medium tracking-tight">{title}</Heading><Text slot="description" className="mt-2 block text-sm leading-6 text-muted-foreground">{description}</Text><div className="mt-6">{children}</div></Dialog>
   </Modal>
  </ModalOverlay>
 }

@@ -1,12 +1,12 @@
 {
   "decisions": [
     {
-      "name": "PIERZ customer direction",
-      "value": "Untitled UI React, Uber-style neutral, Inter, fullscreen map, joined vertical search/location"
+      "name": "PIERZ layout",
+      "value": "Full-screen map, floating nav and panel, vertically joined search/location, flat lists"
     },
     {
-      "name": "PIERZ color scheme",
-      "value": "Ocean Blue #126B82 with white, ink #172C36 and selected #E7F4F7; centralized semantic tokens, no dark mode or color overrides"
+      "name": "PIERZ visual system",
+      "value": "User-provided Airbnb alpha DESIGN.md 2026-05-12; Rausch #ff385c, active #e00b41, ink #222222, Inter, neutral states, one elevation tier"
     }
   ]
 }

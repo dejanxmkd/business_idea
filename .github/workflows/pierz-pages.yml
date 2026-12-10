@@ -110,13 +110,13 @@ jobs:
                   assert css_paths, 'No compiled stylesheet'
                   for path in css_paths:
                       css,typ=fetch(urllib.parse.urljoin(url,path))
-                      assert 'text/css' in typ and b'#126b82' in css.lower(), 'Expected Ocean Blue stylesheet not served'
+                      assert 'text/css' in typ and b'#ff385c' in css.lower() and b'#e00b41' in css.lower(), 'Expected Rausch stylesheet not served'
                   scripts=re.findall(r'<script[^>]+src="([^"]+\.js)"',html)
                   assert scripts, 'No compiled entry script in HTML'
                   for path in scripts:
                       data,typ=fetch(urllib.parse.urljoin(url,path))
                       assert len(data)>100 and ('javascript' in typ or 'ecmascript' in typ), (path,typ)
-                  print('LIVE release, Ocean Blue CSS and compiled JavaScript verified:',expected,url)
+                  print('LIVE release, Rausch CSS and compiled JavaScript verified:',expected,url)
                   break
               except Exception as e:
                   print('Attempt',i+1,':',e)

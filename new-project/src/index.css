@@ -26,6 +26,11 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-primary-hover: var(--primary-hover);
+  --color-brand: var(--brand);
+  --color-primary-disabled: var(--primary-disabled);
+  --color-body: var(--body);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-surface-strong: var(--surface-strong);
   --color-selected: var(--selected);
   --color-subtle: var(--subtle);
   --color-muted-icon: var(--muted-icon);
@@ -38,29 +43,34 @@
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
   --color-disabled: var(--disabled);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-2xl: 32px;
 }
 :root {
  color-scheme:light;
- --radius: .5rem;
- --background:#FFFFFF; --foreground:#172C36;
+ /* User-provided Airbnb DESIGN.md (Dov Azencot, 2026-05-12). */
+ --brand:#ff385c; --primary:#e00b41; --primary-hover:#e00b41;
+ --primary-disabled:#ffd1da; --primary-foreground:#ffffff;
+ --background:#ffffff; --foreground:#222222; --body:#3f3f3f;
  --card:var(--background); --card-foreground:var(--foreground);
  --popover:var(--background); --popover-foreground:var(--foreground);
- --primary:#126B82; --primary-hover:#0D5368; --primary-foreground:#FFFFFF;
- --selected:#E7F4F7; --subtle:#F7FAFB;
- --muted:#F1F5F6; --muted-foreground:#536772; --muted-icon:#687D87;
+ --selected:#f2f2f2; --subtle:#f7f7f7; --muted:#f7f7f7;
+ --surface-strong:#f2f2f2; --muted-foreground:#6a6a6a; --muted-icon:#6a6a6a;
  --secondary:var(--muted); --secondary-foreground:var(--foreground);
- --accent:var(--selected); --accent-foreground:var(--primary-hover);
- --border:#E0E8EB; --input:#81949D; --ring:var(--primary);
- --destructive:#B42318; --success:#176346; --success-soft:#E9F6EE;
- --warning:#805200; --warning-soft:#FFF4D9;
- --rating:#966000; --rating-fill:#F3B742;
- --inverse:#172C36; --inverse-foreground:#FFFFFF; --disabled:#677983;
- --map-canvas:#E8EFEB; --scrollbar:#CBD8DD;
- --pierz-shadow:0 2px 6px rgb(23 44 54/.06),0 8px 24px rgb(23 44 54/.10);
+ --accent:var(--selected); --accent-foreground:var(--foreground);
+ --border:#dddddd; --hairline-soft:#ebebeb; --input:#c1c1c1; --ring:#222222;
+ --destructive:#c13515; --success:#176346; --success-soft:#f7f7f7;
+ --warning:#805200; --warning-soft:#f7f7f7;
+ --rating:#222222; --rating-fill:#222222;
+ --inverse:#222222; --inverse-foreground:#ffffff; --disabled:#6a6a6a;
+ --map-canvas:#f2f2f2; --scrollbar:#c1c1c1;
+ --pierz-shadow:0 0 0 1px rgb(0 0 0/.02),0 2px 6px rgb(0 0 0/.04),0 4px 8px rgb(0 0 0/.1);
  --pierz-motion:150ms;
+ --space-xxs:2px; --space-xs:4px; --space-sm:8px; --space-md:12px; --space-base:16px; --space-lg:24px; --space-xl:32px; --space-xxl:48px; --space-section:64px;
+ --type-display-lg:22px; --type-display-sm:20px; --type-title:16px; --type-body:16px; --type-body-sm:14px; --type-caption:13px;
 }
 @layer base { * { @apply border-border outline-ring/50; } body { @apply bg-background text-foreground; } }
