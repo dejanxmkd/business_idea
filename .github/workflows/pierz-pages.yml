@@ -8,6 +8,7 @@ on:
       - 'new-project/package.json'
       - 'new-project/index.html'
       - 'new-project/vite.config.ts'
+      - 'new-project/scripts/customer-smoke.mjs'
       - '.github/workflows/pierz-pages.yml'
       - '.github/workflows/pierz-audit.yml'
 
@@ -38,14 +39,20 @@ jobs:
         working-directory: new-project
         run: |
           npm run build -- --base=./
+          python3 - <<'PY'
+          import os, pathlib
+          p=pathlib.Path('dist/index.html')
+          p.write_text(p.read_text().replace('</head>', '<meta name="pierz-release" content="'+os.environ['GITHUB_SHA']+'">\n</head>'))
+          PY
       - name: Save compiled fallback for branch-based Pages
         run: |
           git fetch origin main
           if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
-            echo "Newer source commit exists; skip fallback sync"
+            echo "::error::Newer commit exists; refusing to publish a stale fallback. Run the workflow for the latest main commit."
+            exit 1
           else
             mkdir -p new-project/published
-            rm -rf new-project/published/assets
+            # Retain previously published hashed assets so cached HTML remains functional.
             cp -R new-project/dist/. new-project/published/
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -84,9 +91,10 @@ jobs:
       - name: Verify live HTML and compiled scripts
         run: |
           python3 - <<'PY'
-          import urllib.request, re, time, urllib.parse
+          import urllib.request, re, time, urllib.parse, os, hashlib
+          expected=os.environ['GITHUB_SHA']
           base = 'https://dejanxmkd.github.io/business_idea/new-project/'
-          for i in range(8):
+          for i in range(15):
               try:
                   def fetch(url):
                       with urllib.request.urlopen(url + ('&' if '?' in url else '?') + 'verify=' + str(time.time_ns()), timeout=12) as res:
@@ -97,15 +105,21 @@ jobs:
                   if re.search(r'<script[^>]+src="/src/main.tsx"',html):
                       url=base+'published/'
                       html=fetch(url)[0].decode()
+                  assert f'<meta name="pierz-release" content="{expected}">' in html, f'Stale HTML: expected release {expected}'
+                  css_paths=re.findall(r'<link[^>]+href="([^"]+\.css)"',html)
+                  assert css_paths, 'No compiled stylesheet'
+                  for path in css_paths:
+                      css,typ=fetch(urllib.parse.urljoin(url,path))
+                      assert 'text/css' in typ and b'#126b82' in css.lower(), 'Expected Ocean Blue stylesheet not served'
                   scripts=re.findall(r'<script[^>]+src="([^"]+\.js)"',html)
                   assert scripts, 'No compiled entry script in HTML'
                   for path in scripts:
                       data,typ=fetch(urllib.parse.urljoin(url,path))
                       assert len(data)>100 and ('javascript' in typ or 'ecmascript' in typ), (path,typ)
-                  print('LIVE HTML and compiled JavaScript verified:',url)
+                  print('LIVE release, Ocean Blue CSS and compiled JavaScript verified:',expected,url)
                   break
               except Exception as e:
                   print('Attempt',i+1,':',e)
-                  if i==7: raise
-                  time.sleep(3)
+                  if i==14: raise
+                  time.sleep(5)
           PY
