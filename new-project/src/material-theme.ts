@@ -4,12 +4,11 @@ export const materialTheme=createTheme({
  shape:{borderRadius:10},
  typography:{fontFamily:'"Inter Variable", Inter, Arial, sans-serif',button:{textTransform:"none",fontWeight:600},h6:{fontWeight:600},subtitle1:{fontWeight:600},subtitle2:{fontWeight:600}},
  components:{
- MuiButton:{defaultProps:{disableElevation:true},styleOverrides:{root:{borderRadius:10,minHeight:44},containedPrimary:{backgroundColor:"#141414","&:hover":{backgroundColor:"#333333"}},outlinedPrimary:{borderColor:"#E0E0E0"},textPrimary:{color:"#141414"}}},
- MuiPaper:{defaultProps:{elevation:0}},
+ MuiButton:{defaultProps:{disableElevation:true},styleOverrides:{root:{borderRadius:10,minHeight:48},containedPrimary:{backgroundColor:"#141414","&:hover":{backgroundColor:"#333333"}},outlinedPrimary:{borderColor:"#E0E0E0"},textPrimary:{color:"#141414"}}},
+ MuiPaper:{defaultProps:{elevation:0},styleOverrides:{root:{boxShadow:"none"}}},
  MuiAppBar:{defaultProps:{elevation:0}},
  MuiCard:{defaultProps:{elevation:0}},
  MuiChip:{styleOverrides:{root:{borderRadius:20,fontWeight:500},filled:{backgroundColor:"#F3F3F3"},outlined:{backgroundColor:"#F3F3F3",borderColor:"transparent"},filledPrimary:{backgroundColor:"#141414",color:"#FFFFFF"},outlinedPrimary:{backgroundColor:"#141414",color:"#FFFFFF",borderColor:"#141414","&:hover":{backgroundColor:"#333333"}}}},
- MuiOutlinedInput:{styleOverrides:{root:{borderRadius:10,backgroundColor:"#F3F3F3","& .MuiOutlinedInput-notchedOutline":{borderColor:"transparent"},"&:hover .MuiOutlinedInput-notchedOutline":{borderColor:"#D0D0D0"},"&.Mui-focused .MuiOutlinedInput-notchedOutline":{borderColor:"#141414"}}}},
  MuiTab:{styleOverrides:{root:{textTransform:"none",fontWeight:600,minHeight:48}}},
  MuiTabs:{styleOverrides:{indicator:{height:3,borderRadius:2}}},
  MuiToggleButton:{styleOverrides:{root:{textTransform:"none",borderColor:"#E8E8E8","&.Mui-selected":{backgroundColor:"#141414",color:"#FFFFFF","&:hover":{backgroundColor:"#333333"}}}}},
@@ -18,6 +17,11 @@ export const materialTheme=createTheme({
  MuiMenu:{styleOverrides:{paper:{border:"1px solid #E8E8E8"}}},
  MuiAccordion:{defaultProps:{elevation:0}},
  MuiSlider:{styleOverrides:{thumb:{boxShadow:"none"},rail:{opacity:.18}}},
- MuiListItemButton:{styleOverrides:{root:{borderRadius:8}}}
+ MuiListItemButton:{styleOverrides:{root:{borderRadius:0,paddingTop:12,paddingBottom:12}}},
+ MuiListItem:{styleOverrides:{root:{paddingTop:10,paddingBottom:10}}},
+ MuiListItemIcon:{styleOverrides:{root:{minWidth:36}}},
+ MuiListItemText:{styleOverrides:{root:{marginTop:0,marginBottom:0}}},
+ MuiToolbar:{styleOverrides:{root:{paddingLeft:16,paddingRight:16}}},
+ MuiOutlinedInput:{styleOverrides:{root:{minHeight:48,borderRadius:10,backgroundColor:"#F3F3F3","& .MuiOutlinedInput-notchedOutline":{borderColor:"transparent"},"&:hover .MuiOutlinedInput-notchedOutline":{borderColor:"#D0D0D0"},"&.Mui-focused .MuiOutlinedInput-notchedOutline":{borderColor:"#141414"}}}}
  }
 })
