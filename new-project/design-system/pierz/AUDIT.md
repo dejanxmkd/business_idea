@@ -41,3 +41,6 @@ Shared ProviderCard for Explore and map preview. Unslop review: one visual focus
 
 ## Compact Explore filter polish
 Found inherited secondary Button outline and old pressed-state Rausch CSS. Replace with explicit ghost controls and neutral inner pills; remove old rules and mobile padding overrides. Search remains joined, 44px segments, flat border. Results and sort/24h share a row. New computed-style tests verify single category row, neutral state, no outline, header height, 44px targets, category/sort/time interactions. Prior card smoke failed on a fully transparent Tailwind shadow serialization; remove the row shadow declaration and explicitly set none. Both skill guidelines applied, no unrelated screen changes.
+
+## Washer profile tabs
+Removed redundant photo/metadata from fixed header and scroll-dependent compact toggle. Reused React Aria Tabs with keyboard semantics and 44px targets, neutral underline, flat sections, minimal layout. Configuration remains outside tab state. Overview has only known demo provider data; review examples explicitly labeled, local completed-order reviews integrated. Smoke validates tab transitions, header and persisted weight. No unrelated changes.

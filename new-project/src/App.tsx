@@ -1,7 +1,9 @@
 import {lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode} from "react"
-import {ArrowLeft,Bell,Check,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,X,HelpCircle,FileText,Lock,CheckCircle2,Package, List} from "lucide-react"
+import {ArrowLeft,Bell,Check,ChevronLeft,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,X,HelpCircle,FileText,Lock,CheckCircle2,Package, List} from "lucide-react"
 import {Button,Input,Textarea,SelectField} from "@/components/untitled/controls"
 import {Tooltip} from "@/components/untitled/tooltip"
+import {Tabs,TabList,Tab,TabPanel} from "react-aria-components"
+import {ProviderReviews} from "./customer/ProviderReviews"
 import {ErrorBoundary} from "./customer/ErrorBoundary"
 import {ProviderCard} from "./customer/ProviderCard"
 const Slider=lazy(()=>import("@/components/untitled/detail-controls").then(m=>({default:m.Slider})))
@@ -10,6 +12,7 @@ const PriceMarkers=lazy(()=>import("./customer/PriceMarkers").then(m=>({default:
 
 import {providers,mainServices,extraServices,initialConfig,breakdown,extraPrice,total,starting,money,terminal,change,canReadChat,canSendMessage,appendMessage,acceptRequest,newOrder,confirmWeight,seedOrders,uid,now,date,type Provider,type Config,type Order,type Status,type MainService,type Lang,type Extra} from "./customer/model"
 
+type ProviderTab="overview"|"configure"|"reviews"
 type Nav="explore"|"orders"|"messages"|"updates"|"profile"
 type Screen={kind:Nav}|{kind:"config"|"checkout";pid:number}|{kind:"order"|"chat"|"review";id:string}|{kind:"settings";page:string}
 type Profile={first:string;last:string;email:string;phone:string;orderAlerts:boolean;messageAlerts:boolean}
@@ -39,7 +42,8 @@ function App(){
  const screen=stack[stack.length-1]
  const nav:Nav=screen.kind==="config"||screen.kind==="checkout"?"explore":screen.kind==="order"||screen.kind==="review"?"orders":screen.kind==="chat"?"messages":screen.kind==="settings"?"profile":screen.kind as Nav
  const [city,setCity]=useState("All"),[query,setQuery]=useState(""),[chosen,setChosen]=useState<MainService[]>([]),[sort,setSort]=useState("nearest"),[fast,setFast]=useState(false)
- const [tab,setTab]=useState("active"),[config,setConfig]=useState<Config|null>(null),[compact,setCompact]=useState(false)
+ const [tab,setTab]=useState("active"),[config,setConfig]=useState<Config|null>(null)
+ const [providerTab,setProviderTab]=useState<ProviderTab>("configure")
  const [message,setMessage]=useState(""),[review,setReview]=useState(0),[reviewText,setReviewText]=useState(""),[draft,setDraft]=useState(profile)
  const [confirm,setConfirm]=useState<{title:string;description:string;action:()=>void}|null>(null),[notice,setNotice]=useState("")
  const [actualInput,setActualInput]=useState("6")
@@ -52,9 +56,9 @@ function App(){
  useEffect(()=>{document.documentElement.lang=lang},[lang])
  useEffect(()=>{if(stack.length>1)panel.current?.focus({preventScroll:true})},[screen])
  useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(""),3200);return()=>clearTimeout(timer)},[notice])
- const push=(s:Screen)=>{positions.current.push(scroll.current?.scrollTop??0);setStack(old=>[...old,s]);setCompact(false);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}
- const back=()=>{const y=positions.current.pop()??0;setStack(old=>old.length>1?old.slice(0,-1):old);setCompact(false);requestAnimationFrame(()=>scroll.current?.scrollTo(0,y))}
- const go=(n:Nav)=>{setMobileMap(false);positions.current=[];setStack([{kind:n}]);setCompact(false);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}
+ const push=(s:Screen)=>{positions.current.push(scroll.current?.scrollTop??0);setStack(old=>[...old,s]);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}
+ const back=()=>{const y=positions.current.pop()??0;setStack(old=>old.length>1?old.slice(0,-1):old);requestAnimationFrame(()=>scroll.current?.scrollTo(0,y))}
+ const go=(n:Nav)=>{setMobileMap(false);positions.current=[];setStack([{kind:n}]);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}
  const providerList=useMemo(()=>providers.map(p=>{
  const reviews=orders.filter(o=>o.provider.id===p.id&&o.review).map(o=>o.review!.rating)
  return reviews.length?{...p,rating:(p.rating*p.reviews+reviews.reduce((a,b)=>a+b,0))/(p.reviews+reviews.length),reviews:p.reviews+reviews.length}:p
@@ -62,7 +66,7 @@ function App(){
  const results=useMemo(()=>providerList.filter(p=>(city==="All"||p.city===city)&&[p.name,p.city,p.area].some(s=>s.toLowerCase().includes(query.trim().toLowerCase()))&&chosen.every(s=>p.services.includes(s))&&(!fast||p.hours<=24)).sort((a,b)=>sort==="price"?starting(a,chosen)-starting(b,chosen):sort==="rating"?b.rating-a.rating||b.reviews-a.reviews:a.distance-b.distance),[providerList,city,query,chosen,fast,sort])
  const p=("pid" in screen)?providerList.find(p=>p.id===screen.pid):undefined
  const order=("id" in screen)?orders.find(o=>o.id===screen.id):undefined
- const openProvider=(p:Provider)=>{setMobileMap(false);setConfig(initialConfig(p,chosen));placed.current=false;setHoveredProvider(null);if(screen.kind==="explore"){push({kind:"config",pid:p.id})}else{positions.current=[0];setStack([{kind:"explore"},{kind:"config",pid:p.id}]);setCompact(false);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}}
+ const openProvider=(p:Provider)=>{setMobileMap(false);setProviderTab("configure");setConfig(initialConfig(p,chosen));placed.current=false;setHoveredProvider(null);if(screen.kind==="explore"){push({kind:"config",pid:p.id})}else{positions.current=[0];setStack([{kind:"explore"},{kind:"config",pid:p.id}]);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}}
  const patchConfig=(patch:Partial<Config>)=>setConfig(c=>c?{...c,...patch}:c)
  const update=(id:string,fn:(o:Order)=>Order)=>setOrders(old=>old.map(o=>o.id===id?fn(o):o))
  const openOrder=(id:string)=>{push({kind:"order",id})}
@@ -97,14 +101,22 @@ function App(){
   content=results.length?results.map(p=><Button type="button" variant="ghost" key={p.id} onClick={()=>openProvider(p)} className={"provider-row flex h-auto min-h-[128px] justify-start whitespace-normal rounded-none w-full items-stretch border-b border-border px-4 py-4 text-left transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-[-2px] "+(hoveredProvider===p.id?"bg-subtle":"")} onMouseEnter={()=>setHoveredProvider(p.id)} onMouseLeave={()=>setHoveredProvider(null)} onFocus={()=>setHoveredProvider(p.id)} onBlur={()=>setHoveredProvider(null)}><ProviderCard provider={p} chosen={chosen} lang={lang}/></Button>):<Empty icon={<Search/>}><p>{tr("Brak wyników dla tych filtrów","No providers match these filters")}</p><Button variant="outline" onClick={()=>{setCity("All");setQuery("");setChosen([]);setFast(false);setSort("nearest")}}>{tr("Wyczyść filtry","Clear filters")}</Button></Empty>
  }else if(screen.kind==="config"&&p&&config){
   const c=config
-  header=<div className="pierz-detail-header flex items-center gap-3 px-5 py-5"><Button variant="ghost" size="icon" className="size-11 shrink-0" aria-label={tr("Wróć","Back")} onClick={back}><ArrowLeft/></Button><div className="min-w-0 flex-1">{providerInfo(p,compact)}</div></div>
   title=p.name
+  header=<><div className="pierz-place-header"><Button variant="ghost" size="icon" className="size-11 shrink-0" aria-label={tr("Wróć","Back")} onClick={back}><ChevronLeft className="size-5"/></Button><h1 className="pierz-place-name">{p.name}</h1></div><TabList className="pierz-place-tabs" aria-label={tr("Profil usługodawcy","Washer profile")}><Tab id="overview" className="pierz-place-tab">{tr("Informacje","Overview")}</Tab><Tab id="configure" className="pierz-place-tab">{tr("Konfiguracja","Configure")}</Tab><Tab id="reviews" className="pierz-place-tab">{tr("Opinie","Reviews")}</Tab></TabList></>
+  if(providerTab==="configure"){
   content=<><Section title={tr("Wybierz usługi","Select services")}>{p.services.map(s=><div key={s}>{selectionRow(label(s),money(p.rates[s],lang)+"/kg",c.services.includes(s),()=>{const ss=c.services.includes(s)?c.services.filter(x=>x!==s):[...c.services,s];patchConfig({services:ss,extras:c.extras.filter(x=>!(x==="ironing"&&ss.includes("ironing"))&&((ss.includes("washing")||ss.includes("drying"))||x==="sorting"))})})}</div>)}{c.services.includes("washing")&&c.services.includes("drying")&&<p className="mt-3 text-xs text-muted-foreground">{tr("Pakiet pranie i suszenie","Washing & drying package")}: {money(p.bundle,lang)}/kg</p>}</Section>
   <Section title={tr("Szacowana waga prania","Estimated laundry weight")}><div className="mb-3 text-[28px] font-semibold tabular-nums">{c.weight} <span className="text-base font-normal text-muted-foreground">kg</span></div><Suspense fallback={<div className="h-11" aria-busy="true"/>}><Slider min={1} max={p.capacity} step={0.5} value={[c.weight]} onValueChange={v=>patchConfig({weight:v[0]})} aria-label={tr("Waga prania","Laundry weight")}/></Suspense><div className="mt-3 flex justify-between text-xs text-muted-foreground"><span>1 kg</span><span>{p.capacity} kg</span></div></Section>
   {c.services.includes("washing")&&<Section title={tr("Płyn do płukania","Fabric softener")}><div role="group" aria-label={tr("Płyn do płukania","Fabric softener")} className="pierz-segment grid grid-cols-2 gap-0 rounded-sm border border-input">{[false,true].map(value=><Button key={String(value)} variant="ghost" aria-pressed={c.softener===value} className="pierz-option h-12 min-w-0 whitespace-normal rounded-none px-2 text-sm" onClick={()=>patchConfig({softener:value})}>{value?tr("Z płynem","With softener"):tr("Bez płynu","Without softener")}{c.softener===value&&<Check className="size-4"/>}</Button>)}</div><p className="mt-2 text-xs text-muted-foreground">{tr("Detergent w cenie. Alergie opisz poniżej.","Detergent included. Add allergy instructions below.")}</p></Section>}
   <Section title={tr("Dodatkowe usługi","Additional services")}>{extraServices.filter(e=>(e!=="ironing"||p.services.includes("ironing")&&!c.services.includes("ironing"))&&(e==="sorting"||c.services.includes("washing")||c.services.includes("drying"))).map(e=><div key={e}>{selectionRow(label("extra_"+e),money(extraPrice(p,e,c.weight),lang),c.extras.includes(e),()=>patchConfig({extras:c.extras.includes(e)?c.extras.filter(x=>x!==e):[...c.extras,e]}))}</div>)}<p className="mt-2 text-xs text-muted-foreground">{tr("Ceny dodatków zależą od całkowitej wagi.","Extra prices are fixed by total weight bracket.")}</p></Section>
   <Section title={tr("Dodatkowe instrukcje","Special instructions")}><Textarea value={c.notes} onChange={e=>patchConfig({notes:e.target.value})} placeholder={tr("Alergie, delikatne tkaniny, preferencje…","Allergies, delicate fabrics, preferences…")} className="min-h-24" aria-label={tr("Dodatkowe instrukcje","Special instructions")}/></Section></>
   bottom=footer(<><div className="mb-4 flex items-end justify-between gap-3"><div><p className="text-xs text-muted-foreground">{tr("Szacowana cena","Estimated total")}</p><p className="text-xs text-muted-foreground">{c.weight} kg · {c.services.length+c.extras.length} {tr("usług","services")}</p></div><strong className="text-[21px] font-semibold tabular-nums">{money(total(p,c),lang)}</strong></div>{primary(tr("Dalej","Continue"),()=>push({kind:"checkout",pid:p.id}),!c.services.length)}</>)
+  }else if(providerTab==="overview"){
+   content=<><Section title={tr("O usługodawcy","About the washer")}><div className="flex items-center gap-4"><Avatar p={p} size={72}/><div className="min-w-0 flex-1"><Rating p={p}/><p className="mt-2 text-sm text-muted-foreground">{p.city}, {p.area}</p><p className="text-sm text-muted-foreground">{p.distance.toFixed(1)} km</p></div></div><div className="mt-4"><Row left={tr("Czas realizacji","Turnaround")} right={p.hours+" h"}/><Row left={tr("Dostępna waga","Available capacity")} right={p.capacity+" kg"}/></div></Section>
+    <Section title={tr("Usługi i ceny","Services & prices")}>{p.services.map(s=><Row key={s} left={label(s)} right={money(p.rates[s],lang)+"/kg"}/>)}{p.services.includes("washing")&&p.services.includes("drying")&&<Row left={label("bundle")} right={money(p.bundle,lang)+"/kg"}/>}</Section>
+    <Section title={tr("Dostarczenie i odbiór","Drop-off & collection")}><p className="text-sm leading-6 text-muted-foreground">{tr("Dostarcz i odbierz pranie osobiście. Dokładny adres i rozmowa będą dostępne po akceptacji zamówienia.","Drop off and collect your laundry personally. The exact address and chat become available after the washer accepts your request.")}</p></Section></>
+  }else{
+   content=<ProviderReviews provider={p} orders={orders} lang={lang}/>
+  }
  }else if(screen.kind==="checkout"&&p&&config){
   const c=config;title=tr("Podsumowanie","Review order")
   content=<><Section title={tr("Usługodawca","Provider")}>{providerInfo(p)}</Section><Section title={tr("Twoje zamówienie","Your order")}>{summary(p,c)}</Section><Section title={tr("Dostarczenie i odbiór","Drop-off & collection")}><p className="text-sm leading-6 text-muted-foreground">{tr("Dostarcz i odbierz rzeczy osobiście. Dokładny adres otrzymasz po akceptacji. Cena może się zmienić po potwierdzeniu rzeczywistej wagi.","Personally drop off and collect your items. The exact address is available after acceptance. The price may change after the actual weight is confirmed.")}</p></Section></>
@@ -159,9 +171,15 @@ function App(){
   {screen.kind==="explore"&&<Button variant="outline" className="pierz-mobile-map-toggle" onClick={()=>setMobileMap(v=>!v)} aria-pressed={mobileMap}>{mobileMap?<List className="size-4"/>:<MapPin className="size-4"/>}{mobileMap?tr("Lista","List"):tr("Mapa","Map")}</Button>}
   <aside ref={panel} tabIndex={-1} className={"pierz-panel "+(mobileMap&&screen.kind==="explore"?"pierz-map-only ":"")+(screen.kind!=="explore"?"pierz-focused ":"")+"absolute z-20 flex flex-col overflow-hidden border border-border bg-background md:inset-y-4 md:left-24 "} aria-label={title}>
    
+   {screen.kind==="config"?<Tabs selectedKey={providerTab} onSelectionChange={key=>{setProviderTab(key as ProviderTab);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}} className="flex min-h-0 flex-1 flex-col" keyboardActivation="automatic">
    <header className="pierz-header shrink-0 border-b border-border bg-background">{screen.kind!=="explore"&&screen.kind!=="config"&&<div className="flex min-h-18 items-center gap-2 px-5">{stack.length>1&&<Button variant="ghost" size="icon" className="size-11" aria-label={tr("Wróć","Back")} onClick={back}><ArrowLeft/></Button>}<h1 className="min-w-0 flex-1 truncate pierz-screen-title">{title}</h1></div>}{header}</header>
-   <div className="pierz-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain" ref={scroll} onScroll={e=>{const y=e.currentTarget.scrollTop;setCompact(old=>old?y>8:y>64)}}>{content}</div>
+   <div className="pierz-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain" ref={scroll}>{screen.kind==="config"?<TabPanel key={providerTab} id={providerTab} className="pierz-place-tabpanel">{content}</TabPanel>:content}</div>
    {bottom}
+   </Tabs>:<>
+   <header className="pierz-header shrink-0 border-b border-border bg-background">{screen.kind!=="explore"&&screen.kind!=="config"&&<div className="flex min-h-18 items-center gap-2 px-5">{stack.length>1&&<Button variant="ghost" size="icon" className="size-11" aria-label={tr("Wróć","Back")} onClick={back}><ArrowLeft/></Button>}<h1 className="min-w-0 flex-1 truncate pierz-screen-title">{title}</h1></div>}{header}</header>
+   <div className="pierz-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain" ref={scroll}>{content}</div>
+   {bottom}
+   </>}
   </aside>
   
   {notice&&<div role="status" className="absolute right-4 top-4 z-[60] rounded-lg bg-inverse px-4 py-3 text-sm text-inverse-foreground shadow-lg">{notice}</div>}

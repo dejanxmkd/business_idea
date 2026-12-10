@@ -15,6 +15,10 @@
     {
       "name": "Compact Explore controls",
       "value": "44px joined search segments, text-only 30px chips within 44px targets, one combined results/sort/24h row; neutral colors and no borders on chips"
+    },
+    {
+      "name": "Washer profile tabs",
+      "value": "Google Maps-inspired compact back chevron + name, classic Overview / Configure / Reviews tabs, configure default, preserve local config across tabs"
     }
   ]
 }

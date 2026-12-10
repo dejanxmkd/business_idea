@@ -17,3 +17,6 @@ Explore and map previews share a photography-led horizontal component: 84px wide
 
 ## Compact Explore filters
 Keep the approved stacked Search/Location, with a quiet hairline and no search shadow. One row of four text-only service chips: 30px visual pill within a 44px touch target, neutral gray default and ink/white selected. No inherited secondary-action outline or coral text. Combine result count, demo label, compact sort dropdown and 24h toggle in a single toolbar. All filters are immediately accessible, no extra modal. Header target <=228px at supported sizes. Preserve filtering, city selection and sorting semantics.
+
+## Washer place profile
+Compact fixed header (back chevron and washer name only). Classic equal-width underline tabs using React Aria: Overview, Configure, Reviews; Configure is the default entry to preserve order flow. Overview contains provider availability and rates, Reviews contains the fictional aggregate, locally submitted completed-order reviews and explicitly labeled illustrative samples. Configuration and selections persist when switching tabs, with estimated total and Continue shown only on Configure. No chat before acceptance, no new booking or contact action. Map and remaining customer screens unchanged.
