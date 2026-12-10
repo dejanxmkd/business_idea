@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
-import {Plus,Minus} from "lucide-react"
+import {Plus,Minus} from "@/material-icons"
 import {ProviderCard} from "./ProviderCard"
 import {Button} from "@/components/untitled/controls"
 import {HoverCard} from "radix-ui"
