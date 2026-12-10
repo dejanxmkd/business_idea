@@ -51,3 +51,6 @@
 .pierz-location[data-focus-visible]{outline:2px solid var(--ring);outline-offset:-3px}
 .pierz-chip,.pierz-filter,.pierz-chip[aria-pressed=true],.pierz-filter[aria-pressed=true],.pierz-chip .pierz-chip-label,.pierz-filter .pierz-chip-label{border:0!important;box-shadow:none!important;font-weight:500}
 .pierz-chip:not([data-focus-visible]),.pierz-filter:not([data-focus-visible]){outline:none!important}
+
+/* Main floating panel — approved 24px corner radius. */
+.pierz-panel{border-radius:24px!important}
