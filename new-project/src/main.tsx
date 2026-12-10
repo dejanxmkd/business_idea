@@ -8,6 +8,7 @@ import {Button} from "@/components/untitled/controls"
 import "@fontsource-variable/inter"
 import "./index.css"
 import "./customer.css"
+import "./material-visual.css"
 
 const root=document.getElementById("root")
 if(root){
