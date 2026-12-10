@@ -4,4 +4,4 @@ Before every UI task, read README.md and both upstream skill instructions in .ag
 
 Build mobile-first with React, TypeScript, Tailwind CSS, shadcn/ui and Lucide. Use semantic theme tokens, consistent typography and spacing, keyboard accessibility and responsive layouts. Preserve approved design and business rules. Implement only requested features.
 
-Skill files are vendored for project use. Some upstream auxiliary datasets, tests and image assets are not yet copied; consult their original repositories if needed. No dependency installation or build has been verified.
+Skill files are vendored for project use. No dependency installation or build has been verified.

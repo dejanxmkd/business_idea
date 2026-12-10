@@ -11,4 +11,4 @@ Laundry marketplace for Poland. React, TypeScript, Vite, Tailwind CSS v4 and sha
 
 ## Local development
 
-Run `npm install` and `npm run dev` from this directory. The initial official shadcn component sources and design skill files are committed. This is a starter, not a finished marketplace.
+Run `npm install` and `npm run dev` from this directory. The 14 official shadcn component sources and complete design skill directories are committed. This is a starter, not a finished marketplace.
