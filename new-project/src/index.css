@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
+@import "./airbnb-tokens.css";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
   --color-background: var(--background);
@@ -26,18 +27,18 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 :root {
-  --radius: .625rem;
-  --background: #ffffff; --foreground: #222222;
-  --card: #ffffff; --card-foreground: var(--foreground);
-  --popover: #ffffff; --popover-foreground: var(--foreground);
-  --primary: #222222; --primary-foreground: #ffffff;
-  --secondary: #f7f7f7; --secondary-foreground: #222222;
-  --muted: #f7f7f7; --muted-foreground: #6a6a6a;
-  --accent: #f2f2f2; --accent-foreground: #222222;
-  --destructive: #c13515; --border: #e6e6e6;
-  --input: #b0b0b0; --ring: #222222;
-  --pierz-shadow: 0 0 0 1px rgb(0 0 0 / .02), 0 2px 6px rgb(0 0 0 / .04), 0 4px 12px rgb(0 0 0 / .05);
-  --pierz-motion: 150ms;
+  --radius: .5rem;
+  --background: var(--airbnb-bg); --foreground: var(--airbnb-fg);
+  --card: var(--airbnb-surface); --card-foreground: var(--foreground);
+  --popover: var(--airbnb-surface); --popover-foreground: var(--foreground);
+  --primary: var(--airbnb-accent-active); --primary-foreground: var(--airbnb-accent-on);
+  --secondary: var(--airbnb-surface-warm); --secondary-foreground: var(--foreground);
+  --muted: var(--airbnb-surface-warm); --muted-foreground: var(--airbnb-muted);
+  --accent: var(--airbnb-surface-warm); --accent-foreground: var(--foreground);
+  --destructive: var(--airbnb-danger); --border: var(--airbnb-border);
+  --input: #b0b0b0; --ring: var(--airbnb-fg);
+  --pierz-shadow: var(--airbnb-elev-raised);
+  --pierz-motion: var(--airbnb-motion-fast);
 }
 .dark {
   --background: oklch(.145 0 0); --foreground: oklch(.985 0 0);

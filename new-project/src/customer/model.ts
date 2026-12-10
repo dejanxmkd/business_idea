@@ -53,8 +53,17 @@ export type Order={id:string;provider:Provider;config:Config;status:Status;estim
 export const uid=()=>globalThis.crypto?.randomUUID?.()??Math.random().toString(36).slice(2)
 export const now=()=>new Date().toISOString()
 export const date=(v:string,l:Lang)=>new Intl.DateTimeFormat(l==="pl"?"pl-PL":"en-GB",{dateStyle:"medium",timeStyle:"short"}).format(new Date(v))
-export function change(o:Order,status:Status,note?:string):Order{return {...o,status,accepted:o.accepted||status==="dropoff",events:[...o.events,{id:uid(),status,at:now(),note,read:false}]}}
+export function change(o:Order,status:Status,note?:string):Order{return {...o,status,accepted:o.accepted||(o.status==="pending"&&status==="dropoff"),events:[...o.events,{id:uid(),status,at:now(),note,read:false}]}}
 export function newOrder(p:Provider,c:Config):Order{const at=now();return {id:"PZ-"+uid().slice(0,6).toUpperCase(),provider:p,config:{...c,services:[...c.services],extras:[...c.extras]},status:"pending",estimate:total(p,c),accepted:false,events:[{id:uid(),status:"pending",at,read:true}],messages:[],created:at}}
+// Both roles must have an explicitly accepted order before sending a message.
+export const canReadChat=(o:Order)=>o.accepted===true&&o.status!=="pending"&&o.status!=="declined"
+export const canSendMessage=(o:Order)=>canReadChat(o)&&!terminal(o.status)
+export function appendMessage(o:Order,from:Message["from"],text:string):Order{
+ const body=text.trim()
+ if(!canSendMessage(o)||!body)return o
+ return {...o,messages:[...o.messages,{id:uid(),text:body,from,at:now(),read:from==="customer"}]}
+}
+export function acceptRequest(o:Order):Order{return o.status==="pending"?change(o,"dropoff"):o}
 export function confirmWeight(o:Order,weight:number):Order{
  if(o.status!=="dropoff"&&!(o.status==="approval"&&o.rejected))return o
  if(!Number.isFinite(weight)||weight<1||weight>Math.min(MAX_WEIGHT,o.provider.capacity))return o

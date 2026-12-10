@@ -10,7 +10,7 @@ try {
   page.on("pageerror",e=>errors.push(e.message))
   page.on("request",r=>{if(/cartocdn|openstreetmap|mapbox|maps\.google/i.test(r.url()))mapRequests.push(r.url())})
   await page.route("https://tile.openstreetmap.org/**",route=>route.fulfill({status:200,contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0yQAAAAASUVORK5CYII=","base64")}))
-  await page.goto("http://127.0.0.1:4173/",{waitUntil:"domcontentloaded"})
+  await page.goto("http://127.0.0.1:4173/?demo=1",{waitUntil:"domcontentloaded"})
   await page.locator(".provider-row").first().waitFor()
   const check=async (screen)=>{
    const boxes=await page.evaluate(()=>{
@@ -30,6 +30,19 @@ try {
   await page.getByRole("button",{name:"Dalej",exact:true}).click()
   await page.getByRole("button",{name:"Złóż zamówienie",exact:true}).waitFor()
   await check("checkout")
+  if(name==="desktop"){
+   await page.getByRole("button",{name:"Złóż zamówienie",exact:true}).click()
+   await page.getByText("Czekamy, aż usługodawca zaakceptuje Twoją prośbę.",{exact:false}).waitFor()
+   assert.equal(await page.locator(".pierz-panel").getByRole("button",{name:"Wiadomości",exact:true}).count(),0,"pending chat action exposed")
+   assert.equal(await page.getByRole("button",{name:"Symuluj wiadomość",exact:true}).count(),0,"pending provider reply exposed")
+   await page.getByRole("button",{name:"Akceptuj",exact:true}).click()
+   await page.getByRole("button",{name:"Symuluj wiadomość",exact:true}).click()
+   await page.locator(".pierz-panel").getByRole("button",{name:"Wiadomości",exact:true}).click()
+   await page.getByRole("textbox",{name:"Napisz wiadomość",exact:true}).fill("Test po akceptacji")
+   await page.getByRole("button",{name:"Wyślij",exact:true}).click()
+   await page.getByText("Test po akceptacji",{exact:true}).waitFor()
+   console.log("Chat gate: pending blocks both actions; washer acceptance unlocks customer and provider messages")
+  }
   for(const [screen,label] of [["orders","Zamówienia"],["messages","Wiadomości"],["updates","Aktualności"],["profile","Profil"]]){
     await page.locator("nav").getByRole("button",{name:label,exact:true}).click()
     await check(screen)
