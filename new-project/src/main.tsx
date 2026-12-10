@@ -2,7 +2,7 @@ import React from "react"
 import {createRoot} from "react-dom/client"
 import {Button,Stack,Typography} from "./shadcn-ui"
 import App from "./App"
-import "@fontsource-variable/dm-sans"
+import "@fontsource-variable/geist"
 import "./shadcn.css"
 import {ErrorBoundary} from "./customer/ErrorBoundary"
 const root=document.getElementById("root")
