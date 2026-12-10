@@ -20,13 +20,14 @@ export function PriceMarkers({city,providers,chosen,lang,active,onSelect,onHover
   if(!desktop||!canvas.current)return
   const m=L.map(canvas.current,{zoomControl:false,attributionControl:true,minZoom:11,maxZoom:17,zoomSnap:.25,maxBounds:[[54.29,18.42],[54.62,18.76]],maxBoundsViscosity:1,zoomAnimation:false,fadeAnimation:false})
   m.setView([54.445,18.57],11.5)
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(m)
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,updateWhenIdle:true,keepBuffer:1,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(m)
   map.current=m
-  const sync=()=>setView(v=>v+1)
+  let frame=0
+  const sync=()=>{if(frame)return;frame=requestAnimationFrame(()=>{frame=0;setView(v=>v+1)})}
   m.on("move zoom resize",sync)
   const resize=new ResizeObserver(()=>{m.invalidateSize();sync()});resize.observe(canvas.current)
   sync()
-  return()=>{resize.disconnect();m.off("move zoom resize",sync);m.remove();map.current=null}
+  return()=>{cancelAnimationFrame(frame);resize.disconnect();m.off("move zoom resize",sync);m.remove();map.current=null}
  },[desktop])
  useEffect(()=>{
   const m=map.current;if(!m)return

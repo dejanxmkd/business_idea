@@ -105,3 +105,5 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .pierz-price-marker{border-radius:var(--airbnb-radius-pill);font-weight:600;box-shadow:var(--airbnb-elev-raised)}
 @media(max-width:767px){.pierz-section-title{font-size:18px}}
 @media(prefers-reduced-motion:reduce){[data-slot=button][data-variant=default]:active{transform:none}}
+
+.pierz-map-loading{display:none}@media(min-width:768px){.pierz-map-loading{position:absolute;inset:0 0 0 544px;display:grid;place-items:center;color:var(--muted-foreground);font-size:14px;background:var(--muted)}}@media(min-width:768px) and (max-width:900px){.pierz-map-loading{left:496px}}

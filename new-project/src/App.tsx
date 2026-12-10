@@ -1,9 +1,10 @@
-import {useEffect,useMemo,useRef,useState,type ReactNode} from "react"
+import {lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode} from "react"
 import {ArrowLeft,Bell,Check,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,WashingMachine,Wind,Shirt,X,SlidersHorizontal,HelpCircle,FileText,Lock,CheckCircle2,Package, List} from "lucide-react"
 import {Button} from "@/components/ui/button"
 import {Tooltip,TooltipTrigger,TooltipContent,TooltipProvider} from "@/components/ui/tooltip"
 import {ToggleGroup,ToggleGroupItem} from "@/components/ui/toggle-group"
-import {PriceMarkers} from "./customer/PriceMarkers"
+import {ErrorBoundary} from "./customer/ErrorBoundary"
+const PriceMarkers=lazy(()=>import("./customer/PriceMarkers").then(m=>({default:m.PriceMarkers})))
 import {Input} from "@/components/ui/input"
 import {Slider} from "@/components/ui/slider"
 import {Textarea} from "@/components/ui/textarea"
@@ -17,7 +18,7 @@ type Screen={kind:Nav}|{kind:"config"|"checkout";pid:number}|{kind:"order"|"chat
 type Profile={first:string;last:string;email:string;phone:string;orderAlerts:boolean;messageAlerts:boolean}
 const defaults:Profile={first:"Aleksandra",last:"Kowalska",email:"aleksandra@example.com",phone:"+48 500 000 000",orderAlerts:true,messageAlerts:true}
 function useStore<T,>(key:string,initial:()=>T){
- const [value,setValue]=useState<T>(()=>{try{const raw=localStorage.getItem("pierz-v2-"+key);return raw?JSON.parse(raw):initial()}catch{return initial()}})
+ const [value,setValue]=useState<T>(()=>{try{const raw=localStorage.getItem("pierz-v2-"+key);if(!raw)return initial();const value=JSON.parse(raw);if(key==="orders"&&(!Array.isArray(value)||!value.every(o=>o&&o.provider&&Array.isArray(o.messages)&&Array.isArray(o.events)&&o.config)))return initial();if(key==="language"&&value!=="pl"&&value!=="en")return initial();if(key==="profile"&&(!value||typeof value.first!=="string"||typeof value.last!=="string"||typeof value.email!=="string"))return initial();return value}catch{return initial()}})
  useEffect(()=>{try{localStorage.setItem("pierz-v2-"+key,JSON.stringify(value))}catch{}},[key,value])
  return [value,setValue] as const
 }
@@ -47,6 +48,8 @@ function App(){
  const [confirm,setConfirm]=useState<{title:string;description:string;action:()=>void}|null>(null),[notice,setNotice]=useState("")
  const [actualInput,setActualInput]=useState("6")
  const [hoveredProvider,setHoveredProvider]=useState<number|null>(null)
+ const [showMap,setShowMap]=useState(false)
+ useEffect(()=>{const media=window.matchMedia("(min-width:768px)");let frame=0;const sync=()=>{cancelAnimationFrame(frame);if(media.matches)frame=requestAnimationFrame(()=>setShowMap(true));else setShowMap(false)};sync();media.addEventListener("change",sync);return()=>{cancelAnimationFrame(frame);media.removeEventListener("change",sync)}},[])
  const scroll=useRef<HTMLDivElement>(null),positions=useRef<number[]>([]),placed=useRef(false)
  const demo=new URLSearchParams(location.search).get("demo")==="1"
  useEffect(()=>{document.documentElement.lang=lang},[lang])
@@ -140,7 +143,7 @@ function App(){
   bottom=footer(primary(tr("Wyślij opinię","Submit review"),()=>{update(order.id,o=>({...o,review:{rating:review,text:reviewText.trim()}}));setNotice(tr("Dziękujemy za opinię","Review submitted"));back()},review<1))
  }
  return <main className="pierz-shell relative isolate h-dvh w-full overflow-hidden bg-muted text-foreground">
-  <PriceMarkers city={city} providers={results} chosen={chosen} lang={lang} active={hoveredProvider??p?.id??null} onSelect={openProvider} onHover={setHoveredProvider}/>
+  {showMap&&<ErrorBoundary fallback={<div className="pierz-map-loading" role="status">{tr("Mapa niedostępna. Lista działa normalnie.","Map unavailable. The list still works.")}</div>}><Suspense fallback={<div className="pierz-map-loading" role="status">{tr("Wczytywanie mapy…","Loading map…")}</div>}><PriceMarkers city={city} providers={results} chosen={chosen} lang={lang} active={hoveredProvider??p?.id??null} onSelect={openProvider} onHover={setHoveredProvider}/></Suspense></ErrorBoundary>}
   <nav aria-label={tr("Nawigacja","Navigation")} className="pierz-nav absolute z-20 flex bg-white md:inset-y-4 md:left-4 md:w-16 md:flex-col md:gap-2 md:rounded-2xl md:border md:p-2 md:shadow-sm">
 
    <TooltipProvider delayDuration={180}>{navs.map(({id,icon:Icon})=>{const unread=id==="updates"?updateCount:id==="messages"?messageCount:0;return <Tooltip key={id}><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={label(id)} aria-current={nav===id?"page":undefined} onClick={()=>go(id)} className={"pierz-nav-icon relative size-12 shrink-0 rounded-lg "+(nav===id?"bg-muted text-neutral-950":"text-muted-foreground hover:bg-muted hover:text-neutral-950")+" "+(id==="profile"?"md:mt-auto":"")}><Icon className="size-6!" strokeWidth={1.8}/>{unread>0&&<span className="absolute right-2 top-2 size-2.5 rounded-full border-2 border-white bg-neutral-900"/>}</Button></TooltipTrigger><TooltipContent side="right" sideOffset={10}>{label(id)}{unread>0?" · "+unread:""}</TooltipContent></Tooltip>})}</TooltipProvider>
