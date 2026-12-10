@@ -1,0 +1,2 @@
+# Untitled UI React
+MIT-licensed upstream source: https://github.com/untitleduico/react . Original button, slider, tooltip, utilities and theme are retained here for attribution and reference. Active versions in src/components/untitled adapt the original implementations to PIERZ's neutral palette and dimensions. Other controls use React Aria with matching design recipes. No paid components or assets.
