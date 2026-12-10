@@ -1,4 +1,4 @@
-import {Avatar,Box,Stack,Typography,Rating,Divider,Chip} from "../baseweb-ui"
+import {Avatar,Box,Stack,Typography,Rating,Divider,Chip} from "../shadcn-ui"
 import {initialConfig,money,starting,type Provider,type MainService,type Lang} from "./model"
 export function ProviderCard({provider:p,chosen,lang,compact=false}:{provider:Provider;chosen:MainService[];lang:Lang;compact?:boolean}){
  const tr=(pl:string,en:string)=>lang==="pl"?pl:en
