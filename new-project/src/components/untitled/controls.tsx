@@ -5,7 +5,7 @@ import {ChevronDown,Check} from "@/material-icons"
 import {cx} from "./cx"
 type ButtonProps=Omit<ComponentProps<"button">,"onClick"> & {variant?:"default"|"outline"|"ghost"|"secondary"|"destructive"|"link";size?:"default"|"sm"|"lg"|"icon";onClick?:()=>void}
 export function Button({variant="default",size="default",className,children,disabled,onClick,...props}:ButtonProps){
- const common={...props,disabled,onClick,className,"data-slot":"button","data-variant":variant,"data-size":size,disableRipple:true}
+ const common={...props,disabled,onClick,className,"data-slot":"button","data-variant":variant,"data-size":size,disableRipple:false}
  if(className?.split(" ").includes("pierz-chip"))return <ButtonBase {...common} component="button" className={className}><Chip component="span" label={children} sx={{height:"auto",background:"transparent","& .MuiChip-label":{p:0,overflow:"visible"}}}/></ButtonBase>
  if(variant==="ghost"||size==="icon")return <ButtonBase {...common} component="button" className={cx(size==="icon"&&"size-11 rounded-full p-0",className)}>{children}</ButtonBase>
  return <MuiButton {...common} variant={variant==="default"||variant==="destructive"?"contained":variant==="link"?"text":"outlined"} color={variant==="destructive"?"error":"primary"} size={size==="sm"?"small":size==="lg"?"large":"medium"}>{children}</MuiButton>
