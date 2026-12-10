@@ -35,6 +35,10 @@
     {
       "name": "Profile and chip refinement",
       "value": "518px responsive floating drawer; 96px overview portrait; gold rating stars; black/white checkless softener; title/subtitle privacy note; grouped flat account profile; inline icon/text chips and dotless brand-token statuses."
+    },
+    {
+      "name": "Quiet focus and map",
+      "value": "Soft neutral field focus, no thick black input outlines, muted visible keyboard ring, borderless selected chips, original OSM colors without desaturation."
     }
   ]
 }

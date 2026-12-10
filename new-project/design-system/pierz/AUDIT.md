@@ -62,3 +62,6 @@ User requested removal of internal option separators and CTA arrow, Airbnb-like 
 
 ## Profile/chips/status refinement
 Both skill source guidelines applied: larger portrait and drawer, preserve map space by matching map padding and marker exclusion to new width; consolidate rating tokens; remove check from softener and keep accessible aria-pressed state; clear privacy title/subtitle; grouped profile rows; compact horizontal service chips fix previous tablet header height failure; no dots in status pills, no unrelated blue status palette. Existing green/warning/error tokens and archived amber used with light tints; gold fill is previous PIERZ gold, not a claim of official Airbnb brand yellow. CI assertions for widths, gold stars, softener, privacy and dotless statuses. No manual visual inspection claimed.
+
+## Quiet focus and map colors
+Root cause of black focus: inset 2px ink ring on compound search and 1.5px ink on location. Replace with shared gray field border and soft focus surface; keep accessible keyboard indicators. Remove selected chip outline. Root cause of faded map: saturate(.38) filter on Leaflet tile pane. Restore unfiltered OSM colors without another dependency or external service. Both skill guidelines consulted, computed-style assertions for search and tiles. Manual real-tile visual check not performed.

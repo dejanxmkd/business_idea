@@ -25,6 +25,7 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-field-focus: var(--field-focus);
   --color-primary-hover: var(--primary-hover);
   --color-brand: var(--brand);
   --color-primary-disabled: var(--primary-disabled);
@@ -62,7 +63,7 @@
  --surface-strong:#f2f2f2; --muted-foreground:#6a6a6a; --muted-icon:#6a6a6a;
  --secondary:var(--muted); --secondary-foreground:var(--foreground);
  --accent:var(--selected); --accent-foreground:var(--foreground);
- --border:#dddddd; --hairline-soft:#ebebeb; --input:#c1c1c1; --ring:#222222;
+ --border:#dddddd; --hairline-soft:#ebebeb; --input:#c1c1c1; --ring:#6a6a6a; --field-focus:#929292;
  --destructive:#c13515; --success:#176346; --success-soft:#f7f7f7;
  --warning:#805200; --warning-soft:#f7f7f7;
  --status-waiting-bg:#f8efdf; --status-waiting-text:var(--warning);
