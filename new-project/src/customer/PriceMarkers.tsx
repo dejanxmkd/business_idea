@@ -1,7 +1,7 @@
 import {useEffect,useRef,useState} from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
-import {Box,Button,IconButton,Paper,Popper,Stack,Divider} from "@mui/material"
+import {Box,Button,IconButton,Paper,Popper,Stack,Divider,Card,CardContent,CardActions} from "@mui/material"
 import {Add,Remove} from "@mui/icons-material"
 import {ProviderCard} from "./ProviderCard"
 import {money,starting,type Provider,type MainService,type Lang} from "./model"
@@ -58,7 +58,7 @@ export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSele
    const show=(anchor:HTMLElement)=>{cancelHide();setHover({id:p.id,anchor});onHover(p.id)}
    return <Box key={p.id} sx={{position:"absolute",left:pos.x,top:pos.y,transform:"translate(-50%, -50%)",pointerEvents:"auto",zIndex:selected?2:1}}><Button variant="contained" size="small" color={selected?"primary":"inherit"} aria-label={p.name+" · "+price} onMouseEnter={e=>show(e.currentTarget)} onMouseLeave={hide} onFocus={e=>show(e.currentTarget)} onBlur={hide} onClick={()=>{cancelHide();setHover(null);onSelect(p)}}>{price}</Button></Box>
   })}</Box>
-  <Popper open={!!hovered&&!!hover?.anchor.isConnected} anchorEl={hover?.anchor} placement="top" sx={{zIndex:1300}}>{hovered&&<Paper elevation={6} onMouseEnter={cancelHide} onMouseLeave={hide} onFocus={cancelHide} onBlur={hide} sx={{p:2,width:320,maxWidth:"calc(100vw - 32px)"}}><Stack spacing={2}><ProviderCard provider={hovered} chosen={chosen} lang={lang} compact/><Button variant="contained" fullWidth onClick={()=>{cancelHide();setHover(null);onSelect(hovered)}}>{tr("Wybierz","Select provider")}</Button></Stack></Paper>}</Popper>
+  <Popper open={!!hovered&&!!hover?.anchor.isConnected} anchorEl={hover?.anchor} placement="top" modifiers={[{name:"offset",options:{offset:[0,8]}},{name:"preventOverflow",options:{padding:12}},{name:"flip",options:{fallbackPlacements:["bottom","left","right"]}}]} sx={{zIndex:1300}}>{hovered&&<Card elevation={6} onMouseEnter={cancelHide} onMouseLeave={hide} onFocus={cancelHide} onBlur={hide} sx={{width:340,maxWidth:"calc(100vw - 24px)"}}><CardContent><ProviderCard provider={hovered} chosen={chosen} lang={lang} compact/></CardContent><CardActions><Button variant="contained" fullWidth onClick={()=>{cancelHide();setHover(null);onSelect(hovered)}}>{tr("Wybierz","Select provider")}</Button></CardActions></Card>}</Popper>
   <Paper elevation={3} sx={{position:"absolute",right:16,zIndex:3,...(desktop?{bottom:40}:{top:"calc(12px + env(safe-area-inset-top))"})}}><Stack divider={<Divider/>}><IconButton aria-label={tr("Powiększ mapę","Zoom in")} onClick={()=>map.current?.zoomIn()}><Add/></IconButton><IconButton aria-label={tr("Pomniejsz mapę","Zoom out")} onClick={()=>map.current?.zoomOut()}><Remove/></IconButton></Stack></Paper>
  </Box>
 }
