@@ -1,12 +1,10 @@
 import {useEffect,useRef,useState} from "react"
 import L from "leaflet"
 import "leaflet/dist/leaflet.css"
-import {Plus,Minus} from "@/material-icons"
+import {Box,Button,IconButton,Paper,Popper,Stack,Divider} from "@mui/material"
+import {Add,Remove} from "@mui/icons-material"
 import {ProviderCard} from "./ProviderCard"
-import {Button} from "@/components/untitled/controls"
-import {HoverCard} from "radix-ui"
 import {money,starting,type Provider,type MainService,type Lang} from "./model"
-
 type Props={mobileMap:boolean;city:string;providers:Provider[];chosen:MainService[];lang:Lang;active:number|null;onSelect:(p:Provider)=>void;onHover:(id:number|null)=>void}
 export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSelect,onHover}:Props){
  const tr=(pl:string,en:string)=>lang==="pl"?pl:en
@@ -14,6 +12,11 @@ export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSele
  const canvas=useRef<HTMLDivElement>(null)
  const map=useRef<L.Map|null>(null)
  const [view,setView]=useState(0)
+ const [hover,setHover]=useState<{id:number;anchor:HTMLElement}|null>(null)
+ const hideTimer=useRef<ReturnType<typeof setTimeout>|null>(null)
+ const cancelHide=()=>{if(hideTimer.current)clearTimeout(hideTimer.current)}
+ const hide=()=>{cancelHide();hideTimer.current=setTimeout(()=>{setHover(null);onHover(null)},180)}
+ useEffect(()=>()=>{if(hideTimer.current)clearTimeout(hideTimer.current)},[])
  const [desktop,setDesktop]=useState(()=>window.matchMedia("(min-width:768px)").matches)
  useEffect(()=>{const media=window.matchMedia("(min-width:768px)");const update=()=>setDesktop(media.matches);media.addEventListener("change",update);return()=>media.removeEventListener("change",update)},[])
  useEffect(()=>{
@@ -43,21 +46,19 @@ export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSele
   return map.current?.latLngToContainerPoint([lat,lng])
  }
  void view
- return <section className={"pierz-price-workspace "+(mobileMap?"pierz-map-expanded":"")} aria-label={tr("Ceny usługodawców – widok demonstracyjny","Provider prices – demonstration view")}>
-  <div ref={canvas} className="pierz-map-tiles"/>
-  <div className="pierz-map-marker-layer">{(desktop||mobileMap)&&sorted.map(p=>{
+
+ const hovered=providers.find(p=>p.id===hover?.id)
+ return <Box component="section" aria-label={tr("Ceny usługodawców – widok demonstracyjny","Provider prices – demonstration view")} sx={{position:"absolute",inset:0,zIndex:0,overflow:"hidden"}}>
+  <Box ref={canvas} sx={{position:"absolute",inset:0,zIndex:0}}/>
+  <Box sx={{position:"absolute",inset:0,zIndex:2,pointerEvents:"none",overflow:"hidden"}}>{(desktop||mobileMap)&&sorted.map(p=>{
    const price=money(starting(p,chosen),lang)
-   const selected=active===p.id
    const pos=point(p)
+   const selected=active===p.id
    if(!pos||!canvas.current||pos.x<(desktop?(96+Math.min(518,canvas.current.clientWidth-340)+34):45)||pos.y<40||pos.x>canvas.current.clientWidth-45||pos.y>canvas.current.clientHeight-(desktop?30:110))return null
-   return <div key={p.id} className="pierz-map-anchor" style={{left:pos.x,top:pos.y,zIndex:selected?2:1}}><HoverCard.Root openDelay={120} closeDelay={180}>
-    <HoverCard.Trigger asChild><button type="button" className={"pierz-price-marker inline-flex h-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold tabular-nums shadow-sm "+(selected?"border-foreground bg-foreground text-primary-foreground hover:bg-foreground":"border-border bg-background text-foreground hover:border-foreground")} aria-label={p.name+" · "+price} onMouseEnter={()=>onHover(p.id)} onMouseLeave={()=>onHover(null)} onFocus={()=>onHover(p.id)} onBlur={()=>onHover(null)} onClick={()=>onSelect(p)}>{price}</button></HoverCard.Trigger>
-    <HoverCard.Portal><HoverCard.Content side="top" sideOffset={10} collisionPadding={16} className="z-[100] w-80 max-w-[calc(100vw-32px)] rounded-md border border-border bg-background p-3 pierz-elevated outline-none" onMouseEnter={()=>onHover(p.id)} onMouseLeave={()=>onHover(null)}>
-     <ProviderCard provider={p} chosen={chosen} lang={lang} compact/>
-     <Button className="mt-3 h-12 w-full" onClick={()=>onSelect(p)}>{tr("Wybierz","Select provider")}</Button>
-    </HoverCard.Content></HoverCard.Portal>
-   </HoverCard.Root></div>
-  })}</div>
-  <div className="pierz-map-zoom flex flex-col overflow-hidden rounded-md border border-border bg-background pierz-elevated"><Button variant="outline" size="icon" className="size-11 rounded-none border-0 bg-background" aria-label={tr("Powiększ mapę","Zoom in")} onClick={()=>map.current?.zoomIn()}><Plus/></Button><Button variant="outline" size="icon" className="size-11 rounded-none border-0 bg-background" aria-label={tr("Pomniejsz mapę","Zoom out")} onClick={()=>map.current?.zoomOut()}><Minus/></Button></div>
- </section>
+   const show=(anchor:HTMLElement)=>{cancelHide();setHover({id:p.id,anchor});onHover(p.id)}
+   return <Box key={p.id} sx={{position:"absolute",left:pos.x,top:pos.y,transform:"translate(-50%, -50%)",pointerEvents:"auto",zIndex:selected?2:1}}><Button variant="contained" size="small" color={selected?"primary":"inherit"} aria-label={p.name+" · "+price} onMouseEnter={e=>show(e.currentTarget)} onMouseLeave={hide} onFocus={e=>show(e.currentTarget)} onBlur={hide} onClick={()=>{cancelHide();setHover(null);onSelect(p)}}>{price}</Button></Box>
+  })}</Box>
+  <Popper open={!!hovered&&!!hover?.anchor.isConnected} anchorEl={hover?.anchor} placement="top" sx={{zIndex:1300}}>{hovered&&<Paper elevation={6} onMouseEnter={cancelHide} onMouseLeave={hide} onFocus={cancelHide} onBlur={hide} sx={{p:2,width:320,maxWidth:"calc(100vw - 32px)"}}><Stack spacing={2}><ProviderCard provider={hovered} chosen={chosen} lang={lang} compact/><Button variant="contained" fullWidth onClick={()=>{cancelHide();setHover(null);onSelect(hovered)}}>{tr("Wybierz","Select provider")}</Button></Stack></Paper>}</Popper>
+  <Paper elevation={3} sx={{position:"absolute",right:16,zIndex:3,...(desktop?{bottom:40}:{top:"calc(12px + env(safe-area-inset-top))"})}}><Stack divider={<Divider/>}><IconButton aria-label={tr("Powiększ mapę","Zoom in")} onClick={()=>map.current?.zoomIn()}><Add/></IconButton><IconButton aria-label={tr("Pomniejsz mapę","Zoom out")} onClick={()=>map.current?.zoomOut()}><Remove/></IconButton></Stack></Paper>
+ </Box>
 }
