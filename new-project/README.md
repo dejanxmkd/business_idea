@@ -15,4 +15,4 @@ React, TypeScript, Tailwind v4, existing shadcn/Radix controls, Lucide. The late
 
 Desktop OpenStreetMap raster tiles via Leaflet (no API key), constrained to Trójmiasto; illustrative provider price tags with hover cards. Public tiles are for light prototype use subject to https://operations.osmfoundation.org/policies/tiles/; use an appropriate tile provider for production traffic. Mobile retains the list. Max order weight 15 kg, subject to provider capacity. Floating navigation and drawer remain. [Visual audit](design-system/pierz/AUDIT.md).
 
-Design source of truth: [DESIGN.md](DESIGN.md). Airbnb-inspired monochrome component system applies across all customer screens.
+Design source of truth: [DESIGN.md](DESIGN.md). Airbnb reference visual system applies across all customer screens. The free [Airbnb reference kit](design-system/airbnb/USAGE.md) contains original community DESIGN.md, components.html, CSS/JSON tokens, manifest and previews. Radix/shadcn provides the underlying interaction behavior. Chat is strictly locked for both participants until washer acceptance; the prototype enforces this in its local order model, not a server.
