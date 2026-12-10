@@ -59,6 +59,12 @@ try {
   await page.getByRole("button",{name:"Wyczyść",exact:true}).click()
   await page.locator(".provider-row").first().waitFor()
   assert.equal(await page.locator(".provider-row").first().evaluate(el=>getComputedStyle(el).boxShadow),"none","Provider row must remain flat")
+  const cards=await page.locator(".provider-row").evaluateAll(rows=>rows.map(row=>{
+   const r=row.getBoundingClientRect(),photo=row.querySelector(".pierz-provider-photo"),price=row.querySelector(".pierz-provider-price"),name=row.querySelector(".pierz-provider-name")
+   const p=photo.getBoundingClientRect(),v=price.getBoundingClientRect(),n=name.getBoundingClientRect()
+   return {ok:p.width>=60&&p.height>=88&&n.left>p.right&&v.right<=r.right+1&&v.bottom<=r.bottom+1&&row.scrollWidth<=row.clientWidth+1,price:price.textContent}
+  }))
+  assert(cards.length>0&&cards.every(c=>c.ok&&c.price.includes("/kg")),"Washer row geometry or price")
   await check("explore")
   await page.locator(".provider-row").first().click()
   await page.getByRole("button",{name:"Dalej",exact:true}).waitFor()

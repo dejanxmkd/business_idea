@@ -11,3 +11,6 @@ Source radii: 0, 4, 8, 14, 20, 32, full. Spacing 2, 4, 8, 12, 16, 24, 32, 48, 64
 Fullscreen OSM map (map styling is explicitly not specified in the upload), floating navigation and drawer, 432px desktop/400px tablet, mobile Map/List toggle, Gdańsk/Gdynia/Sopot. Keep all existing customer functionality and price logic. 1–15kg subject to provider capacity; no transport. Chat only after washer accepts, terminal accepted chat read-only. Demo only.
 ## Verification
 Source-level polish and targeted skill searches; test current palette, layout, touch targets, keyboard slider and chat acceptance. Release verification must check exact build and Rausch CSS.
+
+## Washer listing refinement — user reference
+Explore and map previews share a photography-led horizontal component: 84px wide rectangular portrait (72px mobile), soft 14px corners, name and black rating at the top, location/distance, turnaround and capacity, and a bottom-aligned price with service basis. Metadata may wrap at narrow widths; never hide a provider name or price. Use actual current price basis and only describe a bundle if the rate includes both services. Keep available services visible when they exceed the quoted basis. Flat white list, no card shadows or separate boxed backgrounds. Other screens remain unchanged.

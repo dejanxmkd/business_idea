@@ -35,3 +35,6 @@ User explicitly rejected card styling. Preserve product and structure. Unslop: e
 
 ## Uploaded Airbnb DESIGN.md implementation
 Supersedes Ocean Blue. Source tokens, type, radii, white surfaces, quiet neutral selections and black stars replace prior palette globally. Keep flat provider/service/order lists, existing layout and interaction primitives. Deep Rausch CTA and ink disabled label are contrast adaptations, 48px joined search segments are deliberate layout preservation. Source leaves map appearance, hover/loading and full error states unspecified; retain current behavior. No Cereal redistribution, no travel-specific features. Both skills consulted; CI runs UX Pro Max and browser checks; visual inspection not inferred from screenshot generation.
+
+## Washer listing reference refinement
+Shared ProviderCard for Explore and map preview. Unslop review: one visual focus (portrait), 12px gap, flat hairline, ink rating, neutral metadata, exact per-kg price, no invented included services. UI/UX Pro Max: large clickable row, keyboard focus preserved, responsive wrapping, reserved image dimensions and lazy loading. No added dependency or altered pricing, order, chat or filters.

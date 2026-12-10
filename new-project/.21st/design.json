@@ -7,6 +7,10 @@
     {
       "name": "PIERZ visual system",
       "value": "User-provided Airbnb alpha DESIGN.md 2026-05-12; Rausch #ff385c, active #e00b41, ink #222222, Inter, neutral states, one elevation tier"
+    },
+    {
+      "name": "Washer listing layout",
+      "value": "User screenshot reference: larger rectangular portrait left, name/rating upper right, location/turnaround/capacity, price and quoted service at bottom; flat list, responsive wraps"
     }
   ]
 }
