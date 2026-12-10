@@ -1,0 +1,41 @@
+import { chromium } from "playwright"
+import assert from "node:assert/strict"
+import { mkdir } from "node:fs/promises"
+await mkdir("audit-results",{recursive:true})
+const browser=await chromium.launch({headless:true})
+try {
+ for(const [name,width,height] of [["desktop",1440,900],["tablet",820,1180],["mobile",390,844],["narrow",360,740]]) {
+  const page=await browser.newPage({viewport:{width,height}})
+  const errors=[],mapRequests=[]
+  page.on("pageerror",e=>errors.push(e.message))
+  page.on("request",r=>{if(/cartocdn|openstreetmap|mapbox|maps\.google/i.test(r.url()))mapRequests.push(r.url())})
+  await page.goto("http://127.0.0.1:4173/",{waitUntil:"domcontentloaded"})
+  await page.locator(".provider-row").first().waitFor()
+  const check=async (screen)=>{
+   const boxes=await page.evaluate(()=>{
+    const rect=s=>{const el=document.querySelector(s);if(!el)return null;const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom,width:r.width,height:r.height}}
+    return {panel:rect(".pierz-panel"),nav:rect(".pierz-nav"),header:rect(".pierz-header"),footer:rect(".pierz-footer"),scroll:rect(".pierz-scroll"),overflow:document.documentElement.scrollWidth>innerWidth}
+   })
+   assert(!boxes.overflow,name+" page overflow")
+   for(const key of ["panel","nav","header","scroll"]){const b=boxes[key];assert(b&&b.width>0&&b.height>0,key+" missing");assert(b.x>=-1&&b.right<=width+1&&b.y>=-1&&b.bottom<=height+1,key+" out of viewport")}
+   if(boxes.footer)assert(boxes.footer.bottom<=boxes.panel.bottom+1&&boxes.scroll.bottom<=boxes.footer.y+1,"footer overlap")
+   assert(width>=768?boxes.nav.right<=boxes.panel.x+1:boxes.panel.bottom<=boxes.nav.y+1,"navigation overlap")
+   await page.screenshot({path:"audit-results/"+name+"-"+screen+".png"})
+  }
+  await check("explore")
+  await page.locator(".provider-row").first().click()
+  await page.getByRole("button",{name:"Dalej",exact:true}).waitFor()
+  await check("configuration")
+  await page.getByRole("button",{name:"Dalej",exact:true}).click()
+  await page.getByRole("button",{name:"Złóż zamówienie",exact:true}).waitFor()
+  await check("checkout")
+  for(const [screen,label] of [["orders","Zamówienia"],["messages","Wiadomości"],["updates","Aktualności"],["profile","Profil"]]){
+    await page.locator("nav").getByRole("button",{name:label,exact:true}).click()
+    await check(screen)
+  }
+  assert.equal(mapRequests.length,0,"Map API requests detected")
+  assert.equal(errors.length,0,errors.join("\n"))
+  console.log(name+": 7 screens, visible shell, no viewport/nav/footer overlap, no map requests or uncaught page errors")
+  await page.close()
+ }
+} finally {await browser.close()}

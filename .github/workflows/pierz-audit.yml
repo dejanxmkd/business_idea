@@ -1,0 +1,56 @@
+name: PIERZ UX audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'new-project/src/**'
+      - 'new-project/package.json'
+      - 'new-project/scripts/customer-smoke.mjs'
+      - '.github/workflows/pierz-audit.yml'
+permissions:
+  contents: read
+jobs:
+  design-intelligence:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: new-project
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run original UI UX Pro Max design system search
+        run: |
+          mkdir -p audit-results
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "local service marketplace minimal mobile" --design-system -p PIERZ -f markdown | tee audit-results/design-system.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "keyboard focus touch target" --domain ux | tee audit-results/accessibility.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "responsive navigation overflow" --domain ux | tee audit-results/responsive.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "accessible inputs dialog" --stack shadcn | tee audit-results/shadcn.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "responsive components state" --stack react | tee audit-results/react.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pierz-design-intelligence
+          path: new-project/audit-results/
+  browser-check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: new-project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run build
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Responsive and customer navigation smoke test
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/pierz-preview.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
+          node scripts/customer-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pierz-responsive-screens
+          path: new-project/audit-results/
