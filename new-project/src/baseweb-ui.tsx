@@ -1,19 +1,21 @@
 import React,{forwardRef,useState,useEffect,Children,cloneElement,isValidElement} from "react"
 import {Button as UberButton} from "baseui/button"
-import {Input} from "baseui/input"
-import {Textarea} from "baseui/textarea"
-import {Select} from "baseui/select"
-import {Checkbox as UberCheckbox,STYLE_TYPE} from "baseui/checkbox"
+import {Input as NativeInput} from "baseui/input"
+import {Textarea as NativeTextarea} from "baseui/textarea"
+import {Select as NativeSelect} from "baseui/select"
+import {Checkbox as NativeCheckbox,STYLE_TYPE} from "baseui/checkbox"
 import {Slider as UberSlider} from "baseui/slider"
 import {Avatar as UberAvatar} from "baseui/avatar"
-import {Tag} from "baseui/tag"
+import {Tag as NativeTag} from "baseui/tag"
 import {Tabs as UberTabs,Tab as UberTab} from "baseui/tabs-motion"
-import {Modal,ModalHeader,ModalBody,ModalFooter} from "baseui/modal"
+import {Modal as NativeModal,ModalHeader,ModalBody,ModalFooter} from "baseui/modal"
 import {Spinner} from "baseui/spinner"
-import {StatefulAccordion,Panel} from "baseui/accordion"
-import {ButtonGroup} from "baseui/button-group"
+import {Accordion as NativeAccordion,Panel as NativePanel} from "baseui/accordion"
+import {ButtonGroup as NativeButtonGroup} from "baseui/button-group"
 import {useStyletron} from "baseui"
 type P=any
+// Bridge duplicate React declaration versions in Base Web dependencies; runtime components unchanged.
+const Input=NativeInput as React.ComponentType<any>,Textarea=NativeTextarea as React.ComponentType<any>,Select=NativeSelect as React.ComponentType<any>,UberCheckbox=NativeCheckbox as React.ComponentType<any>,Tag=NativeTag as React.ComponentType<any>,Modal=NativeModal as React.ComponentType<any>,ButtonGroup=NativeButtonGroup as React.ComponentType<any>,StatefulAccordion=NativeAccordion as React.ComponentType<any>,Panel=NativePanel as React.ComponentType<any>
 const unit=(v:any)=>typeof v==="number"?v*8:v
 function styles(s:P={}){const o:P={};for(const [k,v] of Object.entries(s)){const keys:P={p:["padding"],px:["paddingLeft","paddingRight"],py:["paddingTop","paddingBottom"],mt:["marginTop"],mb:["marginBottom"],ml:["marginLeft"],my:["marginTop","marginBottom"],mx:["marginLeft","marginRight"],gap:["gap"],borderTop:["borderTopWidth"]};if(keys[k])for(const x of keys[k])o[x]=k==="borderTop"?v:unit(v);else o[k]=k==="borderColor"&&v==="divider"?"#E8E8E8":v}if(s.borderTop)o.borderTopStyle="solid";return o}
 export const Box=forwardRef<any,P>(function Box({component:C="div",sx,children,style,...p},ref){return <C {...p} ref={ref} style={{...styles(sx),...style}}>{children}</C>})
@@ -38,7 +40,7 @@ export const ListItemText=({primary,secondary}:P)=><Box sx={{flex:1,minWidth:0}}
 export const ListSubheader=({children}:P)=><Typography variant="subtitle1" sx={{px:2,py:1}}>{children}</Typography>
 export const InputAdornment=({children}:P)=><span style={{display:"inline-flex",alignItems:"center"}}>{children}</span>
 export const MenuItem=({children}:P)=><>{children}</>
-export function TextField({select,multiline,minRows,value,onChange,label,placeholder,children,slotProps,helperText,error,size,fullWidth,type,autoComplete,required}:P){const props:any={value:String(value??""),onChange,placeholder,size:size==="small"?"compact":"default",error,required,"aria-label":label||slotProps?.htmlInput?.["aria-label"]||placeholder};return <Box sx={{width:fullWidth?"100%":undefined}}>{label&&<Typography variant="body2" sx={{mb:.5}}>{label}</Typography>}{select?<Select options={Children.toArray(children).filter(isValidElement).map((c:any)=>({id:c.props.value,label:c.props.children}))} value={[{id:value,label:(Children.toArray(children).find((c:any)=>c.props?.value===value) as any)?.props?.children||value}]} clearable={false} searchable={false} onChange={(v:any)=>onChange({target:{value:v.value[0]?.id??""}})} startEnhancer={slotProps?.input?.startAdornment} aria-label={label}/>:multiline?<Textarea {...props} overrides={{Input:{style:{minHeight:(minRows||3)*24+"px"}}}}/>:<Input {...props} type={type} autoComplete={autoComplete} startEnhancer={slotProps?.input?.startAdornment} endEnhancer={slotProps?.input?.endAdornment}/ >}{helperText&&<Typography variant="caption" color={error?"#C62828":"text.secondary"}>{helperText}</Typography>}</Box>}
+export function TextField({select,multiline,minRows,value,onChange,label,placeholder,children,slotProps,helperText,error,size,fullWidth,type,autoComplete,required}:P){const props:any={value:String(value??""),onChange,placeholder,size:size==="small"?"compact":"default",error,required,"aria-label":label||slotProps?.htmlInput?.["aria-label"]||placeholder};return <Box sx={{width:fullWidth?"100%":undefined}}>{label&&<Typography variant="body2" sx={{mb:.5}}>{label}</Typography>}{select?<Select options={Children.toArray(children).filter(isValidElement).map((c:any)=>({id:c.props.value,label:c.props.children}))} value={[{id:value,label:(Children.toArray(children).find((c:any)=>c.props?.value===value) as any)?.props?.children||value}]} clearable={false} searchable={false} onChange={(v:any)=>onChange({target:{value:v.value[0]?.id??""}})} aria-label={label}/>:multiline?<Textarea {...props} overrides={{Input:{style:{minHeight:(minRows||3)*24+"px"}}}}/>:<Input {...props} type={type} autoComplete={autoComplete} startEnhancer={slotProps?.input?.startAdornment} endEnhancer={slotProps?.input?.endAdornment}/ >}{helperText&&<Typography variant="caption" color={error?"#C62828":"text.secondary"}>{helperText}</Typography>}</Box>}
 export const Checkbox=({checked,onChange,children}:P)=><UberCheckbox checked={checked} onChange={onChange}>{children}</UberCheckbox>
 export const FormControlLabel=({control,label}:P)=>cloneElement(control,{children:label})
 export const Switch=({checked,onChange,inputProps}:P)=><UberCheckbox checked={checked} checkmarkType={STYLE_TYPE.toggle_round} onChange={(e:any)=>onChange(e,e.target.checked)} aria-label={inputProps?.["aria-label"]}/>
