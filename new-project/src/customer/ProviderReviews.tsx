@@ -1,4 +1,4 @@
-import {Star} from "lucide-react"
+import {Star} from "@/material-icons"
 import {type Provider,type Order,type Lang} from "./model"
 
 function Stars({rating}:{rating:number}){
