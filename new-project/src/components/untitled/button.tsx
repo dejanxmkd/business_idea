@@ -8,7 +8,7 @@ import { cx, sortCx } from "@/components/untitled/cx";
 import { isReactComponent } from "@/components/untitled/is-react-component";
 
 export const styles = sortCx({
- common:{root:"group relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap outline-ring transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-40 [&_svg]:shrink-0 [&_svg]:pointer-events-none",icon:"pointer-events-none size-5 shrink-0"},
+ common:{root:"group relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap outline-ring transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:bg-muted disabled:text-disabled disabled:shadow-none [&_svg]:shrink-0 [&_svg]:pointer-events-none",icon:"pointer-events-none size-5 shrink-0"},
  sizes:{
  xs:{root:"h-8 gap-1 rounded-lg px-2.5 text-xs font-semibold",linkRoot:"gap-1"},
  sm:{root:"h-10 gap-2 rounded-lg px-3 text-sm font-medium",linkRoot:"gap-1"},
@@ -17,12 +17,12 @@ export const styles = sortCx({
  xl:{root:"h-14 gap-2 rounded-lg px-5 text-base font-semibold",linkRoot:"gap-1"}
  },
  colors:{
- primary:{root:"bg-primary text-primary-foreground hover:bg-neutral-800"},
+ primary:{root:"bg-primary text-primary-foreground hover:bg-primary-hover"},
  secondary:{root:"border border-input bg-background text-foreground shadow-xs hover:bg-muted"},
  tertiary:{root:"text-foreground hover:bg-muted"},
  "link-color":{root:"text-foreground underline-offset-4 hover:underline"},
  "link-gray":{root:"text-muted-foreground underline-offset-4 hover:underline"},
- "primary-destructive":{root:"bg-destructive text-white hover:opacity-90"},
+ "primary-destructive":{root:"bg-destructive text-primary-foreground hover:opacity-90"},
  "secondary-destructive":{root:"border border-input bg-background text-destructive hover:bg-muted"},
  "tertiary-destructive":{root:"text-destructive hover:bg-muted"},
  "link-destructive":{root:"text-destructive underline-offset-4 hover:underline"}

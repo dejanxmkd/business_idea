@@ -42,9 +42,19 @@ try {
    await page.getByRole("button",{name:"Lista",exact:true}).click()
    await page.locator(".pierz-panel").waitFor({state:"visible"})
   }
+  const colors=await page.evaluate(()=>{
+   const root=getComputedStyle(document.documentElement)
+   const active=getComputedStyle(document.querySelector(".pierz-nav-icon[aria-current=page]"))
+   const selected=getComputedStyle(document.querySelector(".pierz-chip[aria-pressed=true]"))
+   return {primary:root.getPropertyValue("--primary").trim(),nav:active.backgroundColor,chip:selected.backgroundColor}
+  })
+  assert.equal(colors.primary,"#126B82")
+  assert.equal(colors.nav,"rgb(231, 244, 247)")
+  assert.equal(colors.chip,"rgb(231, 244, 247)")
   await check("explore")
   await page.locator(".provider-row").first().click()
   await page.getByRole("button",{name:"Dalej",exact:true}).waitFor()
+  assert.equal(await page.getByRole("button",{name:"Dalej",exact:true}).evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(18, 107, 130)","Primary CTA overridden")
   await check("configuration")
   await page.getByRole("button",{name:"Dalej",exact:true}).click()
   await page.getByRole("button",{name:"Złóż zamówienie",exact:true}).waitFor()

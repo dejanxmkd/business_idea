@@ -3,6 +3,10 @@
     {
       "name": "PIERZ customer direction",
       "value": "Untitled UI React, Uber-style neutral, Inter, fullscreen map, joined vertical search/location"
+    },
+    {
+      "name": "PIERZ color scheme",
+      "value": "Ocean Blue #126B82 with white, ink #172C36 and selected #E7F4F7; centralized semantic tokens, no dark mode or color overrides"
     }
   ]
 }

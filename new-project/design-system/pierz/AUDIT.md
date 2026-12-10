@@ -13,3 +13,6 @@ CI validates build, joined search, city dropdown, fullscreen bounds, mobile togg
 Unslop: Damir Sokolovsky, CC BY 4.0. Untitled UI upstream: MIT. 
 
 Performance follow-up: Tailwind sources explicitly limited to active customer files, excluding archived kits and generated bundles. Details slider and confirmation dialog lazy-loaded on demand. Map remains independent.
+
+## Ocean Blue cascade audit
+Found direct neutral Tailwind colors competing with global tokens, duplicated panel width/radius/shadow, global focus overrides, disabled/hover overrides and !important search/mobile rules. Consolidated palette in index.css, moved embedded/joined controls into React Aria variants, removed inactive dark theme, centralized panel sizing and CTA/selection states. Only reduced-motion accessibility override retains !important. Intentional layout selectors and map inline coordinates remain. Browser computed-style checks added. No functional or layout redesign.
