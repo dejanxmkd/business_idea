@@ -28,3 +28,19 @@
 .service-chip-list .pierz-chip-label,.service-chip-list .pierz-chip[aria-pressed=true] .pierz-chip-label{font-weight:500}
 .pierz-search>button{display:flex;align-items:center;justify-content:center}
 .pierz-location>svg:last-child{margin-left:0;margin-right:0}
+
+/* Home only — compact reference list. */
+.pierz-panel .provider-row{min-height:0;padding:16px 12px;align-items:center}
+.pierz-home-card{display:grid;grid-template-columns:64px minmax(0,1fr) max-content;gap:12px;align-items:center;width:100%;min-width:0;text-align:left;color:var(--foreground);font-weight:400}
+.pierz-home-photo{position:relative;width:64px;height:64px;overflow:hidden;border-radius:12px;background:var(--muted)}
+.pierz-home-photo img{position:relative;width:100%;height:100%;object-fit:cover}
+.pierz-home-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.pierz-home-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;line-height:1.25}
+.pierz-home-name{font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.pierz-home-rating{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:400;white-space:nowrap}
+.pierz-home-rating svg{color:var(--rating-fill);fill:var(--rating-fill)}
+.pierz-home-meta{font-size:13px;line-height:1.35;color:var(--muted-foreground);overflow-wrap:anywhere}
+.pierz-home-price{display:flex;flex-direction:column;align-items:flex-end;gap:4px;white-space:nowrap;line-height:1.2}
+.pierz-home-price>span{font-size:13px;color:var(--muted-foreground)}
+.pierz-home-price>strong{font-size:22px;font-weight:600;letter-spacing:-.03em}
+@media(max-width:420px){.pierz-home-card{grid-template-columns:52px minmax(0,1fr) max-content;gap:9px}.pierz-home-photo{width:52px;height:52px;border-radius:10px}.pierz-home-name{font-size:14px}.pierz-home-meta{font-size:12px}.pierz-home-price>strong{font-size:19px}.pierz-home-heading{gap:4px}}
