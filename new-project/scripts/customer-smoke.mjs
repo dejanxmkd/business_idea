@@ -23,6 +23,23 @@ try {
    assert(width>=768?boxes.nav.right<=boxes.panel.x+1:boxes.panel.bottom<=boxes.nav.y+1,"navigation overlap")
    await page.screenshot({path:"audit-results/"+name+"-"+screen+".png"})
   }
+  await page.locator(".pierz-map-tiles").waitFor()
+  const mapBox=await page.locator(".pierz-map-tiles").boundingBox()
+  assert(mapBox&&Math.abs(mapBox.x)<1&&Math.abs(mapBox.y)<1&&Math.abs(mapBox.width-width)<1&&Math.abs(mapBox.height-height)<1,"Map is not fullscreen")
+  assert.equal(await page.locator(".pierz-search-group [data-slot=input]").count(),1)
+  assert.equal(await page.locator(".pierz-search-group [data-slot=select-trigger]").count(),1)
+  const search=await page.locator(".pierz-search").boundingBox(), location=await page.locator(".pierz-location").boundingBox()
+  assert(search&&location&&Math.abs(search.y+search.height-location.y)<2,"Search and location must be joined vertically")
+  await page.getByRole("button",{name:"Lokalizacja",exact:true}).click()
+  await page.getByRole("option",{name:"Sopot",exact:true}).click()
+  await page.getByRole("button",{name:"Lokalizacja",exact:true}).click()
+  await page.getByRole("option",{name:"Wszystkie lokalizacje",exact:true}).click()
+  if(width<768){
+   await page.getByRole("button",{name:"Mapa",exact:true}).click()
+   await page.locator(".pierz-panel").waitFor({state:"hidden"})
+   await page.getByRole("button",{name:"Lista",exact:true}).click()
+   await page.locator(".pierz-panel").waitFor({state:"visible"})
+  }
   await check("explore")
   await page.locator(".provider-row").first().click()
   await page.getByRole("button",{name:"Dalej",exact:true}).waitFor()
@@ -47,8 +64,7 @@ try {
     await page.locator("nav").getByRole("button",{name:label,exact:true}).click()
     await check(screen)
   }
-  if(width>=768){assert(mapRequests.some(u=>u.includes("tile.openstreetmap.org")),"Expected OSM tile requests");assert.equal(await page.locator(".pierz-map-tiles").count(),1)}
-  else assert.equal(mapRequests.length,0,"Mobile list should not request hidden map tiles")
+  assert(mapRequests.some(u=>u.includes("tile.openstreetmap.org")),"Expected OSM tile requests");assert.equal(await page.locator(".pierz-map-tiles").count(),1)
   assert.equal(errors.length,0,errors.join("\n"))
   console.log(name+": 7 screens, visible shell, no viewport/nav/footer overlap, expected map requests and no uncaught page errors")
   await page.close()
