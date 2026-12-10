@@ -227,3 +227,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline
 
 /* Main floating panel — approved 24px corner radius. */
 .pierz-panel{border-radius:24px!important}
+
+/* Stronger neutral contrast for joined fields and active chips. */
+.pierz-search-group,.pierz-search,.pierz-search:focus-within,.pierz-location,.pierz-location[data-pressed],.pierz-location[data-open]{background:var(--surface-strong)}
+.pierz-location{border-top-color:var(--border)}
+.service-chip-list .pierz-chip[aria-pressed=true] .pierz-chip-label,.pierz-filter[aria-pressed=true] .pierz-chip-label{background:var(--border);color:var(--foreground);font-weight:500;border:0;box-shadow:none}
