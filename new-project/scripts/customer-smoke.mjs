@@ -79,6 +79,12 @@ try {
    return {ok:p.width>=60&&p.height>=88&&n.left>p.right&&v.right<=r.right+1&&v.bottom<=r.bottom+1&&row.scrollWidth<=row.clientWidth+1,price:price.textContent}
   }))
   assert(cards.length>0&&cards.every(c=>c.ok&&c.price.includes("/kg")),"Washer row geometry or price")
+  if(width>=768){
+   await page.locator(".pierz-price-marker").first().waitFor()
+   const markers=await page.locator(".pierz-price-marker").evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect(),pill=el.querySelector(".pierz-price-pill").getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,pill:pill.height}}))
+   assert(markers.every(m=>m.h>=44&&m.pill<=32),"Map marker hit area or visual height")
+   assert(markers.every((m,i)=>markers.every((n,j)=>i===j||m.x+m.w<=n.x||n.x+n.w<=m.x||m.y+m.h<=n.y||n.y+n.h<=m.y)),"Overlapping price tags")
+  }
   await check("explore")
   await page.locator(".provider-row").first().click()
   await page.getByRole("button",{name:"Dalej",exact:true}).waitFor()

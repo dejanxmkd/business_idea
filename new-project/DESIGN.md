@@ -20,3 +20,6 @@ Keep the approved stacked Search/Location, with a quiet hairline and no search s
 
 ## Washer place profile
 Compact fixed header (back chevron and washer name only). Classic equal-width underline tabs using React Aria: Overview, Configure, Reviews; Configure is the default entry to preserve order flow. Overview contains provider availability and rates, Reviews contains the fictional aggregate, locally submitted completed-order reviews and explicitly labeled illustrative samples. Configuration and selections persist when switching tabs, with estimated total and Continue shown only on Configure. No chat before acceptance, no new booking or contact action. Map and remaining customer screens unchanged.
+
+## Map price tags
+Compact 30px white price pill, 13px semibold, thin hairline and subtle shadow, ink/white active state. A 44px transparent hit target preserves touch access. Keep PLN format and precise demo coordinates; suppress overlapping or obscured tags with active provider priority. Hidden crowded tags can be reached by zooming or using the unchanged provider list. Hover preview and click to washer profile remain.

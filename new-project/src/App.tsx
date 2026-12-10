@@ -172,11 +172,11 @@ function App(){
   <aside ref={panel} tabIndex={-1} className={"pierz-panel "+(mobileMap&&screen.kind==="explore"?"pierz-map-only ":"")+(screen.kind!=="explore"?"pierz-focused ":"")+"absolute z-20 flex flex-col overflow-hidden border border-border bg-background md:inset-y-4 md:left-24 "} aria-label={title}>
    
    {screen.kind==="config"?<Tabs selectedKey={providerTab} onSelectionChange={key=>{setProviderTab(key as ProviderTab);requestAnimationFrame(()=>scroll.current?.scrollTo(0,0))}} className="flex min-h-0 flex-1 flex-col" keyboardActivation="automatic">
-   <header className="pierz-header shrink-0 border-b border-border bg-background">{screen.kind!=="explore"&&screen.kind!=="config"&&<div className="flex min-h-18 items-center gap-2 px-5">{stack.length>1&&<Button variant="ghost" size="icon" className="size-11" aria-label={tr("Wróć","Back")} onClick={back}><ArrowLeft/></Button>}<h1 className="min-w-0 flex-1 truncate pierz-screen-title">{title}</h1></div>}{header}</header>
-   <div className="pierz-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain" ref={scroll}>{screen.kind==="config"?<TabPanel key={providerTab} id={providerTab} className="pierz-place-tabpanel">{content}</TabPanel>:content}</div>
+   <header className="pierz-header shrink-0 border-b border-border bg-background">{header}</header>
+   <div className="pierz-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain" ref={scroll}><TabPanel key={providerTab} id={providerTab} className="pierz-place-tabpanel">{content}</TabPanel></div>
    {bottom}
    </Tabs>:<>
-   <header className="pierz-header shrink-0 border-b border-border bg-background">{screen.kind!=="explore"&&screen.kind!=="config"&&<div className="flex min-h-18 items-center gap-2 px-5">{stack.length>1&&<Button variant="ghost" size="icon" className="size-11" aria-label={tr("Wróć","Back")} onClick={back}><ArrowLeft/></Button>}<h1 className="min-w-0 flex-1 truncate pierz-screen-title">{title}</h1></div>}{header}</header>
+   <header className="pierz-header shrink-0 border-b border-border bg-background">{screen.kind!=="explore"&&<div className="flex min-h-18 items-center gap-2 px-5">{stack.length>1&&<Button variant="ghost" size="icon" className="size-11" aria-label={tr("Wróć","Back")} onClick={back}><ArrowLeft/></Button>}<h1 className="min-w-0 flex-1 truncate pierz-screen-title">{title}</h1></div>}{header}</header>
    <div className="pierz-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain" ref={scroll}>{content}</div>
    {bottom}
    </>}

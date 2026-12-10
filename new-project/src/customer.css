@@ -60,7 +60,11 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline
 .pierz-map-tiles .leaflet-tile-pane{filter:saturate(.38)}
 .pierz-map-marker-layer{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .pierz-map-anchor{position:absolute;transform:translate(-50%,-50%);pointer-events:auto}
-.pierz-price-marker{font-size:13px;white-space:nowrap;box-shadow:var(--pierz-shadow);transition:background-color .15s,color .15s,border-color .15s}
+.pierz-price-marker{display:flex;align-items:center;justify-content:center;width:84px;height:44px;padding:0;border:0;background:transparent;outline:none}
+.pierz-price-pill{display:inline-flex;align-items:center;justify-content:center;min-height:30px;max-width:84px;padding:5px 10px;border:1px solid var(--hairline-soft);border-radius:9999px;background:var(--background);color:var(--foreground);font-size:13px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 2px 6px rgb(0 0 0/.15);transition:background-color var(--pierz-motion),color var(--pierz-motion),border-color var(--pierz-motion)}
+.pierz-price-marker[data-active=true] .pierz-price-pill,.pierz-price-marker:hover .pierz-price-pill{background:var(--foreground);color:var(--background);border-color:var(--foreground)}
+.pierz-price-marker:focus-visible .pierz-price-pill{outline:2px solid var(--ring);outline-offset:3px}
+.pierz-price-marker:focus-visible{outline:none}
 .pierz-map-zoom{position:absolute;right:16px;bottom:40px;z-index:3;gap:0}
 .pierz-map-zoom button+button{border-top:1px solid var(--border)}
 .pierz-map-tiles .leaflet-control-attribution{font-size:11px}

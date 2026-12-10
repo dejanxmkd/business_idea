@@ -44,3 +44,6 @@ Found inherited secondary Button outline and old pressed-state Rausch CSS. Repla
 
 ## Washer profile tabs
 Removed redundant photo/metadata from fixed header and scroll-dependent compact toggle. Reused React Aria Tabs with keyboard semantics and 44px targets, neutral underline, flat sections, minimal layout. Configuration remains outside tab state. Overview has only known demo provider data; review examples explicitly labeled, local completed-order reviews integrated. Smoke validates tab transitions, header and persisted weight. No unrelated changes.
+
+## Price tag cleanup
+Removed mixed Tailwind/CSS shadow, border and active state classes. Dedicated visual pill inside 44px hit target. Deterministic collision filtering uses original demo positions and active provider priority. No new dependency. Fixed prior profile Tabs TypeScript narrowing error in duplicated shell. New smoke checks hit size and non-overlap; both design skill guidelines consulted, no manual visual review claimed.
