@@ -27,8 +27,6 @@
     "@vitejs/plugin-react": "^4.3.0",
     "typescript": "^5.7.0",
     "vite": "^6.0.0",
-    "@types/leaflet": "^1.9.16",
-    "@types/styletron-react": "^5.2.0",
-    "@types/styletron-engine-atomic": "^1.1.0"
+    "@types/leaflet": "^1.9.16"
   }
 }
