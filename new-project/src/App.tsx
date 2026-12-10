@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode} from "react"
-import {ArrowLeft,Bell,Check,ChevronLeft,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,X,HelpCircle,FileText,Lock,CheckCircle2,Package, List} from "lucide-react"
+import {ArrowLeft,ArrowRight,Bell,Check,ChevronLeft,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,X,HelpCircle,FileText,Lock,CheckCircle2,Package, List,WashingMachine,Wind,Shirt,Weight} from "lucide-react"
 import {Button,Input,Textarea,SelectField} from "@/components/untitled/controls"
 import {Tooltip} from "@/components/untitled/tooltip"
 import {Tabs,TabList,Tab,TabPanel} from "react-aria-components"
@@ -103,10 +103,20 @@ function App(){
   title=p.name
   header=<><div className="pierz-place-header"><Button variant="ghost" size="icon" className="size-11 shrink-0" aria-label={tr("Wróć","Back")} onClick={back}><ChevronLeft className="size-5"/></Button><h1 className="pierz-place-name">{p.name}</h1></div><TabList className="pierz-place-tabs" aria-label={tr("Profil usługodawcy","Washer profile")}><Tab id="overview" className="pierz-place-tab">{tr("Informacje","Overview")}</Tab><Tab id="reviews" className="pierz-place-tab">{tr("Opinie","Reviews")}</Tab></TabList></>
   if(providerTab==="overview"){
-   content=<><Section title={tr("O usługodawcy","About the washer")}><div className="flex items-center gap-4"><Avatar p={p} size={72}/><div className="min-w-0 flex-1"><Rating p={p}/><p className="mt-2 text-sm text-muted-foreground">{p.city}, {p.area}</p><p className="text-sm text-muted-foreground">{p.distance.toFixed(1)} km</p></div></div><div className="mt-4"><Row left={tr("Czas realizacji","Turnaround")} right={p.hours+" h"}/><Row left={tr("Dostępna waga","Available capacity")} right={p.capacity+" kg"}/></div></Section>
-    <Section title={tr("Usługi i ceny","Services & prices")}>{p.services.map(s=><Row key={s} left={label(s)} right={money(p.rates[s],lang)+"/kg"}/>)}{p.services.includes("washing")&&p.services.includes("drying")&&<Row left={label("bundle")} right={money(p.bundle,lang)+"/kg"}/>}</Section>
-    <Section title={tr("Dostarczenie i odbiór","Drop-off & collection")}><p className="text-sm leading-6 text-muted-foreground">{tr("Dostarcz i odbierz pranie osobiście. Dokładny adres i rozmowa będą dostępne po akceptacji zamówienia.","Drop off and collect your laundry personally. The exact address and chat become available after the washer accepts your request.")}</p></Section></>
-   bottom=footer(primary(tr("Skonfiguruj zamówienie","Configure order"),()=>push({kind:"config",pid:p.id})))
+   const serviceIcons={washing:WashingMachine,drying:Wind,ironing:Shirt}
+   const serviceRows=[...p.services.map(s=>({id:s as string,Icon:serviceIcons[s],name:label(s),price:p.rates[s]})),...(p.services.includes("washing")&&p.services.includes("drying")?[{id:"bundle",Icon:Package,name:label("bundle"),price:p.bundle}]:[])]
+   content=<div className="pierz-washer-overview">
+    <Section title={tr("O usługodawcy","About the washer")}>
+     <div className="pierz-overview-person"><Avatar p={p} size={80}/><div className="min-w-0 flex-1"><div className="pierz-overview-rating"><Rating p={p}/><span className="text-xs text-muted-foreground">{tr("opinii","reviews")}</span></div><div className="pierz-overview-location"><MapPin className="size-4 shrink-0" aria-hidden="true"/><div><p className="text-sm font-medium text-foreground">{p.city}, {p.area}</p><p className="mt-0.5 text-xs">{p.distance.toFixed(1)} km {tr("od Ciebie","away")}</p></div></div></div></div>
+     <div className="pierz-overview-facts">
+      <div className="pierz-overview-fact"><Clock3 className="size-5 shrink-0 text-muted-foreground" aria-hidden="true"/><div className="min-w-0"><span className="pierz-fact-label">{tr("Czas realizacji","Turnaround")}</span><strong className="pierz-fact-value">{p.hours} h</strong></div></div>
+      <div className="pierz-overview-fact"><Weight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true"/><div className="min-w-0"><span className="pierz-fact-label">{tr("Dostępna waga","Available capacity")}</span><strong className="pierz-fact-value">{p.capacity} kg</strong></div></div>
+     </div>
+    </Section>
+    <Section title={tr("Usługi i ceny","Services & prices")}><div className="pierz-overview-rates">{serviceRows.map(({id,Icon,name,price})=><div key={id} className="pierz-overview-rate"><Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true"/><span className="min-w-0 flex-1 text-sm font-medium">{name}</span><span className="pierz-overview-rate-value"><strong>{money(price,lang).replace(/PLN/g,"zł")}</strong><span>/kg</span></span></div>)}</div></Section>
+    <Section title={tr("Dostarczenie i odbiór","Drop-off & collection")}><div className="pierz-overview-note"><MapPin className="size-5 shrink-0 text-muted-foreground" aria-hidden="true"/><div><p className="text-sm font-medium">{tr("Dostarcz i odbierz osobiście","Drop off and collect in person")}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{tr("Bez usługi transportu.","No pickup or delivery service.")}</p></div></div><div className="pierz-overview-note"><Lock className="size-5 shrink-0 text-muted-foreground" aria-hidden="true"/><p className="text-sm leading-5 text-muted-foreground">{tr("Dokładny adres i rozmowa będą dostępne po akceptacji zamówienia.","Exact address and chat unlock after the washer accepts your request.")}</p></div></Section>
+   </div>
+   bottom=footer(<Button className="pierz-start-order h-12 w-full" onClick={()=>push({kind:"config",pid:p.id})}><span>{tr("Zamów usługę","Start order")}</span><ArrowRight className="size-5 shrink-0" aria-hidden="true"/></Button>)
   }else{
    content=<ProviderReviews provider={p} orders={orders} lang={lang}/>
   }

@@ -139,3 +139,28 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline
 .pierz-place-tabpanel[data-focus-visible]{outline:2px solid var(--ring);outline-offset:-2px}
 .pierz-review-row{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid var(--hairline-soft)}
 .pierz-review-row:last-child{border-bottom:0;padding-bottom:0}
+
+/* Overview only: compact profile facts and readable service rate list. */
+.pierz-washer-overview .pierz-section{padding:20px;border-color:var(--hairline-soft)}
+.pierz-washer-overview .pierz-section-title{margin-bottom:16px}
+.pierz-overview-person{display:flex;align-items:center;gap:14px;min-width:0}
+.pierz-overview-person .pierz-avatar{border-radius:14px}
+.pierz-overview-rating{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.pierz-overview-location{display:flex;align-items:flex-start;gap:6px;margin-top:8px;color:var(--muted-foreground)}
+.pierz-overview-location>svg{margin-top:2px}
+.pierz-overview-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;gap:12px}
+.pierz-overview-fact{display:flex;align-items:center;gap:10px;min-width:0}
+.pierz-overview-fact+.pierz-overview-fact{padding-left:12px;border-left:1px solid var(--hairline-soft)}
+.pierz-fact-label{display:block;font-size:12px;line-height:1.35;color:var(--muted-foreground)}
+.pierz-fact-value{display:block;margin-top:3px;font-size:18px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.pierz-overview-rates{display:flex;flex-direction:column}
+.pierz-overview-rate{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 0}
+.pierz-overview-rate+.pierz-overview-rate{border-top:1px solid var(--hairline-soft)}
+.pierz-overview-rate-value{display:flex;align-items:baseline;gap:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pierz-overview-rate-value strong{font-size:15px;font-weight:600}
+.pierz-overview-rate-value>span{font-size:12px;color:var(--muted-foreground)}
+.pierz-overview-note{display:flex;align-items:flex-start;gap:12px}
+.pierz-overview-note+.pierz-overview-note{margin-top:14px}
+.pierz-start-order{position:relative;display:flex;justify-content:center;padding-inline:44px}
+.pierz-start-order>svg{position:absolute;right:16px}
+@media(max-width:767px){.pierz-washer-overview .pierz-section{padding:16px}.pierz-overview-facts{gap:8px}.pierz-overview-fact{gap:8px}.pierz-overview-fact+.pierz-overview-fact{padding-left:8px}}

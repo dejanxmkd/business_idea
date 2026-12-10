@@ -53,3 +53,6 @@ User meant All/Washing/Drying/Ironing, not map prices. Replace space-between wit
 
 ## Separate order configuration
 User clarified Configure is an action, not a tab. Overview is the default profile, Reviews second. Sticky CTA opens a separate nested screen, compact back chevron, no tabs, unchanged pricing and inputs. Back restores Overview and preserves draft. Existing React Aria Tabs and Untitled buttons reused; no added dependencies. Both skills consulted. Added navigation, state retention and checkout tests. Manual visual verification not performed.
+
+## Washer Overview polish
+User screenshot: reduce empty spacing and improve visual hierarchy. Neutral icons only where they help identify information, two-column availability, portrait grouped with location/rating, compact rates with right-aligned currency and unit, concise drop-off and lock notes. Friendly Start order label avoids technical Configure or premature booking confirmation. Preserved flow, all prices and acceptance rule. Source-level Unslop/UX Pro Max guidance consulted. Added overview smoke assertions; no manual visual review claimed.

@@ -23,6 +23,10 @@
     {
       "name": "Washer profile tabs",
       "value": "Overview default, Reviews second. Sticky Configure order CTA on Overview opens separate nested screen without tabs; back returns to Overview and preserves draft."
+    },
+    {
+      "name": "Washer overview refinement",
+      "value": "Compact portrait and metadata, two icon-led facts, flat icon service pricing rows, concise drop-off/acceptance notes; Start order CTA with arrow opens configuration."
     }
   ]
 }
