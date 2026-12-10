@@ -33,16 +33,16 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--ring);outline
 .pierz-location{height:44px;padding-inline:12px;gap:10px;border:0;border-top:1px solid var(--hairline-soft);border-radius:0 0 11px 11px}
 .pierz-location[data-pressed],.pierz-location[data-open]{background:var(--subtle)}
 .pierz-location[data-focus-visible]{outline:1px solid var(--ring);outline-offset:-2px}
-.service-chip-list{display:flex;align-items:center;gap:6px;justify-content:flex-start;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none}
+.service-chip-list{display:flex;align-items:center;gap:6px;justify-content:flex-start;flex-wrap:nowrap;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.service-chip-list::-webkit-scrollbar{display:none}.service-chip-list .pierz-chip{flex:0 0 auto}
 .pierz-chip,.pierz-filter{height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:8px;box-shadow:none;background:transparent;color:var(--foreground);font-size:13px;font-weight:500;line-height:1.3}
 .pierz-chip:hover,.pierz-filter:hover{background:transparent}
 .pierz-chip-label{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:5px 10px;border-radius:9999px;background:var(--surface-strong);color:var(--foreground);white-space:nowrap;transition:background-color var(--pierz-motion),color var(--pierz-motion)}
-.pierz-chip .pierz-chip-label{min-width:44px;min-height:32px;padding:5px 8px;gap:5px;border:0;background:var(--subtle);font-size:12px;font-weight:500;color:var(--foreground)}
-.pierz-chip[aria-pressed=true] .pierz-chip-label{background:var(--surface-strong);color:var(--foreground);font-weight:600}
-.pierz-chip[aria-pressed=false]:hover .pierz-chip-label{background:var(--subtle);color:var(--foreground)}
+.pierz-chip .pierz-chip-label{min-width:44px;min-height:32px;padding:5px 10px;gap:5px;border:0;background:var(--subtle);font-size:12px;font-weight:500;color:var(--muted-foreground)}
+.pierz-chip[aria-pressed=true] .pierz-chip-label{background:var(--selected);color:var(--foreground);font-weight:500}
+.pierz-chip[aria-pressed=false]:hover .pierz-chip-label{background:var(--subtle);color:var(--muted-foreground)}
 .pierz-category-icon{width:14px;height:14px;stroke-width:1.75}
 
-.pierz-filter[aria-pressed=true] .pierz-chip-label{background:var(--selected);color:var(--foreground);font-weight:600}
+.pierz-filter[aria-pressed=true] .pierz-chip-label{background:var(--selected);color:var(--foreground);font-weight:500}
 .pierz-filter[aria-pressed=false]:hover .pierz-chip-label{background:var(--border)}
 .pierz-result-tools{display:flex;align-items:center;gap:8px;min-width:0}
 .pierz-result-count{display:flex;flex:1 1 auto;min-width:0;align-items:center;gap:5px;flex-wrap:wrap;font-size:12px;line-height:1.3;color:var(--muted-foreground)}
