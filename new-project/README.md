@@ -1,14 +1,14 @@
-# PIERZ
+# PIERZ — Customer prototype
 
-Laundry marketplace for Poland. React, TypeScript, Vite, Tailwind CSS v4 and shadcn/ui.
+Customer-only map-first laundry marketplace for Trójmiasto. No provider or administrator screens, transport or real payment processing.
 
-## Required reading before work
-
-- [AGENTS.md](AGENTS.md)
-- [SETUP.md](SETUP.md)
+- [Development rules](AGENTS.md)
+- [Setup](SETUP.md)
 - [UI/UX Pro Max](.agents/skills/ui-ux-pro-max/SKILL.md)
 - [Unslop](.agents/skills/unslop/SKILL.md)
 
-## Local development
+Live: https://dejanxmkd.github.io/business_idea/new-project/
 
-Run `npm install` and `npm run dev` from this directory. The 14 official shadcn component sources and complete design skill directories are committed. This is a starter, not a finished marketplace.
+Development scenario controls: append `?demo=1` to the URL. All providers, orders, locations and messaging are demonstration data. Browser storage persists orders and account preferences.
+
+React, TypeScript, Tailwind v4, existing shadcn/Radix controls, Lucide and Leaflet. The latest customer specification requests Headless UI and Icon Monks; the existing agreed shadcn/Lucide stack is retained for this iteration, pending migration. Pricing follows the new specification: standalone main services, combined washing/drying, fixed extras based on total weight brackets.
