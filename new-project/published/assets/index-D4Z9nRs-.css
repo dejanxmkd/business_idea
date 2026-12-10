@@ -44,3 +44,10 @@
 .pierz-home-price>span{font-size:13px;color:var(--muted-foreground)}
 .pierz-home-price>strong{font-size:22px;font-weight:600;letter-spacing:-.03em}
 @media(max-width:420px){.pierz-home-card{grid-template-columns:52px minmax(0,1fr) max-content;gap:9px}.pierz-home-photo{width:52px;height:52px;border-radius:10px}.pierz-home-name{font-size:14px}.pierz-home-meta{font-size:12px}.pierz-home-price>strong{font-size:19px}.pierz-home-heading{gap:4px}}
+
+/* No selection border on joined search or filter chips; retain keyboard focus. */
+.pierz-search-group,.pierz-search-group:focus-within{border-color:transparent;box-shadow:none;outline:none}
+.pierz-search,.pierz-location,.pierz-location[data-pressed],.pierz-location[data-open]{box-shadow:none;outline:none}
+.pierz-location[data-focus-visible]{outline:2px solid var(--ring);outline-offset:-3px}
+.pierz-chip,.pierz-filter,.pierz-chip[aria-pressed=true],.pierz-filter[aria-pressed=true],.pierz-chip .pierz-chip-label,.pierz-filter .pierz-chip-label{border:0!important;box-shadow:none!important;font-weight:500}
+.pierz-chip:not([data-focus-visible]),.pierz-filter:not([data-focus-visible]){outline:none!important}
