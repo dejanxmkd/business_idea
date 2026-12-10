@@ -1,0 +1,52 @@
+name: Build official Luma Rose preset
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pierz-luma-rose-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pierz-luma-rose-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: shadcn-luma-rose
+          path: luma-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: luma-source/new-project
+        run: npm install --no-audit --no-fund
+      - name: Install official shadcn skill
+        working-directory: luma-source/new-project
+        run: npx --yes skills add shadcn/ui --yes
+      - name: Apply exact Luma Rose preset
+        working-directory: luma-source/new-project
+        run: npx --yes shadcn@latest apply --preset b1VpqWdc --yes
+      - name: Restore original upstream shadcn components
+        working-directory: luma-source/new-project
+        run: npx --yes shadcn@latest add button input textarea label badge avatar checkbox switch slider tabs select dialog accordion toggle toggle-group card tooltip --yes --overwrite
+      - name: Build preview
+        working-directory: luma-source/new-project
+        run: npm run build -- --base=./
+      - name: Publish isolated preview
+        run: |
+          mkdir -p new-project/luma-rose-preview
+          rsync -a --delete luma-source/new-project/dist/ new-project/luma-rose-preview/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add new-project/luma-rose-preview
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish PIERZ Shadcn Uber preview"
+          git pull --rebase origin main
+          git push origin HEAD:main
