@@ -2,7 +2,7 @@ import {lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode} from "re
 import {ArrowLeft,Bell,Check,ChevronLeft,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,X,HelpCircle,FileText,Lock,CheckCircle2,Package, List,WashingMachine,Wind,Shirt,Weight} from "lucide-react"
 import {Button,Input,Textarea,SelectField} from "@/components/untitled/controls"
 import {Tooltip} from "@/components/untitled/tooltip"
-import {Tabs,TabList,Tab,TabPanel} from "react-aria-components"
+import {Tabs,TabList,Tab,TabPanel} from "./material-tabs"
 import {ProviderReviews} from "./customer/ProviderReviews"
 import {ErrorBoundary} from "./customer/ErrorBoundary"
 import {ProviderCard} from "./customer/ProviderCard"
