@@ -1,0 +1,64 @@
+name: Build fresh PIERZ Next.js Luma Rose
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pierz-v2-clean.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pierz-v2-clean
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: pierz-clean-luma
+          path: clean-spec
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Initialize new app from exact official preset
+        run: |
+          CI=1 npx --yes shadcn@latest init --preset b1VpqWdc --template next --name pierz-v2 --yes
+      - name: Install official skill and components
+        working-directory: pierz-v2
+        run: |
+          npx --yes skills add shadcn/ui --yes
+          npx --yes shadcn@latest add button input badge card avatar select tabs slider checkbox textarea separator --yes --overwrite
+      - name: Install clean-room customer screen
+        run: |
+          APP=app
+          if [ -d pierz-v2/src/app ]; then APP=src/app; fi
+          cp clean-spec/pierz-v2-spec/page.tsx pierz-v2/$APP/page.tsx
+          cat > pierz-v2/next.config.ts <<'EOF'
+          import type { NextConfig } from "next";
+          const nextConfig: NextConfig = {
+            output: "export",
+            basePath: "/business_idea/pierz-v2-preview",
+            trailingSlash: true,
+            images: { unoptimized: true },
+          };
+          export default nextConfig;
+          EOF
+      - name: Build Next.js static export
+        working-directory: pierz-v2
+        run: npm run build
+      - name: Publish isolated preview
+        run: |
+          mkdir -p pierz-v2-preview
+          rsync -a --delete pierz-v2/out/ pierz-v2-preview/
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pierz-v2-preview .nojekyll
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish clean PIERZ V2 Next.js preview"
+          git pull --rebase origin main
+          git push origin HEAD:main
