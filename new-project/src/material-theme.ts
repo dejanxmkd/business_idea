@@ -8,7 +8,7 @@ export const materialTheme=createTheme({
  MuiPaper:{defaultProps:{elevation:0}},
  MuiAppBar:{defaultProps:{elevation:0}},
  MuiCard:{defaultProps:{elevation:0}},
- MuiChip:{styleOverrides:{root:{borderRadius:20,fontWeight:500},filledDefault:{backgroundColor:"#F3F3F3"},outlined:{backgroundColor:"#F3F3F3",borderColor:"transparent"},filledPrimary:{backgroundColor:"#141414",color:"#FFFFFF"},outlinedPrimary:{backgroundColor:"#141414",color:"#FFFFFF",borderColor:"#141414","&:hover":{backgroundColor:"#333333"}}}},
+ MuiChip:{styleOverrides:{root:{borderRadius:20,fontWeight:500},filled:{backgroundColor:"#F3F3F3"},outlined:{backgroundColor:"#F3F3F3",borderColor:"transparent"},filledPrimary:{backgroundColor:"#141414",color:"#FFFFFF"},outlinedPrimary:{backgroundColor:"#141414",color:"#FFFFFF",borderColor:"#141414","&:hover":{backgroundColor:"#333333"}}}},
  MuiOutlinedInput:{styleOverrides:{root:{borderRadius:10,backgroundColor:"#F3F3F3","& .MuiOutlinedInput-notchedOutline":{borderColor:"transparent"},"&:hover .MuiOutlinedInput-notchedOutline":{borderColor:"#D0D0D0"},"&.Mui-focused .MuiOutlinedInput-notchedOutline":{borderColor:"#141414"}}}},
  MuiTab:{styleOverrides:{root:{textTransform:"none",fontWeight:600,minHeight:48}}},
  MuiTabs:{styleOverrides:{indicator:{height:3,borderRadius:2}}},
