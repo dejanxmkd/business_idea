@@ -24,7 +24,7 @@ jobs:
           python3 .agents/skills/ui-ux-pro-max/scripts/search.py "local service marketplace minimal mobile" --design-system -p PIERZ -f markdown | tee audit-results/design-system.md
           python3 .agents/skills/ui-ux-pro-max/scripts/search.py "keyboard focus touch target" --domain ux | tee audit-results/accessibility.md
           python3 .agents/skills/ui-ux-pro-max/scripts/search.py "responsive navigation overflow" --domain ux | tee audit-results/responsive.md
-          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "accessible inputs dialog" --stack shadcn | tee audit-results/shadcn.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "accessible inputs dialog" --stack react | tee audit-results/react-controls.md
           python3 .agents/skills/ui-ux-pro-max/scripts/search.py "responsive components state" --stack react | tee audit-results/react.md
       - uses: actions/upload-artifact@v4
         with:
