@@ -50,3 +50,6 @@ Removed mixed Tailwind/CSS shadow, border and active state classes. Dedicated vi
 
 ## Clarified home service tags
 User meant All/Washing/Drying/Ironing, not map prices. Replace space-between with left-aligned natural sizing and 6px gaps. Thin outline, neutral selected treatment, 44px touch targets, unchanged multi-select and 24h control. Restore previous map appearance and remove unrelated marker test; retain profile-tab build fix. Source review using both skills; runtime checks in CI.
+
+## Separate order configuration
+User clarified Configure is an action, not a tab. Overview is the default profile, Reviews second. Sticky CTA opens a separate nested screen, compact back chevron, no tabs, unchanged pricing and inputs. Back restores Overview and preserves draft. Existing React Aria Tabs and Untitled buttons reused; no added dependencies. Both skills consulted. Added navigation, state retention and checkout tests. Manual visual verification not performed.
