@@ -59,3 +59,14 @@
 .pierz-search-group,.pierz-search,.pierz-search:focus-within,.pierz-location,.pierz-location[data-pressed],.pierz-location[data-open]{background:var(--surface-strong)}
 .pierz-location{border-top-color:var(--border)}
 .service-chip-list .pierz-chip[aria-pressed=true] .pierz-chip-label,.pierz-filter[aria-pressed=true] .pierz-chip-label{background:var(--border);color:var(--foreground);font-weight:500;border:0;box-shadow:none}
+
+/* Approved Explore controls — shared hairline, ink selection and consistent type. */
+.pierz-search-group,.pierz-search-group:focus-within{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pierz-search,.pierz-location,.pierz-search .pierz-embedded-input{font-family:inherit;font-size:14px;font-weight:400;line-height:20px;letter-spacing:normal}
+.pierz-location{border-top:1px solid var(--border)}
+.pierz-search>button{margin-right:-4px}
+.pierz-location>svg:last-child{margin:0}
+.service-chip-list .pierz-chip .pierz-chip-label,.pierz-filter .pierz-chip-label{font-family:inherit;font-size:13px;font-weight:500;line-height:18px;padding:7px 10px;min-height:32px;gap:6px;letter-spacing:normal}
+.service-chip-list .pierz-chip[aria-pressed=true] .pierz-chip-label,.pierz-filter[aria-pressed=true] .pierz-chip-label{background:var(--foreground);color:var(--background);font-weight:500;border:0;box-shadow:none}
+.service-chip-list .pierz-chip-label svg{width:14px;height:14px;flex-shrink:0;stroke-width:1.75;color:inherit}
+@media(prefers-reduced-motion:reduce){.pierz-chip-label{transition:none}}
