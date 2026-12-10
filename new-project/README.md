@@ -13,4 +13,4 @@ Development scenario controls: append `?demo=1` to the URL. All providers, order
 
 React, TypeScript, Tailwind v4, existing shadcn/Radix controls, Lucide. The latest customer specification requests Headless UI and Icon Monks; the existing agreed shadcn/Lucide stack is retained for this iteration, pending migration. Pricing follows the new specification: standalone main services, combined washing/drying, fixed extras based on total weight brackets.
 
-Plain neutral background; no map API, tiles, markers or zoom controls. Floating navigation and drawer remain. [Visual audit](design-system/pierz/AUDIT.md).
+Plain neutral background; no map API, tiles or zoom controls; illustrative price markers with provider hover cards. Floating navigation and drawer remain. [Visual audit](design-system/pierz/AUDIT.md).

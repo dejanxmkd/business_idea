@@ -1,4 +1,6 @@
 # PIERZ — Customer visual system
-Customer-only. Trójmiasto. Floating navigation and persistent drawer on desktop; plain neutral workspace, no map API or map controls. Mobile uses full available space above five-item navigation.
+Customer-only. Trójmiasto. Floating navigation and persistent drawer on desktop; plain neutral workspace, no map API or map controls; interactive demo price markers on plain desktop workspace. Mobile uses full available space above five-item navigation.
 White surfaces, neutral-100 canvas, neutral-900 primary, neutral-600 secondary, neutral-500 metadata, amber rating stars, green/amber statuses. System sans-serif. 12px metadata, 14px body, 15–16px provider names, 18px screen title, 20–24px totals. 4px spacing scale, 20px drawer padding, 16px on small screens; 44px secondary controls, 48px primary buttons, 52px square avatars; 8px controls and 16px panels. Quiet shadows. Lucide and shadcn remain.
 No gradients, decorative effects, welcome headlines or new features. Sticky header/footer; content only scrolls. Preserve pricing, accepted-order-only messaging, order lifecycle and local demo state.
+
+Navigation: icon-only 64px rail, no wordmark or persistent labels. Accessible names and shadcn Tooltip on hover/focus. Price markers use shadcn Button and HoverCard; positions are illustrative, not GPS. Softener uses single-selection ToggleGroup instead of visible radio buttons. Selection rows and list actions use shadcn Button. No new business features.

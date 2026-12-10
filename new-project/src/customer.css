@@ -5,7 +5,6 @@ button:disabled{cursor:not-allowed}
 button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #525252;outline-offset:2px}
 .pierz-panel,.pierz-nav{box-shadow:0 2px 12px rgb(0 0 0/.035)}
 .pierz-scroll{scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
-.nav-label{max-width:100%;white-space:normal;line-height:1.15;text-align:center}
 .service-chip-list{scrollbar-width:thin;scrollbar-color:#e5e5e5 transparent}
 .pierz-header [data-slot=select-trigger] svg{flex-shrink:0}
 .pierz-header [data-slot=input]{outline:none}
@@ -15,7 +14,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media(min-width:768px) and (max-width:900px){.pierz-panel{width:400px}}
 @media(max-width:767px){
  .pierz-nav{inset:auto 0 0;height:calc(68px + env(safe-area-inset-bottom));padding:4px 6px env(safe-area-inset-bottom);border-top:1px solid #e5e5e5;align-items:center;box-shadow:none}
- .pierz-nav button{height:56px;font-size:10px;gap:4px}
+ .pierz-nav{justify-content:space-around;gap:4px}.pierz-nav button{height:48px;width:48px;gap:0}
  .pierz-nav button svg{width:22px;height:22px}
  .pierz-panel{inset:8px 8px calc(76px + env(safe-area-inset-bottom));border-radius:16px}
  .pierz-panel .provider-row{padding-inline:16px;gap:8px}
@@ -23,5 +22,17 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
  .pierz-panel .service-chip-list button{flex-shrink:0}
  .pierz-scroll{scrollbar-width:none}
 }
-@media(max-width:389px){.pierz-nav button{font-size:9px}.pierz-panel .provider-row{padding-inline:12px}.pierz-header>div,.pierz-footer{padding-inline:12px}}
+@media(max-width:389px){.pierz-panel .provider-row{padding-inline:12px}.pierz-header>div,.pierz-footer{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Neutral demonstration canvas: markers are not GPS positions. */
+.pierz-price-workspace{display:none}
+@media(min-width:768px){
+ .pierz-price-workspace{position:absolute;inset:16px 16px 16px 544px;display:grid;place-items:center;overflow:auto;scrollbar-width:thin}
+ .pierz-price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:space-evenly;justify-items:center;align-items:center;width:100%;height:100%;min-height:320px;gap:12px;padding:12px}
+ .pierz-price-marker{font-size:13px;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s}
+ .pierz-price-marker:nth-child(3n){transform:translateY(12px)}
+ .pierz-price-marker:nth-child(4n+1){transform:translateY(-8px)}
+}
+@media(min-width:768px) and (max-width:1100px){.pierz-price-grid{grid-template-columns:repeat(2,minmax(0,1fr));min-height:540px;gap:8px}.pierz-price-workspace{left:544px}.pierz-price-marker{font-size:12px;padding-inline:8px}}
+@media(min-width:768px) and (max-width:900px){.pierz-price-workspace{left:512px}}
