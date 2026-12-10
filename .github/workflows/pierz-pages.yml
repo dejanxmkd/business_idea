@@ -9,6 +9,7 @@ on:
       - 'new-project/index.html'
       - 'new-project/vite.config.ts'
       - '.github/workflows/pierz-pages.yml'
+      - '.github/workflows/pierz-audit.yml'
 
 permissions:
   contents: read

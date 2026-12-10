@@ -43,7 +43,7 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: npm install --no-save playwright
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install chromium
       - name: Responsive and customer navigation smoke test
         run: |
           npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/pierz-preview.log 2>&1 &
