@@ -9,6 +9,7 @@ try {
   const errors=[],mapRequests=[]
   page.on("pageerror",e=>errors.push(e.message))
   page.on("request",r=>{if(/cartocdn|openstreetmap|mapbox|maps\.google/i.test(r.url()))mapRequests.push(r.url())})
+  await page.route("https://tile.openstreetmap.org/**",route=>route.fulfill({status:200,contentType:"image/png",body:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a0yQAAAAASUVORK5CYII=","base64")}))
   await page.goto("http://127.0.0.1:4173/",{waitUntil:"domcontentloaded"})
   await page.locator(".provider-row").first().waitFor()
   const check=async (screen)=>{
@@ -33,9 +34,10 @@ try {
     await page.locator("nav").getByRole("button",{name:label,exact:true}).click()
     await check(screen)
   }
-  assert.equal(mapRequests.length,0,"Map API requests detected")
+  if(width>=768){assert(mapRequests.some(u=>u.includes("tile.openstreetmap.org")),"Expected OSM tile requests");assert.equal(await page.locator(".pierz-map-tiles").count(),1)}
+  else assert.equal(mapRequests.length,0,"Mobile list should not request hidden map tiles")
   assert.equal(errors.length,0,errors.join("\n"))
-  console.log(name+": 7 screens, visible shell, no viewport/nav/footer overlap, no map requests or uncaught page errors")
+  console.log(name+": 7 screens, visible shell, no viewport/nav/footer overlap, expected map requests and no uncaught page errors")
   await page.close()
  }
 } finally {await browser.close()}

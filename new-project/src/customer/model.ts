@@ -26,9 +26,10 @@ const people=[
 ["Michał Zając","Gdynia","Chylonia",54.544,18.473,6.1,54]
 ] as const
 const male=new Set([3,7,11,15,19])
-export const providers:Provider[]=people.map(([name,city,area,lat,lng,distance,portrait],i)=>({id:i+1,name,city,area,lat,lng,distance,rating:[4.9,4.8,5,4.9,4.7,4.9,4.8][i%7],reviews:12+(i*17)%91,hours:[12,24,24,48,36,12,24][i%7],capacity:[10,8,12,6,9,10,7][i%7],services:i%5===1?["washing","drying"]:i%9===8?["ironing"]:i%7===6?["drying","ironing"]:["washing","drying","ironing"],rates:{washing:449+i%6*40,drying:299+i%4*50,ironing:599+i%5*60},bundle:649+i%6*40,extras:{folding:[300,500,800,1100].map(x=>x+i%3*50),ironing:[1000,1500,2500,3200].map(x=>x+i%4*100),sorting:[300,500,800,1000].map(x=>x+i%3*50)},photo:"https://randomuser.me/api/portraits/"+(male.has(i)?"men":"women")+"/"+portrait+".jpg"}))
+export const providers:Provider[]=people.map(([name,city,area,lat,lng,distance,portrait],i)=>({id:i+1,name,city,area,lat,lng,distance,rating:[4.9,4.8,5,4.9,4.7,4.9,4.8][i%7],reviews:12+(i*17)%91,hours:[12,24,24,48,36,12,24][i%7],capacity:[15,10,12,8,15,13,9][i%7],services:i%5===1?["washing","drying"]:i%9===8?["ironing"]:i%7===6?["drying","ironing"]:["washing","drying","ironing"],rates:{washing:449+i%6*40,drying:299+i%4*50,ironing:599+i%5*60},bundle:649+i%6*40,extras:{folding:[300,500,800,1100].map(x=>x+i%3*50),ironing:[1000,1500,2500,3200].map(x=>x+i%4*100),sorting:[300,500,800,1000].map(x=>x+i%3*50)},photo:"https://randomuser.me/api/portraits/"+(male.has(i)?"men":"women")+"/"+portrait+".jpg"}))
 export const mainServices:MainService[]=["washing","drying","ironing"]
 export const extraServices:Extra[]=["folding","ironing","sorting"]
+export const MAX_WEIGHT=15
 export type Config={services:MainService[];weight:number;softener:boolean;extras:Extra[];notes:string}
 export const initialConfig=(p:Provider,chosen:MainService[]=[]):Config=>({services:chosen.length?chosen.filter(s=>p.services.includes(s)):[p.services[0]],weight:Math.min(5,p.capacity),softener:false,extras:[],notes:""})
 export type PriceLine={key:string;amount:number}
@@ -56,7 +57,7 @@ export function change(o:Order,status:Status,note?:string):Order{return {...o,st
 export function newOrder(p:Provider,c:Config):Order{const at=now();return {id:"PZ-"+uid().slice(0,6).toUpperCase(),provider:p,config:{...c,services:[...c.services],extras:[...c.extras]},status:"pending",estimate:total(p,c),accepted:false,events:[{id:uid(),status:"pending",at,read:true}],messages:[],created:at}}
 export function confirmWeight(o:Order,weight:number):Order{
  if(o.status!=="dropoff"&&!(o.status==="approval"&&o.rejected))return o
- if(!Number.isFinite(weight)||weight<1||weight>o.provider.capacity)return o
+ if(!Number.isFinite(weight)||weight<1||weight>Math.min(MAX_WEIGHT,o.provider.capacity))return o
  const price=total(o.provider,{...o.config,weight})
  return change({...o,actual:weight,revision:price,rejected:false,approved:price===o.estimate?price:undefined},price===o.estimate?"received":"approval")
 }

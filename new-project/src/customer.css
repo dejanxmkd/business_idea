@@ -25,18 +25,19 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 @media(max-width:389px){.pierz-panel .provider-row{padding-inline:12px}.pierz-header>div,.pierz-footer{padding-inline:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* Neutral demonstration canvas: markers are not GPS positions. */
+/* OpenStreetMap viewport, with geographic demo price tags. */
 .pierz-price-workspace{display:none}
 @media(min-width:768px){
- .pierz-price-workspace{position:absolute;inset:16px 16px 16px 560px;display:grid;place-items:center;overflow:auto;scrollbar-width:thin}
- .pierz-price-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:space-evenly;justify-items:center;align-items:center;width:100%;height:100%;min-height:320px;gap:12px;padding:12px}
+ .pierz-price-workspace{position:absolute;inset:0 0 0 544px;display:block;overflow:hidden;background:#e8eae7}
+ .pierz-map-tiles{position:absolute;inset:0;z-index:0;background:#e8eae7}
+ .pierz-map-tiles .leaflet-tile-pane{filter:saturate(.45)}
+ .pierz-map-marker-layer{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+ .pierz-map-anchor{position:absolute;transform:translate(-50%,-50%);pointer-events:auto}
  .pierz-price-marker{font-size:13px;white-space:nowrap;transition:background-color .15s,color .15s,border-color .15s}
- .pierz-price-marker:nth-child(3n){transform:translateY(12px)}
- .pierz-price-marker:nth-child(4n+1){transform:translateY(-8px)}
+ .pierz-map-zoom{position:absolute;right:16px;bottom:40px;z-index:3}
+ .pierz-map-tiles .leaflet-control-attribution{font-size:11px}
 }
-@media(min-width:768px) and (max-width:1100px){.pierz-price-grid{grid-template-columns:repeat(2,minmax(0,1fr));min-height:540px;gap:8px}.pierz-price-workspace{left:560px}.pierz-price-marker{font-size:12px;padding-inline:8px}}
-@media(min-width:768px) and (max-width:900px){.pierz-price-workspace{left:512px}}
-
+@media(min-width:768px) and (max-width:900px){.pierz-price-workspace{left:496px}}
 /* PIERZ consumer system: adapted from Airbnb community reference, not a brand clone. */
 .pierz-shell{background:#f7f7f7}
 .pierz-panel{border-radius:20px}
@@ -68,8 +69,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 .pierz-scroll [data-slot=slider-track]{height:4px}
 .pierz-scroll [data-slot=slider-thumb]{width:26px;height:26px;border:1px solid var(--input);box-shadow:0 2px 6px #0002}
 .pierz-price-marker{box-shadow:0 2px 5px #0000000d}
-@media(min-width:768px){.pierz-price-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-@media(min-width:768px) and (max-width:1100px){.pierz-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:767px){
  .pierz-section{padding:20px 16px}
  .pierz-section-title{font-size:17px}

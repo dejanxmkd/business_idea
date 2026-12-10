@@ -140,7 +140,7 @@ function App(){
   bottom=footer(primary(tr("Wyślij opinię","Submit review"),()=>{update(order.id,o=>({...o,review:{rating:review,text:reviewText.trim()}}));setNotice(tr("Dziękujemy za opinię","Review submitted"));back()},review<1))
  }
  return <main className="pierz-shell relative isolate h-dvh w-full overflow-hidden bg-muted text-foreground">
-  <PriceMarkers providers={results} chosen={chosen} lang={lang} active={hoveredProvider??p?.id??null} onSelect={openProvider} onHover={setHoveredProvider}/>
+  <PriceMarkers city={city} providers={results} chosen={chosen} lang={lang} active={hoveredProvider??p?.id??null} onSelect={openProvider} onHover={setHoveredProvider}/>
   <nav aria-label={tr("Nawigacja","Navigation")} className="pierz-nav absolute z-20 flex bg-white md:inset-y-4 md:left-4 md:w-16 md:flex-col md:gap-2 md:rounded-2xl md:border md:p-2 md:shadow-sm">
 
    <TooltipProvider delayDuration={180}>{navs.map(({id,icon:Icon})=>{const unread=id==="updates"?updateCount:id==="messages"?messageCount:0;return <Tooltip key={id}><TooltipTrigger asChild><Button variant="ghost" size="icon" aria-label={label(id)} aria-current={nav===id?"page":undefined} onClick={()=>go(id)} className={"pierz-nav-icon relative size-12 shrink-0 rounded-lg "+(nav===id?"bg-muted text-neutral-950":"text-muted-foreground hover:bg-muted hover:text-neutral-950")+" "+(id==="profile"?"md:mt-auto":"")}><Icon className="size-6!" strokeWidth={1.8}/>{unread>0&&<span className="absolute right-2 top-2 size-2.5 rounded-full border-2 border-white bg-neutral-900"/>}</Button></TooltipTrigger><TooltipContent side="right" sideOffset={10}>{label(id)}{unread>0?" · "+unread:""}</TooltipContent></Tooltip>})}</TooltipProvider>
