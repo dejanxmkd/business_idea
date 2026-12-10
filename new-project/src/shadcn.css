@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@theme { --font-sans: "Uber Move Text", "Uber Move", "DM Sans Variable", Arial, sans-serif; }
+:root { font-family: var(--font-sans); color: #141414; background: #fff; font-synthesis: none; -webkit-font-smoothing: antialiased; }
+body { margin: 0; }
+button, input, textarea, select { font: inherit; }
+button { touch-action: manipulation; }
+aside:focus { outline: none; }
+.leaflet-container { font-family: var(--font-sans); }
