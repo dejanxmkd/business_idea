@@ -18,3 +18,6 @@ All screens use the same controls: Explore, provider details, service config, ch
 Keep map chunk lazy, avatars lazy/async with fallback, no extra runtime UI kit or map engine. Preserve compiled GitHub Pages fallback and live script verification. CI runs UI/UX Pro Max queries, build and responsive browser tests. Unslop passes: spacing, color, icons, copy, typography, layout, details, visuals, motion; record source and browser verification separately.
 
 Accessibility polish: visible control boundaries, 44px search/filters/nav targets, invalid field hints and autocomplete, focus on nested panel, selected language semantics, safe-area and short landscape rules. The Ocean Blue palette and layout are unchanged.
+
+## Minimal list direction
+Flat rows rather than cards: small circular portraits, name and rating, secondary metadata, right-aligned per-kg price and capacity. No row elevation or surrounding boxes; one quiet divider. Service and extra selections are flat rows with small check controls; no individually bordered tiles. Order status is a small semantic dot plus label, not a filled badge. Order tabs use a single underline. Map popover is compact, and elevation belongs only to floating panels and overlays. Preserve all services, price data, accessibility and navigation.

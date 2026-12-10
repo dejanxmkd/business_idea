@@ -29,3 +29,6 @@ Direction: local laundry exchange for residents; calm, precise, neighborly; coas
 8. Visuals: keep the actual map and demo portraits; no decorative additions.
 9. Motion: restrained pressed feedback; keep reduced-motion behavior.
 Source review found no gradient, fake badge, decorative emoji or active archived UI styles. Browser tests extend to 375px/reduced motion and landscape, target sizes, search clear and slider keyboard operation. Visual inspection is not claimed solely from screenshot generation. UI/UX Pro Max targeted searches run in CI; output to be checked separately.
+
+## Minimal list refinement
+User explicitly rejected card styling. Preserve product and structure. Unslop: eliminate boxed selections and filled status pills, reduce avatar size, align pricing and metadata, remove redundant shadows, simplify tabs, retain one divider and one accent. Preserve full map, compound search, controls, touch targets, and customer rules. Browser smoke adds flat-row style checks.
