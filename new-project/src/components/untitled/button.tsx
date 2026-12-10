@@ -8,10 +8,10 @@ import { cx, sortCx } from "@/components/untitled/cx";
 import { isReactComponent } from "@/components/untitled/is-react-component";
 
 export const styles = sortCx({
- common:{root:"group relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap outline-ring transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:bg-muted disabled:text-disabled disabled:shadow-none [&_svg]:shrink-0 [&_svg]:pointer-events-none",icon:"pointer-events-none size-5 shrink-0"},
+ common:{root:"group relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap outline-ring transition-colors duration-150 data-[pressed]:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:bg-muted disabled:text-disabled disabled:shadow-none [&_svg]:shrink-0 [&_svg]:pointer-events-none",icon:"pointer-events-none size-5 shrink-0"},
  sizes:{
  xs:{root:"h-8 gap-1 rounded-lg px-2.5 text-xs font-semibold",linkRoot:"gap-1"},
- sm:{root:"h-10 gap-2 rounded-lg px-3 text-sm font-medium",linkRoot:"gap-1"},
+ sm:{root:"h-11 gap-2 rounded-lg px-3 text-sm font-medium",linkRoot:"gap-1"},
  md:{root:"h-11 gap-2 rounded-lg px-3.5 text-sm font-semibold",linkRoot:"gap-1"},
  lg:{root:"h-12 gap-2 rounded-lg px-4 text-base font-semibold",linkRoot:"gap-1"},
  xl:{root:"h-14 gap-2 rounded-lg px-5 text-base font-semibold",linkRoot:"gap-1"}

@@ -52,6 +52,7 @@ export const Slider = ({ labelPosition = "default", minValue = 0, maxValue = 100
                             {values.map((_, index) => {
                                 return (
                                     <AriaSliderThumb
+                                        aria-label={rest["aria-label"]}
                                         key={index}
                                         data-slot="slider-thumb"
                                         index={index}

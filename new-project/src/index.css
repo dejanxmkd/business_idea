@@ -54,7 +54,7 @@
  --muted:#F1F5F6; --muted-foreground:#536772; --muted-icon:#687D87;
  --secondary:var(--muted); --secondary-foreground:var(--foreground);
  --accent:var(--selected); --accent-foreground:var(--primary-hover);
- --border:#E0E8EB; --input:#B9C9D0; --ring:var(--primary);
+ --border:#E0E8EB; --input:#81949D; --ring:var(--primary);
  --destructive:#B42318; --success:#176346; --success-soft:#E9F6EE;
  --warning:#805200; --warning-soft:#FFF4D9;
  --rating:#966000; --rating-fill:#F3B742;

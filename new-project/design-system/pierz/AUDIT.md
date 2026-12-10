@@ -16,3 +16,16 @@ Performance follow-up: Tailwind sources explicitly limited to active customer fi
 
 ## Ocean Blue cascade audit
 Found direct neutral Tailwind colors competing with global tokens, duplicated panel width/radius/shadow, global focus overrides, disabled/hover overrides and !important search/mobile rules. Consolidated palette in index.css, moved embedded/joined controls into React Aria variants, removed inactive dark theme, centralized panel sizing and CTA/selection states. Only reduced-motion accessibility override retains !important. Intentional layout selectors and map inline coordinates remain. Browser computed-style checks added. No functional or layout redesign.
+
+## Follow-up — 2026-12-10, both skills
+Direction: local laundry exchange for residents; calm, precise, neighborly; coastal water and clean fabric; real map and provider availability are the content moments; signature is the synchronized price tag. Light polish, not a new visual identity.
+1. Spacing: search clear and chips 44px, consistent group spacing, section title gap 16px.
+2. Color: retain Ocean Blue; stronger input boundary for non-text contrast.
+3. Icons: remove forced check size, align rating icon; unread count exposed.
+4. Copy: shorter search placeholder; errors identify specific invalid profile fields.
+5. Typography: 18px section title and unchanged Inter scale.
+6. Layout: respect top safe areas, compact short-height landscape headers and modal overflow.
+7. Details: native autocomplete, inline invalid fields, nested-panel focus, keyboard slider label, language pressed state.
+8. Visuals: keep the actual map and demo portraits; no decorative additions.
+9. Motion: restrained pressed feedback; keep reduced-motion behavior.
+Source review found no gradient, fake badge, decorative emoji or active archived UI styles. Browser tests extend to 375px/reduced motion and landscape, target sizes, search clear and slider keyboard operation. Visual inspection is not claimed solely from screenshot generation. UI/UX Pro Max targeted searches run in CI; output to be checked separately.

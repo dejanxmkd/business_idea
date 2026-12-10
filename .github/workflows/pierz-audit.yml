@@ -26,6 +26,12 @@ jobs:
           python3 .agents/skills/ui-ux-pro-max/scripts/search.py "responsive navigation overflow" --domain ux | tee audit-results/responsive.md
           python3 .agents/skills/ui-ux-pro-max/scripts/search.py "accessible inputs dialog" --stack react | tee audit-results/react-controls.md
           python3 .agents/skills/ui-ux-pro-max/scripts/search.py "responsive components state" --stack react | tee audit-results/react.md
+      - name: Targeted UX Pro Max accessibility searches
+        run: |
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "touch target minimum" --domain ux | tee audit-results/touch.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "inline validation error" --domain ux | tee audit-results/forms.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "focus management keyboard" --domain ux | tee audit-results/keyboard.md
+          python3 .agents/skills/ui-ux-pro-max/scripts/search.py "reduced motion accessibility" --domain ux | tee audit-results/motion.md
       - uses: actions/upload-artifact@v4
         with:
           name: pierz-design-intelligence
