@@ -1,0 +1,43 @@
+name: Build Material UI preview
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pierz-material-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pierz-material-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          ref: material-ui
+          path: material-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: material-source/new-project
+        run: npm install --no-audit --no-fund
+      - name: Build preview
+        working-directory: material-source/new-project
+        run: npm run build -- --base=./
+      - name: Publish isolated preview
+        run: |
+          mkdir -p new-project/material-preview
+          rsync -a --delete material-source/new-project/dist/ new-project/material-preview/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add new-project/material-preview
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish PIERZ Material UI preview"
+          git pull --rebase origin main
+          git push origin HEAD:main
