@@ -1,5 +1,5 @@
 import {lazy,Suspense,useEffect,useMemo,useRef,useState,type ReactNode} from "react"
-import {ArrowLeft,LayoutGrid,Bell,Check,ChevronLeft,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,X,HelpCircle,FileText,Lock,CheckCircle2,Package, List,WashingMachine,Wind,Shirt,Weight} from "lucide-react"
+import {ArrowLeft,LayoutGrid,Bell,Check,ChevronLeft,ChevronRight,Clock3,Globe2,MapPin,MessageCircle,Search,Send,Shield,ShoppingBag,Star,UserRound,X,HelpCircle,FileText,Lock,CheckCircle2,Package, List,WashingMachine,Wind,Shirt,Weight,Wallet} from "lucide-react"
 import {Button,Input,Textarea,SelectField} from "@/components/untitled/controls"
 import {Tooltip} from "@/components/untitled/tooltip"
 import {Tabs,TabList,Tab,TabPanel} from "react-aria-components"
@@ -91,11 +91,11 @@ function App(){
    <div className="service-chip-list" role="group" aria-label={tr("Usługi","Services")}>
     <Button className="pierz-chip" aria-pressed={!chosen.length} variant="ghost" onClick={()=>setChosen([])}><span className="pierz-chip-label"><LayoutGrid className="pierz-category-icon size-4" aria-hidden="true"/><span>{tr("Wszystkie","All")}</span></span></Button>
     {mainServices.map(s=>{const Icon={washing:WashingMachine,drying:Wind,ironing:Shirt}[s];return <Button key={s} aria-pressed={chosen.includes(s)} variant="ghost" className="pierz-chip" onClick={()=>setChosen(old=>old.includes(s)?old.filter(x=>x!==s):[...old,s])}><span className="pierz-chip-label"><Icon className="pierz-category-icon size-4" aria-hidden="true"/><span>{label(s)}</span></span></Button>})}
+    {([{id:"nearest",label:tr("Najbliżej","Nearest"),Icon:MapPin},{id:"price",label:tr("Najtańsze","Lowest price"),Icon:Wallet},{id:"rating",label:tr("Najlepsze oceny","Top rated"),Icon:Star}]).map(({id,label,Icon})=><Button key={id} type="button" variant="ghost" aria-pressed={sort===id} className="pierz-chip" onClick={()=>setSort(id)}><span className="pierz-chip-label"><Icon className="size-4 shrink-0" aria-hidden="true"/><span>{label}</span></span></Button>)}
+    <Button type="button" variant="ghost" aria-pressed={fast} aria-label={tr("Do 24 h","Within 24 h")} className="pierz-chip" onClick={()=>setFast(!fast)}><span className="pierz-chip-label"><Clock3 className="size-4 shrink-0" aria-hidden="true"/>24 h</span></Button>
    </div>
    <div className="pierz-result-tools">
     <div className="pierz-result-count"><span aria-live="polite"><strong className="text-foreground">{results.length}</strong> {tr("osób","providers")}</span><span className="pierz-demo-label" title={tr("Dane demonstracyjne","Demo data")}>Demo</span></div>
-    <SelectField value={sort} onChange={setSort} label={tr("Sortuj","Sort")} appearance="compact" className="pierz-sort" options={[{id:"nearest",label:tr("Najbliżej","Nearest")},{id:"price",label:tr("Najtańsze","Lowest price")},{id:"rating",label:tr("Najlepsze oceny","Top rated")}]}/>
-    <Button variant="ghost" aria-pressed={fast} aria-label={tr("Do 24 h","Within 24 h")} className="pierz-filter" onClick={()=>setFast(!fast)}><span className="pierz-chip-label"><Clock3 className="size-3.5 shrink-0"/>24 h</span></Button>
    </div>
   </div>
   content=results.length?results.map(p=><Button type="button" variant="ghost" key={p.id} onClick={()=>openProvider(p)} className={"provider-row flex h-auto min-h-[128px] justify-start whitespace-normal rounded-none w-full items-stretch border-b border-border px-4 py-4 text-left transition-colors hover:bg-subtle focus-visible:outline-2 focus-visible:outline-offset-[-2px] "+(hoveredProvider===p.id?"bg-subtle":"")} onMouseEnter={()=>setHoveredProvider(p.id)} onMouseLeave={()=>setHoveredProvider(null)} onFocus={()=>setHoveredProvider(p.id)} onBlur={()=>setHoveredProvider(null)}><ProviderCard provider={p} chosen={chosen} lang={lang}/></Button>):<Empty icon={<Search/>}><p>{tr("Brak wyników dla tych filtrów","No providers match these filters")}</p><Button variant="outline" onClick={()=>{setCity("All");setQuery("");setChosen([]);setFast(false);setSort("nearest")}}>{tr("Wyczyść filtry","Clear filters")}</Button></Empty>
