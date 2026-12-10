@@ -59,3 +59,6 @@ User screenshot: reduce empty spacing and improve visual hierarchy. Neutral icon
 
 ## Soft interaction pass
 User requested removal of internal option separators and CTA arrow, Airbnb-like status pills and icon category controls. All status types mapped to shared semantic tokens; reused same status renderer in list, detail, chat, timeline and updates. Secondary outline fixed at shared button source, not screen overrides. Kept list section boundaries and map markers. Both skill guidelines consulted, computed-style checks added. No manual visual inspection claimed.
+
+## Profile/chips/status refinement
+Both skill source guidelines applied: larger portrait and drawer, preserve map space by matching map padding and marker exclusion to new width; consolidate rating tokens; remove check from softener and keep accessible aria-pressed state; clear privacy title/subtitle; grouped profile rows; compact horizontal service chips fix previous tablet header height failure; no dots in status pills, no unrelated blue status palette. Existing green/warning/error tokens and archived amber used with light tints; gold fill is previous PIERZ gold, not a claim of official Airbnb brand yellow. CI assertions for widths, gold stars, softener, privacy and dotless statuses. No manual visual inspection claimed.

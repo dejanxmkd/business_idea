@@ -33,7 +33,7 @@ export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSele
   const m=map.current;if(!m)return
   const bounds:Record<string,[[number,number],[number,number]]>={All:[[54.335,18.455],[54.56,18.665]],"Gdańsk":[[54.335,18.55],[54.42,18.67]],Sopot:[[54.425,18.52],[54.468,18.58]],Gdynia:[[54.47,18.46],[54.56,18.565]]}
   const w=m.getSize().x
-  const left=desktop?(w<=900?512:544):32
+  const left=desktop?96+Math.min(518,w-340)+16:32
   m.fitBounds(bounds[city]??bounds.All,{paddingTopLeft:[left,desktop?40:76],paddingBottomRight:[40,desktop?40:100],maxZoom:13.5,animate:false})
   setView(v=>v+1)
  },[city,desktop,mobileMap])
@@ -49,7 +49,7 @@ export function PriceMarkers({mobileMap,city,providers,chosen,lang,active,onSele
    const price=money(starting(p,chosen),lang)
    const selected=active===p.id
    const pos=point(p)
-   if(!pos||!canvas.current||pos.x<(desktop?(canvas.current.clientWidth<=900?530:562):45)||pos.y<40||pos.x>canvas.current.clientWidth-45||pos.y>canvas.current.clientHeight-(desktop?30:110))return null
+   if(!pos||!canvas.current||pos.x<(desktop?(96+Math.min(518,canvas.current.clientWidth-340)+34):45)||pos.y<40||pos.x>canvas.current.clientWidth-45||pos.y>canvas.current.clientHeight-(desktop?30:110))return null
    return <div key={p.id} className="pierz-map-anchor" style={{left:pos.x,top:pos.y,zIndex:selected?2:1}}><HoverCard.Root openDelay={120} closeDelay={180}>
     <HoverCard.Trigger asChild><button type="button" className={"pierz-price-marker inline-flex h-11 items-center justify-center rounded-full border px-3.5 text-sm font-semibold tabular-nums shadow-sm "+(selected?"border-foreground bg-foreground text-primary-foreground hover:bg-foreground":"border-border bg-background text-foreground hover:border-foreground")} aria-label={p.name+" · "+price} onMouseEnter={()=>onHover(p.id)} onMouseLeave={()=>onHover(null)} onFocus={()=>onHover(p.id)} onBlur={()=>onHover(null)} onClick={()=>onSelect(p)}>{price}</button></HoverCard.Trigger>
     <HoverCard.Portal><HoverCard.Content side="top" sideOffset={10} collisionPadding={16} className="z-[100] w-80 max-w-[calc(100vw-32px)] rounded-md border border-border bg-background p-3 pierz-elevated outline-none" onMouseEnter={()=>onHover(p.id)} onMouseLeave={()=>onHover(null)}>

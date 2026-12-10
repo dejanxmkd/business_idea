@@ -31,6 +31,10 @@
     {
       "name": "Soft interaction styling",
       "value": "Borderless selectable rows with soft hover/selected backgrounds; semantic status pills; home icons with borderless chips; light secondary outlines; text-only Start order."
+    },
+    {
+      "name": "Profile and chip refinement",
+      "value": "518px responsive floating drawer; 96px overview portrait; gold rating stars; black/white checkless softener; title/subtitle privacy note; grouped flat account profile; inline icon/text chips and dotless brand-token statuses."
     }
   ]
 }

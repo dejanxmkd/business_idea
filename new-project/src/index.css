@@ -65,11 +65,11 @@
  --border:#dddddd; --hairline-soft:#ebebeb; --input:#c1c1c1; --ring:#222222;
  --destructive:#c13515; --success:#176346; --success-soft:#f7f7f7;
  --warning:#805200; --warning-soft:#f7f7f7;
- --status-waiting-bg:#fff3dc; --status-waiting-text:#805200;
- --status-active-bg:#edf4fa; --status-active-text:#315a79;
- --status-success-bg:#e8f5ed; --status-success-text:#176346;
- --status-ended-bg:#fceceb; --status-ended-text:#a12c27;
- --rating:#222222; --rating-fill:#222222;
+ --status-waiting-bg:#f8efdf; --status-waiting-text:var(--warning);
+ --status-active-bg:var(--surface-strong); --status-active-text:var(--foreground);
+ --status-success-bg:#e3ece9; --status-success-text:var(--success);
+ --status-ended-bg:#f8e7e3; --status-ended-text:var(--destructive);
+ --rating:#c47700; --rating-fill:#f3b742;
  --inverse:#222222; --inverse-foreground:#ffffff; --disabled:#6a6a6a;
  --map-canvas:#f2f2f2; --scrollbar:#c1c1c1;
  --pierz-shadow:0 0 0 1px rgb(0 0 0/.02),0 2px 6px rgb(0 0 0/.04),0 4px 8px rgb(0 0 0/.1);
