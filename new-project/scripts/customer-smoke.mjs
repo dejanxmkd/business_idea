@@ -128,7 +128,9 @@ try {
   if(await page.locator(".pierz-option").count()===2){
    assert.equal(await page.locator(".pierz-option svg").count(),0,"Softener must have no check icon")
    await page.locator(".pierz-option").last().click()
-   assert.equal(await page.locator(".pierz-option[aria-pressed=true]").evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(34, 34, 34)")
+   await page.waitForFunction(()=>{const el=document.querySelector(".pierz-option[aria-pressed=true]");return el&&getComputedStyle(el).backgroundColor==="rgb(34, 34, 34)"})
+   assert.equal(await page.locator(".pierz-option").last().getAttribute("aria-pressed"),"true")
+   assert.equal(await page.locator(".pierz-option[aria-pressed=true]").evaluate(el=>getComputedStyle(el).color),"rgb(255, 255, 255)")
    await page.locator(".pierz-option").first().click()
   }
   await check("configuration")
