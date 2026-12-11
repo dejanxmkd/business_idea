@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'new-project/src/**'
-      - 'new-project/package.json'
-      - 'new-project/scripts/customer-smoke.mjs'
+      - 'pierz/src/**'
+      - 'pierz/package.json'
+      - 'pierz/scripts/customer-smoke.mjs'
       - '.github/workflows/pierz-audit.yml'
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: new-project
+        working-directory: pierz
     steps:
       - uses: actions/checkout@v4
       - name: Run original UI UX Pro Max design system search
@@ -35,12 +35,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: pierz-design-intelligence
-          path: new-project/audit-results/
+          path: pierz/audit-results/
   browser-check:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: new-project
+        working-directory: pierz
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,4 +59,4 @@ jobs:
         if: always()
         with:
           name: pierz-responsive-screens
-          path: new-project/audit-results/
+          path: pierz/audit-results/

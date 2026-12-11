@@ -25,18 +25,18 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        working-directory: uber-source/new-project
+        working-directory: uber-source/pierz
         run: npm install --no-audit --no-fund
       - name: Build preview
-        working-directory: uber-source/new-project
+        working-directory: uber-source/pierz
         run: npm run build -- --base=./
       - name: Publish isolated preview
         run: |
-          mkdir -p new-project/uber-preview
-          rsync -a --delete uber-source/new-project/dist/ new-project/uber-preview/
+          mkdir -p pierz/uber-preview
+          rsync -a --delete uber-source/pierz/dist/ pierz/uber-preview/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add new-project/uber-preview
+          git add pierz/uber-preview
           git diff --cached --quiet && exit 0
           git commit -m "Publish PIERZ Uber Material preview"
           git pull --rebase origin main

@@ -25,18 +25,18 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        working-directory: shadcn-source/new-project
+        working-directory: shadcn-source/pierz
         run: npm install --no-audit --no-fund
       - name: Build preview
-        working-directory: shadcn-source/new-project
+        working-directory: shadcn-source/pierz
         run: npm run build -- --base=./
       - name: Publish isolated preview
         run: |
-          mkdir -p new-project/shadcn-preview
-          rsync -a --delete shadcn-source/new-project/dist/ new-project/shadcn-preview/
+          mkdir -p pierz/shadcn-preview
+          rsync -a --delete shadcn-source/pierz/dist/ pierz/shadcn-preview/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add new-project/shadcn-preview
+          git add pierz/shadcn-preview
           git diff --cached --quiet && exit 0
           git commit -m "Publish PIERZ Shadcn Uber preview"
           git pull --rebase origin main

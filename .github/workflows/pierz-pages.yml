@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'new-project/src/**'
-      - 'new-project/package.json'
-      - 'new-project/index.html'
-      - 'new-project/vite.config.ts'
-      - 'new-project/scripts/customer-smoke.mjs'
+      - 'pierz/src/**'
+      - 'pierz/package.json'
+      - 'pierz/index.html'
+      - 'pierz/vite.config.ts'
+      - 'pierz/scripts/customer-smoke.mjs'
       - '.github/workflows/pierz-pages.yml'
       - '.github/workflows/pierz-audit.yml'
 
@@ -33,10 +33,10 @@ jobs:
           node-version: '22'
       - uses: actions/configure-pages@v5
       - name: Install dependencies
-        working-directory: new-project
+        working-directory: pierz
         run: npm install
       - name: Build PIERZ
-        working-directory: new-project
+        working-directory: pierz
         run: |
           npm run build -- --base=./
           python3 - <<'PY'
@@ -51,12 +51,12 @@ jobs:
             echo "::error::Newer commit exists; refusing to publish a stale fallback. Run the workflow for the latest main commit."
             exit 1
           else
-            mkdir -p new-project/published
+            mkdir -p pierz/published
             # Retain previously published hashed assets so cached HTML remains functional.
-            cp -R new-project/dist/. new-project/published/
+            cp -R pierz/dist/. pierz/published/
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add -f new-project/published
+            git add -f pierz/published
             if ! git diff --cached --quiet; then
               git commit -m "PIERZ: publish compiled static fallback"
               git push origin HEAD:main
@@ -64,12 +64,14 @@ jobs:
           fi
       - name: Preserve existing static site files and add PIERZ
         run: |
-          mkdir -p _site/new-project
+          mkdir -p _site/pierz
           find . -maxdepth 1 -type f \( -name '*.html' -o -name '*.js' -o -name '*.css' \) -exec cp {} _site/ \;
           if [ -d assets ]; then cp -R assets _site/assets; fi
-          cp -R new-project/dist/. _site/new-project/
-          mkdir -p _site/new-project/published
-          cp -R new-project/dist/. _site/new-project/published/
+          if [ -d giannos ]; then cp -R giannos _site/giannos; fi
+          if [ -d pierz-v2-preview ]; then cp -R pierz-v2-preview _site/pierz-v2-preview; fi
+          cp -R pierz/dist/. _site/pierz/
+          mkdir -p _site/pierz/published
+          cp -R pierz/dist/. _site/pierz/published/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -93,7 +95,7 @@ jobs:
           python3 - <<'PY'
           import urllib.request, re, time, urllib.parse, os, hashlib
           expected=os.environ['GITHUB_SHA']
-          base = 'https://dejanxmkd.github.io/business_idea/new-project/'
+          base = 'https://dejanxmkd.github.io/business_idea/pierz/'
           for i in range(15):
               try:
                   def fetch(url):
