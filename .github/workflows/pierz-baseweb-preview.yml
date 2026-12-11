@@ -25,15 +25,15 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        working-directory: baseweb-source/pierz
+        working-directory: baseweb-source/new-project
         run: npm install --no-audit --no-fund
       - name: Build preview
-        working-directory: baseweb-source/pierz
+        working-directory: baseweb-source/new-project
         run: npm run build -- --base=./
       - name: Publish isolated preview
         run: |
           mkdir -p pierz/baseweb-preview
-          rsync -a --delete baseweb-source/pierz/dist/ pierz/baseweb-preview/
+          rsync -a --delete baseweb-source/new-project/dist/ pierz/baseweb-preview/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pierz/baseweb-preview

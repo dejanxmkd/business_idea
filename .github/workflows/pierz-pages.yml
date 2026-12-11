@@ -70,6 +70,7 @@ jobs:
           if [ -d giannos ]; then cp -R giannos _site/giannos; fi
           if [ -d pierz-v2-preview ]; then cp -R pierz-v2-preview _site/pierz-v2-preview; fi
           cp -R pierz/dist/. _site/pierz/
+          for preview in pierz/*-preview; do if [ -d "$preview" ]; then cp -R "$preview" _site/pierz/; fi; done
           mkdir -p _site/pierz/published
           cp -R pierz/dist/. _site/pierz/published/
           touch _site/.nojekyll

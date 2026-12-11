@@ -25,18 +25,18 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        working-directory: default-source/pierz
+        working-directory: default-source/new-project
         run: npm install --no-audit --no-fund
       - name: Restore original upstream shadcn components
-        working-directory: default-source/pierz
+        working-directory: default-source/new-project
         run: npx --yes shadcn@latest add button input textarea label badge avatar checkbox switch slider tabs select dialog accordion toggle toggle-group card tooltip --yes --overwrite
       - name: Build preview
-        working-directory: default-source/pierz
+        working-directory: default-source/new-project
         run: npm run build -- --base=./
       - name: Publish isolated preview
         run: |
           mkdir -p pierz/shadcn-default-preview
-          rsync -a --delete default-source/pierz/dist/ pierz/shadcn-default-preview/
+          rsync -a --delete default-source/new-project/dist/ pierz/shadcn-default-preview/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pierz/shadcn-default-preview

@@ -41,7 +41,7 @@ jobs:
           import type { NextConfig } from "next";
           const nextConfig: NextConfig = {
             output: "export",
-            basePath: "/business_idea/pierz-v2-preview",
+            basePath: "/business_idea/pierz/v2-clean-preview",
             trailingSlash: true,
             images: { unoptimized: true },
           };
@@ -52,12 +52,12 @@ jobs:
         run: npm run build
       - name: Publish isolated preview
         run: |
-          mkdir -p pierz-v2-preview
-          rsync -a --delete pierz-v2/out/ pierz-v2-preview/
+          mkdir -p pierz/v2-clean-preview
+          rsync -a --delete pierz-v2/out/ pierz/v2-clean-preview/
           touch .nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pierz-v2-preview .nojekyll
+          git add pierz/v2-clean-preview .nojekyll
           git diff --cached --quiet && exit 0
           git commit -m "Publish clean PIERZ V2 Next.js preview"
           git pull --rebase origin main

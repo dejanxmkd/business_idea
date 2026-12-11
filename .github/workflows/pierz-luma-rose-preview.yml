@@ -25,24 +25,24 @@ jobs:
         with:
           node-version: '22'
       - name: Install dependencies
-        working-directory: luma-source/pierz
+        working-directory: luma-source/new-project
         run: npm install --no-audit --no-fund
       - name: Install official shadcn skill
-        working-directory: luma-source/pierz
+        working-directory: luma-source/new-project
         run: npx --yes skills add shadcn/ui --yes
       - name: Apply exact Luma Rose preset
-        working-directory: luma-source/pierz
+        working-directory: luma-source/new-project
         run: npx --yes shadcn@latest apply --preset b1VpqWdc --yes
       - name: Restore original upstream shadcn components
-        working-directory: luma-source/pierz
+        working-directory: luma-source/new-project
         run: npx --yes shadcn@latest add button input textarea label badge avatar checkbox switch slider tabs select dialog accordion toggle toggle-group card tooltip --yes --overwrite
       - name: Build preview
-        working-directory: luma-source/pierz
+        working-directory: luma-source/new-project
         run: npm run build -- --base=./
       - name: Publish isolated preview
         run: |
           mkdir -p pierz/luma-rose-preview
-          rsync -a --delete luma-source/pierz/dist/ pierz/luma-rose-preview/
+          rsync -a --delete luma-source/new-project/dist/ pierz/luma-rose-preview/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pierz/luma-rose-preview
