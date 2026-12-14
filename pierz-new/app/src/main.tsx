@@ -46,7 +46,7 @@ function LocationSearch() {
 
   const cityAreas = districts[city] ?? []
   const visibleAreas = cityAreas.filter(area => normalize(area).includes(normalize(query.trim())))
-  const areaText = !city ? "Choose neighbourhoods" : areas[0] ?? "All areas"
+  const areaText = !city ? "Choose areas" : areas[0] ?? "All areas"
   const extraAreas = Math.max(0, areas.length - 1)
 
   function changeCity(value: string) {
