@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client"
 import { LocationSearch } from "./components/location-search"
+import { Button } from "./components/ui"
 import { Star } from "./components/icons"
 import logo from "./assets/lala_logo.svg"
 import heroPhoto from "./assets/lala-hero-photo.webp"
@@ -11,14 +12,19 @@ import "./index.css"
 
 function Header() {
   return (
-    <header className="flex min-h-20 items-center justify-center px-4 py-3">
+    <header className="site-header">
       <nav className="site-nav" aria-label="Main navigation">
         <a href="#home" aria-label="Lala home" className="brand-link">
           <img src={logo} alt="Lala" width="1115" height="562" />
         </a>
-        <a href="#washer-search" aria-current="page">Find washers</a>
-        <a href="#how-it-works" aria-disabled="true" onClick={event => event.preventDefault()}>How it works</a>
-        <a href="#for-washers" aria-disabled="true" onClick={event => event.preventDefault()}>Become a washer</a>
+        <div className="nav-links">
+          <a href="#how-it-works" aria-disabled="true" onClick={event => event.preventDefault()}>How it works</a>
+          <a href="#for-washers" aria-disabled="true" onClick={event => event.preventDefault()}>Become a washer</a>
+        </div>
+        <div className="nav-account">
+          <a href="#login" aria-disabled="true" onClick={event => event.preventDefault()}>Log in</a>
+          <Button variant="dark" aria-disabled="true">Sign up</Button>
+        </div>
       </nav>
     </header>
   )

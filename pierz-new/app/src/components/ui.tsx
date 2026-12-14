@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, type ButtonHTMLAttributes, type ReactNode, typ
 import { createPortal } from "react-dom"
 
 export function Button({ variant = "primary", size = "default", className = "", ...props }: ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "quiet"
+  variant?: "primary" | "quiet" | "dark"
   size?: "default" | "small"
 }) {
   return <button type="button" className={["ui-button", "ui-button--" + variant, size === "small" ? "ui-button--small" : "", className].join(" ")} {...props} />
