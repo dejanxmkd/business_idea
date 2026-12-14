@@ -12,6 +12,7 @@ import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "@/components/ui/tooltip"
 import { districts } from "@/lib/districts"
 import logo from "./assets/lala_logo.svg"
+import heroPhoto from "./assets/lala-hero-photo.webp"
 import avatar1 from "./assets/lala-avatar-1.webp"
 import avatar2 from "./assets/lala-avatar-2.webp"
 import avatar3 from "./assets/lala-avatar-3.webp"
@@ -184,7 +185,7 @@ function LocationSearch() {
 
         <Button className="search-cta" type="submit">Find washers</Button>
       </form>
-      {status && <p className="mt-3 text-sm text-muted-foreground" role="status">{status}</p>}
+      {status && <p className="mt-3 text-sm text-white/90" role="status">{status}</p>}
     </div>
   )
 }
@@ -215,23 +216,31 @@ function Hero() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="home-main">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-inner">
-            <div className="hero-content">
-              <h1 id="hero-title" className="hero-title">
-                <span className="block">Laundry, done</span>
-                <span className="block">by a neighbour.</span>
-              </h1>
-              <p className="description">
-                Drop your bag at a neighbour’s place nearby. They wash, dry and fold it. You approve the price after weighing and pay only when you pick it up.
-              </p>
-              <LocationSearch />
-              <SocialProof />
-            </div>
-            <div className="hero-visual" aria-hidden="true" />
+          <img
+            className="hero-photo"
+            src={heroPhoto}
+            alt=""
+            width="1672"
+            height="941"
+            fetchPriority="high"
+            decoding="async"
+          />
+          <div className="hero-content">
+            <h1 id="hero-title" className="hero-title">
+              <span className="block">Your neighbour</span>
+              <span className="block">does the laundry.</span>
+            </h1>
+            <p className="description">
+              Drop your bag nearby. It comes back washed and dried. Pay at pickup.
+            </p>
+            <LocationSearch />
           </div>
         </section>
+        <div className="hero-social">
+          <SocialProof />
+        </div>
       </main>
     </>
   )
