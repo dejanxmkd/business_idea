@@ -1,0 +1,3 @@
+# PIERZ project instructions
+
+Use the complete upstream UNSLOP skill in .agents/skills/unslop/SKILL.md for UI work; read its references when applicable. It is vendored with the upstream scripts, agent configuration, reference images and license. Use actual shadcn/ui New York components, Tailwind CSS v4, and locally embedded Icon Monks SVGs. Preserve Manrope, #D4F36A, and the original hero content unless the user asks for a change. Do not introduce new sections or unrelated features. Maintain desktop side gutters at a maximum of 112px. Keep the hero content and search on the left and the reserved visual on the right. Build source is app/; GitHub Actions publishes the compiled preview to index.html. Do not manually overwrite compiled files.

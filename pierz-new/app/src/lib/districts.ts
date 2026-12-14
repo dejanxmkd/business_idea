@@ -1,5 +1,5 @@
 export const districts: Record<string, string[]> = {
   'Gdańsk':['Aniołki','Brętowo','Brzeźno','Chełm','Jasień','Kokoszki','Krakowiec-Górki Zachodnie','Letnica','Matarnia','Młyniska','Nowy Port','Oliwa','Olszynka','Orunia Górna-Gdańsk Południe','Orunia-Św. Wojciech-Lipce','Osowa','Piecki-Migowo','Przeróbka','Przymorze Małe','Przymorze Wielkie','Rudniki','Siedlce','Stogi','Strzyża','Suchanino','Śródmieście','Ujeścisko-Łostowice','VII Dwór','Wrzeszcz Dolny','Wrzeszcz Górny','Wyspa Sobieszewska','Wzgórze Mickiewicza','Zaspa-Młyniec','Zaspa-Rozstaje','Żabianka-Wejhera-Jelitkowo-Tysiąclecia'],
   'Gdynia':['Babie Doły','Chwarzno-Wiczlino','Chylonia','Cisowa','Dąbrowa','Działki Leśne','Grabówek','Kamienna Góra','Karwiny','Leszczynki','Mały Kack','Obłuże','Oksywie','Orłowo','Pogórze','Pustki Cisowskie-Demptowo','Redłowo','Śródmieście','Wielki Kack','Witomino','Wzgórze Św. Maksymiliana'],
-  'Sopot':['Brodwino','Dolny Sopot','Górny Sopot','Kamienny Potok','Karlikowo','Stawowie','Świemirowo','Przylesie','Osiedle Mickiewicza','Centrum','Wyścigi']
+  'Sopot':['Brodwino','Dolny Sopot','Górny Sopot','Kamienny Potok','Karlikowo','Leśna Polana','Stawowie','Świemirowo','Przylesie','Osiedle Mickiewicza','Centrum','Wyścigi']
 };
