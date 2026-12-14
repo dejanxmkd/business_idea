@@ -51,9 +51,9 @@ function Hero() {
             <form className="search" id="washer-search" onSubmit={search}>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <button type="button" id="city-trigger" className="location-trigger" aria-label={"City: "+(city||"Choose city")}>
+                  <button type="button" id="city-trigger" className="location-trigger" aria-labelledby="city-label city-value">
                     <MapPin className="size-5 shrink-0"/>
-                    <span className="min-w-0 flex-1 text-left"><span className="block text-xs text-muted-foreground">City</span><span className="block truncate text-sm font-medium">{city||"Choose city"}</span></span>
+                    <span className="min-w-0 flex-1 text-left"><span id="city-label" className="block text-xs text-muted-foreground">City</span><span id="city-value" className="block truncate text-sm font-medium">{city||"Choose city"}</span></span>
                     <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground"/>
                   </button>
                 </DropdownMenuTrigger>
@@ -63,14 +63,15 @@ function Hero() {
               </DropdownMenu>
               <Popover open={areasOpen} onOpenChange={open=>{setAreasOpen(open);if(!open)setQuery("")}}>
                 <PopoverTrigger asChild>
-                  <button type="button" className="location-trigger" disabled={!city} aria-label={"Neighbourhood: "+areaText}>
-                    <span className="min-w-0 flex-1 text-left"><span className="block text-xs text-muted-foreground">Neighbourhood</span><span className="block truncate text-sm font-medium">{areaText}</span></span>
+                  <button type="button" className="location-trigger" disabled={!city} aria-labelledby="neighbourhood-label neighbourhood-value">
+                    <span className="min-w-0 flex-1 text-left"><span id="neighbourhood-label" className="block text-xs text-muted-foreground">Neighbourhood</span><span id="neighbourhood-value" className="block truncate text-sm font-medium">{areaText}</span></span>
                     <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground"/>
                   </button>
                 </PopoverTrigger>
                 <PopoverContent align="start" sideOffset={8} collisionPadding={16} className="w-80 max-w-[calc(100vw-32px)]" aria-label={"Choose neighbourhoods in "+city}>
                   <div className="mb-3 space-y-1"><h2 className="text-sm font-semibold">{city}</h2><p className="text-xs text-muted-foreground">Choose neighbourhoods</p></div>
-                  <Input type="text" name="district-query" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search neighbourhoods" aria-label="Search neighbourhoods" autoComplete="off"/>
+                  <label htmlFor="district-query" className="mb-2 block text-sm font-medium">Neighbourhoods</label>
+                  <Input id="district-query" type="text" name="district-query" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search neighbourhoods" aria-label="Search neighbourhoods" autoComplete="off"/>
                   <div className="mt-3 max-h-64 space-y-1 overflow-y-auto">
                     <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm" htmlFor="all-areas"><Checkbox id="all-areas" checked={areas.length===0} onCheckedChange={checked=>{if(checked===true){setAreas([]);setStatus("")}}}/><span><span className="block font-medium">{city}, entire city</span><span className="block text-xs text-muted-foreground">All neighbourhoods</span></span></label>
                     {visibleAreas.map(area=><label className="flex min-h-9 cursor-pointer items-center gap-3 text-sm" key={area} htmlFor={"area-"+cityAreas.indexOf(area)}><Checkbox id={"area-"+cityAreas.indexOf(area)} checked={areas.includes(area)} onCheckedChange={checked=>toggleArea(area,checked===true)}/><span>{area}</span></label>)}
