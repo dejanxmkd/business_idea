@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react"
 import { createRoot } from "react-dom/client"
-import { MapPin, Star, ChevronDownIcon } from "@/components/icons"
+import { MapPin, Star, ChevronDownIcon, CheckIcon } from "@/components/icons"
 import { Button } from "@/components/ui/button"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem } from "@/components/ui/dropdown-menu"
+import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@/components/ui/avatar"
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
@@ -49,41 +50,50 @@ function Hero() {
             <h1 id="hero-title">Laundry, done<br/>by a <span className="accent">neighbour.</span></h1>
             <p className="description">Drop your bag at a neighbour’s place nearby. They wash, dry and fold it. You approve the price after weighing and pay only when you pick it up.</p>
             <form className="search" id="washer-search" onSubmit={search}>
-              <div className="search-field">
-                <Select name="city" value={city} onValueChange={changeCity}>
-                  <SelectTrigger id="city-trigger" aria-label="City" className="hero-select-trigger">
-                    <MapPin className="field-icon"/>
-                    <span className="field-body"><span className="field-label">City</span><SelectValue placeholder="Choose city"/></span>
-                  </SelectTrigger>
-                  <SelectContent position="popper" sideOffset={14} align="start" className="hero-menu">
-                    {Object.keys(districts).map(name=><SelectItem key={name} value={name}>{name}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="search-field">
-                <Popover open={areasOpen} onOpenChange={open=>{setAreasOpen(open);if(!open)setQuery("")}}>
-                  <PopoverTrigger asChild>
-                    <button type="button" className="hero-select-trigger" disabled={!city} aria-label={"Neighbourhood: "+areaText}>
-                      <span className="field-body"><span className="field-label">Neighbourhood</span><span className="selected-value">{areaText}</span></span>
-                      <ChevronDownIcon className="field-chevron"/>
-                    </button>
-                  </PopoverTrigger>
-                  <PopoverContent align="start" sideOffset={14} collisionPadding={16} className="area-popover" aria-label={"Choose neighbourhoods in "+city}>
-                    <div className="area-top"><strong>{city}</strong><span>Choose neighbourhoods</span></div>
-                    <div className="area-search"><Input type="text" name="district-query" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search neighbourhoods" aria-label="Search neighbourhoods" autoComplete="off" className="area-input"/></div>
-                    <div className="area-list">
-                      <label className="area-row area-all" htmlFor="all-areas"><Checkbox id="all-areas" checked={areas.length===0} onCheckedChange={checked=>{if(checked===true){setAreas([]);setStatus("")}}}/><span><span className="area-name">{city}, entire city</span><span className="area-meta">All neighbourhoods</span></span></label>
-                      {visibleAreas.map((area)=><label className="area-row" key={area} htmlFor={"area-"+cityAreas.indexOf(area)}><Checkbox id={"area-"+cityAreas.indexOf(area)} checked={areas.includes(area)} onCheckedChange={checked=>toggleArea(area,checked===true)}/><span className="area-name">{area}</span></label>)}
-                      {visibleAreas.length===0&&<p className="area-empty">No neighbourhoods found.</p>}
-                    </div>
-                    <div className="area-footer"><span>{areas.length ? areas.length+" selected" : "Entire city"}</span><Button type="button" variant="ghost" className="area-reset" onClick={()=>{setAreas([]);setStatus("")}} disabled={!areas.length}>Clear</Button><Button type="button" className="area-done" onClick={()=>setAreasOpen(false)}>Done</Button></div>
-                  </PopoverContent>
-                </Popover>
-              </div>
-              <Button className="search-button" type="submit">Find washers</Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <button type="button" id="city-trigger" className="location-trigger" aria-label={"City: "+(city||"Choose city")}>
+                    <MapPin className="size-5 shrink-0"/>
+                    <span className="min-w-0 flex-1 text-left"><span className="block text-xs text-muted-foreground">City</span><span className="block truncate text-sm font-medium">{city||"Choose city"}</span></span>
+                    <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground"/>
+                  </button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" sideOffset={8} className="min-w-44">
+                  {Object.keys(districts).map(name=><DropdownMenuItem key={name} onSelect={()=>changeCity(name)}>{name}{city===name&&<CheckIcon className="ml-auto size-4"/>}</DropdownMenuItem>)}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              <Popover open={areasOpen} onOpenChange={open=>{setAreasOpen(open);if(!open)setQuery("")}}>
+                <PopoverTrigger asChild>
+                  <button type="button" className="location-trigger" disabled={!city} aria-label={"Neighbourhood: "+areaText}>
+                    <span className="min-w-0 flex-1 text-left"><span className="block text-xs text-muted-foreground">Neighbourhood</span><span className="block truncate text-sm font-medium">{areaText}</span></span>
+                    <ChevronDownIcon className="size-4 shrink-0 text-muted-foreground"/>
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent align="start" sideOffset={8} collisionPadding={16} className="w-80 max-w-[calc(100vw-32px)]" aria-label={"Choose neighbourhoods in "+city}>
+                  <div className="mb-3 space-y-1"><h2 className="text-sm font-semibold">{city}</h2><p className="text-xs text-muted-foreground">Choose neighbourhoods</p></div>
+                  <Input type="text" name="district-query" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search neighbourhoods" aria-label="Search neighbourhoods" autoComplete="off"/>
+                  <div className="mt-3 max-h-64 space-y-1 overflow-y-auto">
+                    <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm" htmlFor="all-areas"><Checkbox id="all-areas" checked={areas.length===0} onCheckedChange={checked=>{if(checked===true){setAreas([]);setStatus("")}}}/><span><span className="block font-medium">{city}, entire city</span><span className="block text-xs text-muted-foreground">All neighbourhoods</span></span></label>
+                    {visibleAreas.map(area=><label className="flex min-h-9 cursor-pointer items-center gap-3 text-sm" key={area} htmlFor={"area-"+cityAreas.indexOf(area)}><Checkbox id={"area-"+cityAreas.indexOf(area)} checked={areas.includes(area)} onCheckedChange={checked=>toggleArea(area,checked===true)}/><span>{area}</span></label>)}
+                    {visibleAreas.length===0&&<p className="py-3 text-sm text-muted-foreground">No neighbourhoods found.</p>}
+                  </div>
+                  <div className="mt-3 flex items-center gap-2 border-t pt-3"><span className="mr-auto text-xs text-muted-foreground">{areas.length?areas.length+" selected":"Entire city"}</span><Button type="button" variant="ghost" size="sm" onClick={()=>{setAreas([]);setStatus("")}} disabled={!areas.length}>Clear</Button><Button type="button" size="sm" onClick={()=>setAreasOpen(false)}>Done</Button></div>
+                </PopoverContent>
+              </Popover>
+              <Button className="search-cta" size="lg" type="submit">Find washers</Button>
             </form>
             <p className="search-status" role="status">{status}</p>
-            <div className="trust"><div className="rating-icon"><Star fill="currentColor" aria-hidden="true"/></div><div><strong>4.8 average rating</strong><span>from customers in the Tricity</span></div></div>
+            <div className="trust">
+              <AvatarGroup aria-hidden="true">
+                {[
+                  new URL("./assets/person-1.webp", import.meta.url).href,
+                  new URL("./assets/person-3.webp", import.meta.url).href,
+                  new URL("./assets/person-2.webp", import.meta.url).href,
+                  new URL("./assets/person-4.webp", import.meta.url).href,
+                ].map(src=><Avatar key={src} size="lg"><AvatarImage src={src} alt=""/><AvatarFallback>•</AvatarFallback></Avatar>)}
+              </AvatarGroup>
+              <div><div className="flex items-center gap-1.5 text-sm font-bold"><Star className="size-4 text-[#e5b748]"/>4.8 average rating</div><p className="text-sm text-muted-foreground">from customers in the Tricity</p></div>
+            </div>
           </div>
           <div className="hero-visual" aria-hidden="true"/>
         </div>
