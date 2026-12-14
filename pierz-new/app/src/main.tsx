@@ -35,7 +35,7 @@ function Hero() {
   }
   return <>
     <header className="site-header" id="home">
-      <a className="wordmark" href="#home" aria-label="PIERZ home">PIERZ</a>
+      <a className="wordmark" href="#home" aria-label="Lala home"><img src={new URL("./assets/lala_logo.svg", import.meta.url).href} alt="Lala" className="h-9 w-auto" width="1115" height="562"/></a>
       <nav className="site-nav" aria-label="Main navigation">
         <a href="#washer-search" aria-current="page">Find washers</a>
         <a href="#how-it-works" aria-disabled="true" title="Section coming later" onClick={e=>e.preventDefault()}>How it works</a>
@@ -49,7 +49,7 @@ function Hero() {
           <div className="hero-content">
             <h1 id="hero-title" className="hero-title">Laundry, done<br/>by a neighbour.</h1>
             <p className="description">Drop your bag at a neighbour’s place nearby. They wash, dry and fold it. You approve the price after weighing and pay only when you pick it up.</p>
-            <form className="search" id="washer-search" onSubmit={search}>
+            <form className="search rounded-lg" id="washer-search" onSubmit={search}>
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <button type="button" id="city-trigger" className="location-trigger" aria-labelledby="city-label city-value">
