@@ -6,42 +6,57 @@
 <title>PIERZ — Laundry, done by a neighbour.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--background:#fff;--ink:#121311;--muted:#646560;--line:#e6e7e2;--lime:#d4f36a;--lime-hover:#c7e85b}
+:root{color-scheme:light;--background:#fff;--ink:#121311;--muted:#656660;--line:#e7e8e3;--surface:#f5f6f2;--lime:#d4f36a;--lime-hover:#c8e85e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--background);color:var(--ink);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--background);color:var(--ink);font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
-.hero{min-height:100svh;display:grid;align-items:center;padding:clamp(48px,8vw,112px) clamp(24px,8vw,116px)}
-.hero-inner{width:min(100%,1216px);margin-inline:auto}
-.hero-content{max-width:890px}
-.availability{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;line-height:20px;padding:7px 12px 7px 9px;border-radius:999px;background:#f4f5f0;color:#33372f}
-.dot{width:8px;height:8px;background:#56b970;border-radius:50%;box-shadow:0 0 0 4px #dceee0;flex:none;margin-inline:4px}
-h1{font-size:clamp(50px,7.3vw,102px);line-height:1.02;letter-spacing:-.075em;font-weight:800;margin:32px 0 24px;text-wrap:balance}
-.accent{position:relative;display:inline;white-space:nowrap;isolation:isolate}
-.accent::after{content:"";position:absolute;inset:auto -3px .075em -3px;height:.24em;background:var(--lime);border-radius:4px;z-index:-1}
-.description{font-size:clamp(16px,1.65vw,22px);line-height:1.65;letter-spacing:-.025em;font-weight:400;color:#565853;max-width:700px;margin:0}
-.search{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) auto;align-items:center;width:min(100%,780px);margin-top:40px;padding:8px;background:white;border:1px solid var(--line);border-radius:100px;box-shadow:0 14px 36px -24px #15181135;gap:0}
-.field{display:flex;align-items:center;min-width:0;gap:13px;padding:9px 22px}
-.field+.field{border-left:1px solid var(--line)}
-.field svg,.search-button svg{width:22px;height:22px;flex:none}
-.field-body{display:flex;flex-direction:column;min-width:0;gap:4px;width:100%}
-.field-label{color:var(--muted);font-size:12px;line-height:16px}
-.field input,.field select{background:transparent;border:0;padding:0;min-width:0;width:100%;font-size:15px;line-height:22px;font-weight:600;outline:none}
-.field:focus-within{border-radius:18px;outline:2px solid #9db747;outline-offset:-2px}
-.field select{cursor:pointer}
-.search-button{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;min-height:58px;background:var(--lime);border:0;border-radius:100px;padding:0 25px;font-weight:600;font-size:15px;cursor:pointer;transition:background .18s}
-.search-button:hover{background:var(--lime-hover)}
-.search-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.trust{display:flex;align-items:center;gap:14px;margin-top:30px}
-.rating-icon{width:38px;height:38px;display:grid;place-items:center;background:#faf5e8;border-radius:50%;color:#db9e22;flex:none}
+button,select{cursor:pointer}
+.hero{min-height:100svh;display:grid;align-items:center;padding:clamp(48px,7vw,100px) clamp(24px,6vw,92px)}
+.hero-inner{width:min(100%,1280px);margin-inline:auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:clamp(36px,6vw,96px)}
+.hero-content{min-width:0}
+.availability{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:650;line-height:20px;padding:6px 12px 6px 9px;border-radius:999px;background:#f4f5f0;color:#33372f}
+.dot{width:7px;height:7px;background:#56b970;border-radius:50%;box-shadow:0 0 0 3px #dceee0;flex:none;margin-inline:3px}
+h1{font-size:clamp(46px,5.45vw,82px);line-height:1.04;letter-spacing:-.065em;font-weight:800;margin:26px 0 22px}
+.accent{position:relative;display:inline-block;isolation:isolate}
+.accent::after{content:"";position:absolute;inset:auto -2px .055em -2px;height:.24em;background:var(--lime);border-radius:4px;z-index:-1}
+.description{font-size:clamp(16px,1.4vw,20px);line-height:1.7;letter-spacing:-.018em;color:#565853;max-width:570px;margin:0}
+.trust{display:flex;align-items:center;gap:12px;margin-top:30px}
+.rating-icon{width:40px;height:40px;display:grid;place-items:center;background:#faf5e8;border-radius:50%;color:#db9e22;flex:none}
 .rating-icon svg{width:20px;height:20px}
-.trust strong{font-size:14px;font-weight:600;display:block;line-height:1.5}
+.trust strong{font-size:14px;font-weight:800;display:block;line-height:1.5}
 .trust span{font-size:13px;color:var(--muted);display:block;line-height:1.5}
-.search-status{font-size:13px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.search{width:100%;max-width:510px;justify-self:end;padding:clamp(24px,3vw,36px);background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 16px 50px -35px #181d1540;display:grid;gap:24px;min-width:0}
+.search-heading{font-size:25px;line-height:1.25;letter-spacing:-.045em;font-weight:800;margin:0}
+.fieldset{margin:0;padding:0;border:0;min-width:0}
+.field-label{display:block;color:var(--muted);font-size:12px;line-height:18px;font-weight:700;margin-bottom:9px}
+.city-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--surface);padding:4px;border-radius:12px}
+.city-option{position:relative;min-width:0;display:block;cursor:pointer}
+.city-option input{position:absolute;opacity:0;width:1px;height:1px}
+.city-option span{display:flex;justify-content:center;align-items:center;min-height:44px;padding:8px 4px;border-radius:9px;font-size:14px;font-weight:700;color:#5a5d56;transition:background .16s,color .16s}
+.city-option:hover span{background:#eaece6;color:var(--ink)}
+.city-option input:checked+span{background:#fff;color:var(--ink);box-shadow:0 1px 3px #1418100e}
+.city-option input:focus-visible+span{outline:2px solid #6e7468;outline-offset:1px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.field{display:block;min-width:0}
+.select-wrap{position:relative;display:flex;align-items:center;min-width:0}
+.select-wrap svg{width:19px;height:19px;position:absolute;pointer-events:none;color:#373a34;left:13px}
+.select-wrap .chevron{left:auto;right:12px;width:15px;height:15px;color:#686b64}
+.field select{appearance:none;display:block;width:100%;min-width:0;min-height:56px;padding:10px 31px 10px 40px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:13px;font-weight:700;white-space:nowrap;text-overflow:ellipsis;transition:background .16s,border-color .16s}
+.field select:hover{background:#f8f9f6;border-color:#d6d9d0}
+.field select:focus{outline:none;border-color:#9c9f96}
+.field select:focus-visible{outline:2px solid #777d70;outline-offset:2px}
+.search-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;background:var(--lime);border:0;border-radius:13px;padding:0 20px;font-weight:800;font-size:15px;transition:background .16s}
+.search-button svg{width:21px;height:21px;flex:none}
+.search-button:hover{background:var(--lime-hover)}
+.search-button:focus-visible{outline:2px solid #6e7468;outline-offset:3px}
+.search-status{font-size:12px;line-height:1.6;color:var(--muted);margin:0}
 .search-status:empty{display:none}
-@media(min-width:1000px){h1{max-width:860px}}
-@media(max-width:650px){.hero{min-height:100svh;padding-block:48px}h1{font-size:clamp(42px,10.7vw,65px);letter-spacing:-.065em;margin-top:26px;margin-bottom:20px}.description{font-size:16px}.availability{font-size:11px;padding-right:10px}.search{grid-template-columns:minmax(0,1fr);border-radius:24px;padding:8px;gap:4px;margin-top:30px}.field{padding:12px 14px}.field+.field{border-left:0;border-top:1px solid var(--line)}.search-button{border-radius:16px;min-height:54px}.trust{margin-top:24px}.accent{white-space:normal}}
+@media(min-width:1550px){.hero-inner{gap:100px}}
+@media(max-width:1050px) and (min-width:801px){.hero-inner{gap:34px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fields{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.hero{min-height:100svh;padding-block:56px}.hero-inner{grid-template-columns:minmax(0,1fr);gap:36px;max-width:620px}.search{max-width:none;justify-self:stretch}.hero-content{max-width:620px}h1{font-size:clamp(44px,9vw,70px)}.description{font-size:16px}.trust{margin-top:24px}}
+@media(max-width:390px){.hero{padding-inline:18px}.search{padding:20px;gap:20px}.fields{grid-template-columns:minmax(0,1fr)}.availability{font-size:10px}h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -53,28 +68,67 @@ h1{font-size:clamp(50px,7.3vw,102px);line-height:1.02;letter-spacing:-.075em;fon
       <div class="availability"><i class="dot" aria-hidden="true"></i>20 washers in Gdańsk, Gdynia and Sopot</div>
       <h1 id="hero-title">Laundry, done<br>by a <span class="accent">neighbour.</span></h1>
       <p class="description">Drop your bag at a neighbour’s place nearby. They wash, dry and fold it. You approve the price after weighing and pay only when you pick it up.</p>
-      <form class="search" id="washer-search">
-        <label class="field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-          <span class="field-body"><span class="field-label">Where</span><input name="location" value="Wrzeszcz, Gdańsk" required autocomplete="off" aria-label="Where"></span>
-        </label>
-        <label class="field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span class="field-body"><span class="field-label">Ready</span><select name="ready" aria-label="Ready"><option>Within 24 h</option><option>Today</option><option>Within 48 h</option><option>Any time</option></select></span>
-        </label>
-        <button class="search-button" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>Find washers</button>
-      </form>
-      <p class="search-status" id="search-status" role="status"></p>
       <div class="trust"><div class="rating-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3L3 9.4l6.3-.9z"/></svg></div><div><strong>4.8 average rating</strong><span>from customers in the Tricity</span></div></div>
     </div>
+    <form class="search" id="washer-search" aria-labelledby="search-title">
+      <h2 class="search-heading" id="search-title">Find a washer near you.</h2>
+      <fieldset class="fieldset">
+        <legend class="field-label">City</legend>
+        <div class="city-group">
+          <label class="city-option"><input type="radio" name="city" value="Gdańsk" checked><span>Gdańsk</span></label>
+          <label class="city-option"><input type="radio" name="city" value="Gdynia"><span>Gdynia</span></label>
+          <label class="city-option"><input type="radio" name="city" value="Sopot"><span>Sopot</span></label>
+        </div>
+      </fieldset>
+      <div class="fields">
+        <label class="field">
+          <span class="field-label">Neighbourhood</span>
+          <span class="select-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <select id="district" name="district" aria-label="Neighbourhood"><option value="">All areas</option></select>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </label>
+        <label class="field">
+          <span class="field-label">Ready</span>
+          <span class="select-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <select name="ready" aria-label="Ready"><option>Within 24 h</option><option>Today</option><option>Within 48 h</option><option>Any time</option></select>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+        </label>
+      </div>
+      <button class="search-button" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>Find washers</button>
+      <p class="search-status" id="search-status" role="status"></p>
+    </form>
   </div>
 </section>
 </main>
 <script>
-document.getElementById('washer-search').addEventListener('submit',function(e){
+// Gdańsk: https://bip.gdansk.pl/urzad-miejski/Podzial-administracyjny-Gdanska,a,647
+// Gdynia: https://otwartedane.gdynia.pl/miasto/
+// Sopot: commonly used neighbourhoods, not official administrative districts.
+const districts={
+  'Gdańsk':['Aniołki','Brętowo','Brzeźno','Chełm','Jasień','Kokoszki','Krakowiec-Górki Zachodnie','Letnica','Matarnia','Młyniska','Nowy Port','Oliwa','Olszynka','Orunia Górna-Gdańsk Południe','Orunia-Św. Wojciech-Lipce','Osowa','Piecki-Migowo','Przeróbka','Przymorze Małe','Przymorze Wielkie','Rudniki','Siedlce','Stogi','Strzyża','Suchanino','Śródmieście','Ujeścisko-Łostowice','VII Dwór','Wrzeszcz Dolny','Wrzeszcz Górny','Wyspa Sobieszewska','Wzgórze Mickiewicza','Zaspa-Młyniec','Zaspa-Rozstaje','Żabianka-Wejhera-Jelitkowo-Tysiąclecia'],
+  'Gdynia':['Babie Doły','Chwarzno-Wiczlino','Chylonia','Cisowa','Dąbrowa','Działki Leśne','Grabówek','Kamienna Góra','Karwiny','Leszczynki','Mały Kack','Obłuże','Oksywie','Orłowo','Pogórze','Pustki Cisowskie-Demptowo','Redłowo','Śródmieście','Wielki Kack','Witomino','Wzgórze Św. Maksymiliana'],
+  'Sopot':['Brodwino','Dolny Sopot','Górny Sopot','Kamienny Potok','Karlikowo','Stawowie','Świemirowo','Przylesie','Osiedle Mickiewicza','Centrum','Wyścigi']
+};
+const form=document.getElementById('washer-search');
+const district=document.getElementById('district');
+const status=document.getElementById('search-status');
+function updateDistricts(city){
+  district.replaceChildren(new Option('All areas',''));
+  for(const name of districts[city]) district.add(new Option(name,name));
+  status.textContent='';
+}
+form.querySelectorAll('input[name="city"]').forEach(radio=>radio.addEventListener('change',()=>updateDistricts(radio.value)));
+updateDistricts(form.querySelector('input[name="city"]:checked').value);
+form.addEventListener('change',()=>status.textContent='');
+form.addEventListener('submit',e=>{
   e.preventDefault();
-  const data=new FormData(this);
-  document.getElementById('search-status').textContent='Search selected: '+data.get('location')+' · '+data.get('ready')+'. Washer results are not connected yet.';
+  const data=new FormData(form);
+  const location=[data.get('district'),data.get('city')].filter(Boolean).join(', ');
+  status.textContent='Search selected: '+location+' · '+data.get('ready')+'. Washer results are not connected yet.';
 });
 </script>
 </body>
