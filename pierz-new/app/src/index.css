@@ -23,11 +23,22 @@
   --type-ui: 0.875rem;
   --type-body: 1rem;
   --type-lead: 1.125rem;
-  --type-hero: clamp(2.5rem, 5vw, 4.5rem);
+  --type-hero: clamp(2.5rem, min(5vw, 9dvh), 4.5rem);
+  --frame-gap: clamp(12px, 1.25vmin, 24px);
+  --nav-height: 64px;
+  --hero-inset: clamp(24px, 4.5vmin, 64px);
 }
 @layer base {
   html { @apply font-sans; }
   body { @apply m-0 bg-white text-ink antialiased; }
+  #root {
+    display: grid;
+    grid-template-rows: auto minmax(min-content, 1fr);
+    gap: var(--frame-gap);
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: var(--frame-gap);
+  }
   button:not(:disabled), select, label:has(input[type="checkbox"]) { cursor: pointer; }
   :where(button, a, input, select):focus-visible { outline: 2px solid #868b7c; outline-offset: 3px; }
 }
@@ -36,8 +47,8 @@
   .button-primary { @apply bg-brand text-ink hover:bg-brand-hover; }
   .button-dark { @apply bg-ink text-white; }
   .button-quiet { @apply text-muted hover:bg-surface; }
-  .header { @apply mx-auto w-full max-w-[1920px] bg-white; padding: 0 clamp(20px,2.3vw,44px); }
-  .navigation { @apply flex items-center gap-8; height: 80px; }
+  .header { @apply w-full min-w-0 bg-white; padding-inline: clamp(12px, 1.5vw, 28px); }
+  .navigation { @apply flex min-w-0 items-center gap-8; min-height: var(--nav-height); }
   .brand { @apply mr-auto shrink-0; }
   .brand img { @apply block h-9 w-auto; }
   .nav-links, .account { @apply flex items-center gap-7; }
@@ -47,8 +58,13 @@
   .account { @apply relative gap-5 pl-6; }
   .account::before { content:""; @apply absolute left-0 top-1/4 h-1/2 w-px bg-line; }
 
-  .page { @apply mx-auto max-w-[1920px] pb-10; padding-inline: clamp(10px,.7vw,14px); }
-  .hero { @apply relative isolate flex items-end bg-ink; aspect-ratio: 1.89; min-height: 540px; border-radius: clamp(24px,2.65vw,44px); padding: 3.7% 3.7% 4.8%; }
+  .page { @apply flex min-w-0; }
+  .hero {
+    @apply relative isolate flex w-full flex-1 items-end bg-ink;
+    min-width: 0;
+    border-radius: clamp(24px, 2.65vw, 36px);
+    padding: var(--hero-inset);
+  }
   .hero-photo, .hero-shade { @apply absolute inset-0 size-full; border-radius: inherit; }
   .hero-photo { @apply -z-20 object-cover; object-position: center; }
   .hero-shade { @apply pointer-events-none -z-10; background: radial-gradient(ellipse at 0% 95%, rgb(15 12 9 / 76%), rgb(15 12 9 / 48%) 34%, rgb(15 12 9 / 9%) 62%, transparent 78%); }
@@ -93,8 +109,8 @@
   .account { @apply gap-3 pl-4; }
   .navigation button { @apply text-sm; }
   .brand img { @apply h-9; }
-  .hero { min-height:600px; aspect-ratio:auto; padding:32px; }
-  .hero-copy h1 { font-size:clamp(2.25rem,7vw,3.5rem); }
+  :root { --hero-inset: clamp(24px, 4vmin, 40px); }
+  .hero-copy h1 { font-size:clamp(2.25rem,min(7vw,8dvh),3.5rem); }
   .search-block { width:min(100%,600px); }
 }
 @media (max-width: 600px) {
@@ -102,8 +118,9 @@
   .account { @apply pl-0; }
   .account::before { display:none; }
   .account .button { min-height:var(--control-nav); @apply px-4; }
-  .page { @apply px-3; }
-  .hero { min-height:clamp(620px,calc(100svh - 92px),780px); padding:24px; border-radius:24px; }
+  :root { --nav-height: 52px; --hero-inset: 20px; }
+  .header { padding-inline: 8px; }
+  .hero { border-radius:24px; }
   .hero-photo { object-position:44% center; }
   .hero-shade { background:linear-gradient(0deg,rgb(10 10 8 / 84%),rgb(10 10 8 / 59%) 34%,rgb(10 10 8 / 10%) 68%,transparent 90%); }
   .hero-copy h1 { font-size:clamp(2rem,9vw,2.75rem); margin-bottom:16px; }
@@ -113,5 +130,12 @@
   .location { @apply rounded-control; }
   .search-divider { display:none; }
   .search-bar .button { @apply w-full rounded-control; }
+}
+/* On unusually short screens, preserve the complete hero content instead of clipping it. */
+@media (max-height: 580px) and (min-width: 601px) {
+  :root { --nav-height: 48px; --hero-inset: 20px; --type-hero: clamp(2rem, 7.5dvh, 3.5rem); }
+  .hero-copy h1 { font-size: var(--type-hero); margin-bottom: 12px; }
+  .hero-copy > p { font-size: var(--type-body); }
+  .search-block { margin-top: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration:0s !important; } }

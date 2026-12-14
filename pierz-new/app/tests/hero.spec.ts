@@ -13,7 +13,12 @@ test("desktop matches reference and location selection", async ({page},info) => 
   await expect(page.locator(".hero-photo")).toBeVisible()
   await expect.poll(()=>page.locator(".hero-photo").evaluate(i=>(i as HTMLImageElement).naturalWidth)).toBeGreaterThan(1000)
   const hero=await page.locator(".hero").boundingBox()
-  expect(hero!.width/hero!.height).toBeCloseTo(1.89,1)
+  const header=await page.locator(".header").boundingBox()
+  const gutter=hero!.x
+  expect(Math.abs(1534-hero!.x-hero!.width-gutter)).toBeLessThan(2)
+  expect(Math.abs(960-hero!.y-hero!.height-gutter)).toBeLessThan(2)
+  expect(Math.abs(header!.y-gutter)).toBeLessThan(2)
+  expect(Math.abs(hero!.y-header!.y-header!.height-gutter)).toBeLessThan(2)
   await page.screenshot({path:info.outputPath("desktop.png"),fullPage:true})
   const location=page.getByRole("button",{name:/^Location:/})
   await location.click()
@@ -40,3 +45,19 @@ test("mobile reference adaptation", async ({page},info)=>{
   await page.getByRole("button",{name:"Done"}).click()
   await expect(location).toContainText("Górny Sopot")
 })
+
+for(const viewport of [{width:1280,height:720},{width:1440,height:900},{width:1920,height:1080},{width:390,height:844},{width:360,height:640}]) {
+  test("viewport frame "+viewport.width+"x"+viewport.height, async({page},info)=>{
+    await page.setViewportSize(viewport)
+    await page.goto("/")
+    const hero=(await page.locator(".hero").boundingBox())!
+    const header=(await page.locator(".header").boundingBox())!
+    const button=(await page.getByRole("button",{name:"Find washers",exact:true}).boundingBox())!
+    expect(Math.abs(viewport.width-hero.x-hero.width-hero.x)).toBeLessThan(2)
+    expect(Math.abs(viewport.height-hero.y-hero.height-hero.x)).toBeLessThan(2)
+    expect(Math.abs(header.y-hero.x)).toBeLessThan(2)
+    expect(Math.abs(hero.y-header.y-header.height-hero.x)).toBeLessThan(2)
+    expect(button.y+button.height).toBeLessThan(hero.y+hero.height)
+    await page.screenshot({path:info.outputPath("viewport.png"),fullPage:true})
+  })
+}
