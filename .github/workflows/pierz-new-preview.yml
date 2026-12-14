@@ -1,0 +1,45 @@
+name: Build new PIERZ preview
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'pierz-new/app/**'
+      - '.github/workflows/pierz-new-preview.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pierz-new-preview
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        working-directory: pierz-new/app
+        run: npm install --no-audit --no-fund
+      - name: Type-check and build
+        working-directory: pierz-new/app
+        run: npm run build
+      - name: Publish only new PIERZ preview
+        run: |
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]; then
+            echo "Newer main commit found; skipping stale publish."
+            exit 0
+          fi
+          cp pierz-new/app/dist/index.html pierz-new/index.html
+          mkdir -p pierz-new/assets
+          cp -R pierz-new/app/dist/assets/. pierz-new/assets/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pierz-new/index.html pierz-new/assets
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish new PIERZ React preview"
+          git push origin HEAD:main
