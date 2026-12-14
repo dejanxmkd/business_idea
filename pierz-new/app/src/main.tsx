@@ -46,7 +46,6 @@ function Hero() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-inner">
           <div className="hero-content">
-            <div className="availability"><i className="dot" aria-hidden="true"/>20 washers in Gdańsk, Gdynia and Sopot</div>
             <h1 id="hero-title">Laundry, done<br/>by a <span className="accent">neighbour.</span></h1>
             <p className="description">Drop your bag at a neighbour’s place nearby. They wash, dry and fold it. You approve the price after weighing and pay only when you pick it up.</p>
             <form className="search" id="washer-search" onSubmit={search}>
