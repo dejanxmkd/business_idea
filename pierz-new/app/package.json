@@ -1,5 +1,5 @@
 {
-  "name": "pierz-web",
+  "name": "lala-web",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,12 +10,8 @@
     "test:ui": "playwright test"
   },
   "dependencies": {
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "radix-ui": "^1.4.3",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "tailwind-merge": "^3.3.0"
+    "react-dom": "^19.1.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.1.0",

@@ -1,14 +1,13 @@
-# PIERZ — React source
+# LALA
 
-React, TypeScript, Vite, Tailwind CSS v4 and shadcn/ui (New York). The hero preserves the layout of the existing static preview in ../index.html, including the reserved right column. Button and Select are adapted from the official shadcn/ui v4 registry (see their included license).
-
-Run from this directory:
+Clean React + TypeScript + Tailwind CSS v4 project. No external UI component library. Shared controls and semantic design tokens live in src/index.css and src/components/ui.tsx.
 
 ```sh
 npm install
 npm run dev
 npm run build
-npm run preview
+npx playwright install chromium
+npm run test:ui
 ```
 
-The build produces dist/. Keep the existing public preview intact until a successful build is verified. For the existing branch-based GitHub Pages site, publish the built index.html and assets into pierz-new/ without removing other projects. No backend is connected. Washer count and rating are demonstration content.
+The preview is published by the existing isolated GitHub Actions workflow. Location search is a frontend prototype without a backend. The previous shadcn version is retained only in Git history.
