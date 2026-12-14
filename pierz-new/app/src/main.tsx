@@ -7,6 +7,7 @@ import { Avatar, AvatarImage, AvatarFallback, AvatarGroup } from "@/components/u
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
 import { Checkbox } from "@/components/ui/checkbox"
 import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { districts } from "@/lib/districts"
 import "./index.css"
 
@@ -46,7 +47,7 @@ function Hero() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-inner">
           <div className="hero-content">
-            <h1 id="hero-title">Laundry, done<br/>by a <span className="accent">neighbour.</span></h1>
+            <h1 id="hero-title" className="hero-title">Laundry, done<br/>by a neighbour.</h1>
             <p className="description">Drop your bag at a neighbour’s place nearby. They wash, dry and fold it. You approve the price after weighing and pay only when you pick it up.</p>
             <form className="search" id="washer-search" onSubmit={search}>
               <DropdownMenu>
@@ -70,11 +71,11 @@ function Hero() {
                 </PopoverTrigger>
                 <PopoverContent align="start" sideOffset={8} collisionPadding={16} className="w-80 max-w-[calc(100vw-32px)]" aria-label={"Choose neighbourhoods in "+city}>
                   <div className="mb-3 space-y-1"><h2 className="text-sm font-semibold">{city}</h2><p className="text-xs text-muted-foreground">Choose neighbourhoods</p></div>
-                  <label htmlFor="district-query" className="mb-2 block text-sm font-medium">Neighbourhoods</label>
+                  <Label htmlFor="district-query" className="mb-2">Neighbourhoods</Label>
                   <Input id="district-query" type="text" name="district-query" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search neighbourhoods" aria-label="Search neighbourhoods" autoComplete="off"/>
                   <div className="mt-3 max-h-64 space-y-1 overflow-y-auto">
-                    <label className="flex min-h-10 cursor-pointer items-center gap-3 text-sm" htmlFor="all-areas"><Checkbox id="all-areas" checked={areas.length===0} onCheckedChange={checked=>{if(checked===true){setAreas([]);setStatus("")}}}/><span><span className="block font-medium">{city}, entire city</span><span className="block text-xs text-muted-foreground">All neighbourhoods</span></span></label>
-                    {visibleAreas.map(area=><label className="flex min-h-9 cursor-pointer items-center gap-3 text-sm" key={area} htmlFor={"area-"+cityAreas.indexOf(area)}><Checkbox id={"area-"+cityAreas.indexOf(area)} checked={areas.includes(area)} onCheckedChange={checked=>toggleArea(area,checked===true)}/><span>{area}</span></label>)}
+                    <Label className="min-h-10 cursor-pointer gap-3" htmlFor="all-areas"><Checkbox id="all-areas" checked={areas.length===0} onCheckedChange={checked=>{if(checked===true){setAreas([]);setStatus("")}}}/><span><span className="block font-medium">{city}, entire city</span><span className="block text-xs text-muted-foreground">All neighbourhoods</span></span></Label>
+                    {visibleAreas.map(area=><Label className="min-h-9 cursor-pointer gap-3" key={area} htmlFor={"area-"+cityAreas.indexOf(area)}><Checkbox id={"area-"+cityAreas.indexOf(area)} checked={areas.includes(area)} onCheckedChange={checked=>toggleArea(area,checked===true)}/><span>{area}</span></Label>)}
                     {visibleAreas.length===0&&<p className="py-3 text-sm text-muted-foreground">No neighbourhoods found.</p>}
                   </div>
                   <div className="mt-3 flex items-center gap-2 border-t pt-3"><span className="mr-auto text-xs text-muted-foreground">{areas.length?areas.length+" selected":"Entire city"}</span><Button type="button" variant="ghost" size="sm" onClick={()=>{setAreas([]);setStatus("")}} disabled={!areas.length}>Clear</Button><Button type="button" size="sm" onClick={()=>setAreasOpen(false)}>Done</Button></div>
@@ -92,7 +93,7 @@ function Hero() {
                   new URL("./assets/person-4.webp", import.meta.url).href,
                 ].map(src=><Avatar key={src} size="lg"><AvatarImage src={src} alt=""/><AvatarFallback>•</AvatarFallback></Avatar>)}
               </AvatarGroup>
-              <div><div className="flex items-center gap-1.5 text-sm font-bold"><Star className="size-4 text-[#e5b748]"/>4.8 average rating</div><p className="text-sm text-muted-foreground">from customers in the Tricity</p></div>
+              <div><div className="flex items-center gap-1.5 text-sm font-medium"><Star className="size-4 text-[#e5b748]"/>4.8 average rating</div><p className="text-sm text-muted-foreground">from customers in the Tricity</p></div>
             </div>
           </div>
           <div className="hero-visual" aria-hidden="true"/>
