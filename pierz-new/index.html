@@ -1,2 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PIERZ — Project workspace</title><style>body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f5f5f2;color:#111;font-family:system-ui,sans-serif}main{text-align:center;padding:32px}h1{font-size:clamp(48px,10vw,96px);letter-spacing:-.08em;margin:0}p{color:#626262;font-size:15px}</style></head><body><main><h1>PIERZ</h1><p>New project workspace</p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIERZ — Laundry, done by a neighbour.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--background:#fff;--ink:#121311;--muted:#646560;--line:#e6e7e2;--lime:#d4f36a;--lime-hover:#c7e85b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--ink);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+.hero{min-height:100svh;display:grid;align-items:center;padding:clamp(48px,8vw,112px) clamp(24px,8vw,116px)}
+.hero-inner{width:min(100%,1216px);margin-inline:auto}
+.hero-content{max-width:890px}
+.availability{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:500;line-height:20px;padding:7px 12px 7px 9px;border-radius:999px;background:#f4f5f0;color:#33372f}
+.dot{width:8px;height:8px;background:#56b970;border-radius:50%;box-shadow:0 0 0 4px #dceee0;flex:none;margin-inline:4px}
+h1{font-size:clamp(50px,7.3vw,102px);line-height:1.02;letter-spacing:-.075em;font-weight:800;margin:32px 0 24px;text-wrap:balance}
+.accent{position:relative;display:inline;white-space:nowrap;isolation:isolate}
+.accent::after{content:"";position:absolute;inset:auto -3px .075em -3px;height:.24em;background:var(--lime);border-radius:4px;z-index:-1}
+.description{font-size:clamp(16px,1.65vw,22px);line-height:1.65;letter-spacing:-.025em;font-weight:400;color:#565853;max-width:700px;margin:0}
+.search{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr) auto;align-items:center;width:min(100%,780px);margin-top:40px;padding:8px;background:white;border:1px solid var(--line);border-radius:100px;box-shadow:0 14px 36px -24px #15181135;gap:0}
+.field{display:flex;align-items:center;min-width:0;gap:13px;padding:9px 22px}
+.field+.field{border-left:1px solid var(--line)}
+.field svg,.search-button svg{width:22px;height:22px;flex:none}
+.field-body{display:flex;flex-direction:column;min-width:0;gap:4px;width:100%}
+.field-label{color:var(--muted);font-size:12px;line-height:16px}
+.field input,.field select{background:transparent;border:0;padding:0;min-width:0;width:100%;font-size:15px;line-height:22px;font-weight:600;outline:none}
+.field:focus-within{border-radius:18px;outline:2px solid #9db747;outline-offset:-2px}
+.field select{cursor:pointer}
+.search-button{display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;min-height:58px;background:var(--lime);border:0;border-radius:100px;padding:0 25px;font-weight:600;font-size:15px;cursor:pointer;transition:background .18s}
+.search-button:hover{background:var(--lime-hover)}
+.search-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.trust{display:flex;align-items:center;gap:14px;margin-top:30px}
+.rating-icon{width:38px;height:38px;display:grid;place-items:center;background:#faf5e8;border-radius:50%;color:#db9e22;flex:none}
+.rating-icon svg{width:20px;height:20px}
+.trust strong{font-size:14px;font-weight:600;display:block;line-height:1.5}
+.trust span{font-size:13px;color:var(--muted);display:block;line-height:1.5}
+.search-status{font-size:13px;line-height:1.5;color:var(--muted);margin:14px 0 0}
+.search-status:empty{display:none}
+@media(min-width:1000px){h1{max-width:860px}}
+@media(max-width:650px){.hero{min-height:100svh;padding-block:48px}h1{font-size:clamp(42px,10.7vw,65px);letter-spacing:-.065em;margin-top:26px;margin-bottom:20px}.description{font-size:16px}.availability{font-size:11px;padding-right:10px}.search{grid-template-columns:minmax(0,1fr);border-radius:24px;padding:8px;gap:4px;margin-top:30px}.field{padding:12px 14px}.field+.field{border-left:0;border-top:1px solid var(--line)}.search-button{border-radius:16px;min-height:54px}.trust{margin-top:24px}.accent{white-space:normal}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="availability"><i class="dot" aria-hidden="true"></i>20 washers in Gdańsk, Gdynia and Sopot</div>
+      <h1 id="hero-title">Laundry, done<br>by a <span class="accent">neighbour.</span></h1>
+      <p class="description">Drop your bag at a neighbour’s place nearby. They wash, dry and fold it. You approve the price after weighing and pay only when you pick it up.</p>
+      <form class="search" id="washer-search">
+        <label class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span class="field-body"><span class="field-label">Where</span><input name="location" value="Wrzeszcz, Gdańsk" required autocomplete="off" aria-label="Where"></span>
+        </label>
+        <label class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="field-body"><span class="field-label">Ready</span><select name="ready" aria-label="Ready"><option>Within 24 h</option><option>Today</option><option>Within 48 h</option><option>Any time</option></select></span>
+        </label>
+        <button class="search-button" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>Find washers</button>
+      </form>
+      <p class="search-status" id="search-status" role="status"></p>
+      <div class="trust"><div class="rating-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.8 2.8 5.7 6.3.9-4.5 4.4 1 6.3-5.6-3-5.6 3 1-6.3L3 9.4l6.3-.9z"/></svg></div><div><strong>4.8 average rating</strong><span>from customers in the Tricity</span></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<script>
+document.getElementById('washer-search').addEventListener('submit',function(e){
+  e.preventDefault();
+  const data=new FormData(this);
+  document.getElementById('search-status').textContent='Search selected: '+data.get('location')+' · '+data.get('ready')+'. Washer results are not connected yet.';
+});
+</script>
+</body>
+</html>
