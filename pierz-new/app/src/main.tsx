@@ -14,7 +14,6 @@ const normalize = (value: string) => value.toLocaleLowerCase("pl").normalize("NF
 function Hero() {
   const [city,setCity] = useState("")
   const [areas,setAreas] = useState<string[]>([])
-  const [ready,setReady] = useState("Within 24 h")
   const [query,setQuery] = useState("")
   const [areasOpen,setAreasOpen] = useState(false)
   const [status,setStatus] = useState("")
@@ -30,7 +29,7 @@ function Hero() {
   function search(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if(!city){setStatus("Choose a city first.");document.getElementById("city-trigger")?.focus();return}
-    setStatus("Search selected: "+city+" · "+(areas.length?areas.join(", "):"All areas")+" · "+ready+". Washer results are not connected yet.")
+    setStatus("Search selected: "+city+" · "+(areas.length?areas.join(", "):"All areas")+". Washer results are not connected yet.")
   }
   return <>
     <header className="site-header" id="home">
@@ -80,12 +79,6 @@ function Hero() {
                     <div className="area-footer"><span>{areas.length ? areas.length+" selected" : "Entire city"}</span><Button type="button" variant="ghost" className="area-reset" onClick={()=>{setAreas([]);setStatus("")}} disabled={!areas.length}>Clear</Button><Button type="button" className="area-done" onClick={()=>setAreasOpen(false)}>Done</Button></div>
                   </PopoverContent>
                 </Popover>
-              </div>
-              <div className="search-field">
-                <Select name="ready" value={ready} onValueChange={value=>{setReady(value);setStatus("")}}>
-                  <SelectTrigger aria-label="Ready" className="hero-select-trigger"><span className="field-body"><span className="field-label">Ready</span><SelectValue/></span></SelectTrigger>
-                  <SelectContent position="popper" sideOffset={14} align="start" className="hero-menu">{["Within 24 h","Today","Within 48 h","Any time"].map(option=><SelectItem key={option} value={option}>{option}</SelectItem>)}</SelectContent>
-                </Select>
               </div>
               <Button className="search-button" type="submit">Find washers</Button>
             </form>
