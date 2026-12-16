@@ -133,3 +133,72 @@ body .monks-icon::before{font-size:inherit;line-height:1}
 }
 @media(max-width:479px){:root{--nav-height:64px;--grid-gap:12px}body #hero [data-slot="card-content"]>div.flex.flex-wrap{width:100%}body #hero [data-slot="card-content"]>div.flex.flex-wrap>[data-slot="button"]{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}body [data-slot="button"]:active{transform:none!important}}
+
+/* Header + hero polish — UI/UX Pro Max and Unslop by @heydamir.
+   Scope: first screen only. Keep the existing Starbucks palette and content. */
+body header{box-shadow:0 1px 2px rgba(0,0,0,.045);border-bottom:1px solid #e7e7e7}
+body header>.shell:first-child{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;align-items:center;gap:32px;min-height:80px;padding-block:16px!important}
+body header>.shell:first-child>a{grid-column:1;grid-row:1;min-width:0}
+body header a[aria-label="Home"]>span{font-size:22px;line-height:26px;font-weight:600;white-space:nowrap;letter-spacing:-.4px}
+body header>.shell:first-child>form{grid-column:2;grid-row:1;max-width:560px;width:100%;justify-self:center;order:0}
+body header>.shell:first-child>div:last-child{grid-column:3;grid-row:1;margin:0;gap:8px;justify-self:end}
+body header>.shell:first-child>[aria-label="Open menu"]{display:none}
+body header [role="search"] [data-slot="input"]{height:48px!important;border-radius:4px!important;background:#f9f9f9;border-color:#d6dbde!important;padding-left:44px!important}
+body header [role="search"] .monks-icon{left:16px;font-size:18px}
+body header [aria-label^="Shopping bag"]{min-height:44px;padding:8px 12px;gap:8px;border-color:#d6dbde;color:var(--foreground)}
+body header [aria-label^="Shopping bag"]:hover{background:#f2f0eb}
+body header>.shell:last-child{min-height:52px;padding-block:4px!important;gap:12px}
+body header [data-slot="navigation-menu"]{min-width:0;max-width:100%;flex:1;justify-content:flex-start}
+body header [data-slot="navigation-menu-list"]{gap:4px;justify-content:flex-start}
+body header [data-slot="navigation-menu-trigger"],body header [data-slot="navigation-menu-link"]{min-height:44px;padding:8px 12px!important;font-size:14px;font-weight:500;line-height:20px;white-space:nowrap;border-radius:50px!important}
+body header [data-slot="navigation-menu-trigger"][data-state="open"],body header [data-slot="navigation-menu-link"]:hover{background:#d4e9e2;color:#006241}
+body header [data-slot="navigation-menu-content"] [data-slot="button"]{white-space:normal;min-height:40px}
+body header>.shell:last-child>[data-slot="button"]{flex-shrink:0;font-size:14px;min-height:40px}
+body .promo-strip{height:32px;gap:12px}
+body .promo-strip [data-slot="button"]{white-space:nowrap}
+body main>.shell{padding-top:24px!important}
+body #hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:480px;background:#d4e9e2!important;align-items:stretch}
+body #hero [data-slot="card-content"]{padding:48px clamp(32px,4vw,64px)!important;gap:20px;min-height:480px;justify-content:center;align-items:flex-start}
+body #hero h1{font-size:clamp(36px,3.8vw,58px)!important;line-height:1.2!important;max-width:13ch;letter-spacing:-.16px!important}
+body #hero p{max-width:34ch;font-size:19px;line-height:1.65}
+body #hero [data-slot="card-content"]>div.flex.flex-wrap{gap:12px;margin-top:4px}
+body #hero [data-slot="button"]{min-height:48px;padding:12px 20px!important}
+body #hero>div:last-child{min-height:480px;position:relative}
+body #hero>div:last-child>div{background:#dededb!important}
+@media(min-width:1200px){:root{--scroll-offset:148px}}
+@media(min-width:768px) and (max-width:1199px){
+ body header>.shell:first-child{grid-template-columns:44px auto minmax(120px,1fr) auto;gap:12px;min-height:80px}
+ body header>.shell:first-child>[aria-label="Open menu"]{display:inline-flex!important;grid-column:1;grid-row:1}
+ body header>.shell:first-child>a{grid-column:2}
+ body header>.shell:first-child>form{grid-column:3}
+ body header>.shell:first-child>div:last-child{grid-column:4}
+ body header>.shell:last-child{display:none!important}
+ body header>.shell:first-child>div:last-child>[data-slot="button"][data-variant="default"]{display:none}
+ body header a[aria-label="Home"]>span{font-size:18px;line-height:24px}
+ body #hero [data-slot="card-content"]{padding:32px!important;min-height:432px}
+ body #hero,body #hero>div:last-child{min-height:432px}
+ body #hero h1{font-size:36px!important}
+ body #hero p{font-size:16px;line-height:24px}
+}
+@media(max-width:767px){
+ :root{--scroll-offset:144px}
+ body header>.shell:first-child{grid-template-columns:44px minmax(0,1fr) auto;gap:8px 12px;padding-block:8px!important;min-height:0}
+ body header>.shell:first-child>[aria-label="Open menu"]{display:inline-flex!important;grid-column:1;grid-row:1}
+ body header>.shell:first-child>a{grid-column:2;grid-row:1}
+ body header>.shell:first-child>form{grid-column:1/-1;grid-row:2;max-width:none;min-width:0}
+ body header>.shell:first-child>div:last-child{grid-column:3;grid-row:1;gap:4px}
+ body header a[aria-label="Home"]>span{font-size:16px;line-height:20px;white-space:normal}
+ body header [aria-label^="Shopping bag"]{padding:8px!important;gap:4px;min-width:44px}
+ body header [role="search"] [data-slot="input"]{height:44px!important}
+ body header>.shell:last-child{display:none!important}
+ body .promo-strip{font-size:12px}
+ body main>.shell{padding-top:16px!important}
+ body #hero{grid-template-columns:minmax(0,1fr);min-height:0}
+ body #hero [data-slot="card-content"]{min-height:0;padding:32px 24px!important;gap:16px}
+ body #hero h1{font-size:36px!important;max-width:15ch}
+ body #hero p{font-size:16px;line-height:24px;max-width:36ch}
+ body #hero>div:last-child{min-height:0;aspect-ratio:4/3}
+ body #hero [data-slot="card-content"]>div.flex.flex-wrap{gap:8px;margin-top:4px}
+ body #hero [data-slot="button"]{min-height:44px}
+}
+@media(max-width:359px){body header>.shell:first-child{gap:8px}body header a[aria-label="Home"]>span{font-size:14px}body #hero h1{font-size:32px!important}}
