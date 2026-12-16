@@ -60,17 +60,14 @@ body [data-slot="card"].shop-product{padding:0!important;gap:0;min-width:0;overf
 body .shop-product .shop-price{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;font-size:18px;line-height:24px;font-weight:500;font-variant-numeric:tabular-nums}
 .shop-product .shop-price del{font-size:12px;line-height:18px;color:var(--muted-foreground)}
 .shop-meta{display:block;font-size:12px;line-height:18px;color:var(--muted-foreground)}
-.shop-quick-view{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px!important;border:1px solid var(--border);border-radius:8px;margin-top:8px;font-size:13px;font-weight:500;line-height:20px}
-.shop-quick-view>.monks-icon{font-size:16px}
 .shop-tile-button:focus-visible{outline:2px solid var(--ring);outline-offset:-3px;border-radius:6px}
-@media(hover:hover){body [data-slot="card"].shop-product:has(.shop-tile-button:hover){border-color:var(--control-border)}.shop-tile-button:hover .shop-product-image{background:#d9dce1}.shop-tile-button:hover .shop-quick-view{color:var(--primary)}}
-@media(max-width:767px){.shop-tile-button{padding:12px!important}.shop-product-info{padding:12px 0 0;gap:8px}.shop-product-name{font-size:13px;line-height:20px}body .shop-product .shop-price{font-size:16px;line-height:24px}.shop-quick-view{font-size:12px}.shop-detail-media{border-radius:6px 16px 0 0}}
+@media(hover:hover){body [data-slot="card"].shop-product:has(.shop-tile-button:hover){border-color:var(--control-border)}.shop-tile-button:hover .shop-product-image{background:#d9dce1}}
+@media(max-width:767px){.shop-tile-button{padding:12px!important}.shop-product-info{padding:12px 0 0;gap:8px}.shop-product-name{font-size:13px;line-height:20px}body .shop-product .shop-price{font-size:16px;line-height:24px}.shop-detail-media{border-radius:6px 16px 0 0}}
 @media(prefers-reduced-motion:reduce){.shop-product-image,body [data-slot="card"].shop-product{transition:none}}
 
 body [data-slot="card"].shop-product{border-radius:12px!important}
 .shop-product-media{border-radius:6px}
 .shop-sale{background:var(--card);color:var(--foreground);border-color:var(--control-border)}
-.shop-quick-view{border-radius:6px;border-color:var(--control-border)}
 body .shop-quick-dialog{border-radius:12px!important}
 .shop-detail-media{border-radius:12px 0 0 12px}
 body .shop-stepper{border-radius:6px}
@@ -85,12 +82,20 @@ body [data-slot="card"].shop-product{border-radius:24px!important}
 .shop-sale{border-radius:100px;background:var(--secondary);border:0}
 .shop-product-name{font-size:14px;font-weight:600;line-height:21px}
 body .shop-price,body .shop-product .shop-price,.shop-row-total,.shop-line-total strong{font-family:var(--font-number);font-weight:500}
-.shop-quick-view{background:var(--secondary);border:1px solid transparent;border-radius:100px}
 .shop-tile-button:focus-visible{border-radius:24px}
 body .shop-quick-dialog{border-radius:24px!important}
 .shop-detail-media{border-radius:24px 0 0 24px}
 body .shop-stepper{border-radius:12px}
 .shop-cart-media{border-radius:12px}
 body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:last-child{border-radius:100px}
-@media(hover:hover){body [data-slot="card"].shop-product:has(.shop-tile-button:hover){box-shadow:0 4px 12px rgba(0,0,0,.04)!important}.shop-tile-button:hover .shop-quick-view{background:#dee1e6}}
+@media(hover:hover){body [data-slot="card"].shop-product:has(.shop-tile-button:hover){box-shadow:0 4px 12px rgba(0,0,0,.04)!important}}
 @media(max-width:767px){.shop-detail-media{border-radius:24px 24px 0 0}}
+
+/* Icon-only product action. Keep one accessible button per card. */
+.shop-product-footer{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:end;gap:8px;margin-top:auto;min-width:0}
+.shop-product-bottom{min-width:0;gap:4px}
+.shop-quick-view{display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0!important;margin:0;background:var(--secondary);border:0;border-radius:50%;color:var(--foreground);justify-self:end;transition:background-color .16s ease,color .16s ease}
+.shop-quick-view>.monks-icon{font-size:18px;line-height:1}
+@media(hover:hover){.shop-tile-button:hover .shop-quick-view{background:var(--primary);color:var(--primary-foreground)}}
+@media(max-width:479px){.shop-product-footer{grid-template-columns:minmax(0,1fr);gap:8px}.shop-quick-view{justify-self:end}}
+@media(prefers-reduced-motion:reduce){.shop-quick-view{transition:none}}
