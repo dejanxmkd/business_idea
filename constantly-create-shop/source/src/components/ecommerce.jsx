@@ -1,0 +1,91 @@
+import React from "react"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Card, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog"
+import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetHeader, SheetFooter } from "@/components/ui/sheet"
+import { Label } from "@/components/ui/label"
+import { Plus, Minus, ShoppingBag } from "@/components/icons"
+import "./ecommerce.css"
+
+// Original storefront compositions using the existing open-source shadcn/Radix primitives.
+// ReUI public eCommerce descriptions are the design reference; no Pro registry code is included.
+const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n)
+function Media({className=""}){return <div aria-hidden="true" className={"shop-placeholder "+className}/>}
+function Price({product}){return <div className="shop-price"><span>{money(product.price)}</span>{product.old>0&&<del>{money(product.old)}</del>}</div>}
+function Quantity({value,onChange,label="Quantity",min=1}){
+ const n=Math.max(min,Math.min(999,Math.floor(Number(value)||min)))
+ return <div className="shop-stepper" role="group" aria-label={label}>
+   <Button type="button" variant="ghost" size="icon" aria-label="Decrease quantity" disabled={n<=min} onClick={()=>onChange(n-1)}><Minus/></Button>
+   <Input type="number" inputMode="numeric" min={min} max="999" aria-label={label} value={value} onChange={e=>onChange(e.target.value)} onBlur={()=>onChange(n)}/>
+   <Button type="button" variant="ghost" size="icon" aria-label="Increase quantity" disabled={n>=999} onClick={()=>onChange(n+1)}><Plus/></Button>
+ </div>
+}
+export function ProductTile({product:p,onView}){
+ return <Card className="product-tile shop-product group">
+  <div className="shop-product-media">
+   <button type="button" className="shop-media-button" aria-label={"View "+p.name} onClick={()=>onView(p)}><Media className="shop-product-image"/></button>
+   {p.old>0&&<Badge variant="secondary" className="shop-sale">Sale</Badge>}
+  </div>
+  <CardContent className="shop-product-info">
+   <button type="button" className="shop-product-name" onClick={()=>onView(p)}>{p.name}</button>
+   <Price product={p}/>
+   <p className="shop-meta">Customizable</p>
+   <Button variant="outline" className="shop-quick-view" onClick={()=>onView(p)}>Quick view <Plus/></Button>
+  </CardContent>
+ </Card>
+}
+export function ProductQuickView({product,open,onClose,quantity,setQuantity,onAdd}){
+ return <Dialog open={open} onOpenChange={v=>{if(!v)onClose()}}>
+  {product&&<DialogContent className="shop-quick-dialog" showCloseButton>
+   <div className="shop-detail-grid">
+    <Media className="shop-detail-media"/>
+    <div className="shop-detail-info">
+     <DialogHeader className="shop-detail-heading">
+      <DialogTitle>{product.name}</DialogTitle>
+      <DialogDescription>Customize this product with your own artwork.</DialogDescription>
+     </DialogHeader>
+     <Price product={product}/>
+     <div className="shop-detail-controls">
+      <Label>Quantity</Label>
+      <Quantity value={quantity} onChange={setQuantity}/>
+      <div className="shop-line-total"><span>Total</span><strong>{money(product.price*Math.max(1,Math.min(999,Math.floor(Number(quantity)||1))))}</strong></div>
+      <Button className="shop-full-action" onClick={()=>onAdd(product)}>Add to bag</Button>
+     </div>
+    </div>
+   </div>
+  </DialogContent>}
+ </Dialog>
+}
+export function CartDrawer({open,onClose,products,cart,count,total,onChange,onCheckout}){
+ const items=products.filter(p=>cart[p.id]>0)
+ return <Sheet open={open} onOpenChange={v=>{if(!v)onClose()}}>
+  <SheetContent side="right" className="shop-cart-sheet">
+   <SheetHeader className="shop-cart-header">
+    <SheetTitle>Your bag ({count})</SheetTitle>
+    <SheetDescription>Review your selected items.</SheetDescription>
+   </SheetHeader>
+   <div className="shop-cart-body">
+    {items.length===0?<div className="shop-empty"><ShoppingBag/><p>Your bag is empty.</p><Button variant="outline" onClick={onClose}>Continue shopping</Button></div>:
+     items.map(p=><article className="shop-cart-row" key={p.id}>
+      <Media className="shop-cart-media"/>
+      <div className="shop-cart-item">
+       <p className="shop-cart-name">{p.name}</p>
+       <Price product={p}/>
+       <div className="shop-cart-row-actions">
+        <Quantity value={cart[p.id]} label={"Quantity for "+p.name} onChange={v=>{if(v!==""&&Number.isFinite(Number(v)))onChange(p.id,Math.max(1,Math.min(999,Math.floor(Number(v))))-cart[p.id])}}/>
+        <Button type="button" variant="link" className="shop-remove" onClick={()=>onChange(p.id,-cart[p.id])}>Remove</Button>
+       </div>
+       <span className="shop-row-total">{money(p.price*cart[p.id])}</span>
+      </div>
+     </article>)}
+   </div>
+   {items.length>0&&<SheetFooter className="shop-cart-footer">
+    <div className="shop-line-total"><span>Subtotal</span><strong>{money(total)}</strong></div>
+    <Button className="shop-full-action" onClick={onCheckout}>Checkout</Button>
+    <Button variant="outline" className="shop-full-action" onClick={onClose}>Continue shopping</Button>
+   </SheetFooter>}
+  </SheetContent>
+ </Sheet>
+}
