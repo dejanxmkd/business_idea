@@ -240,3 +240,13 @@ body .promo-strip{max-width:1248px}
 
 /* Header account control: Radix Slot may omit data-size; match its accessible name. */
 body header.shop-header button[aria-label="Account"]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:8px!important;display:inline-flex;align-items:center;justify-content:center;border-radius:8px!important}
+
+/* Tablet grid refinement after inspecting the Playwright screenshots. */
+@media(min-width:768px) and (max-width:1023px){
+ body #collections .section>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important}
+ body #categories>.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important}
+}
+@media(max-width:767px){
+ body #collections .section>div:first-child>div{flex:1 1 100%}
+ body #collections .section>div:first-child>[data-slot="button"]{min-height:44px;font-size:13px;padding:8px 16px!important}
+}
