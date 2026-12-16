@@ -165,8 +165,8 @@ body #hero [data-slot="card-content"]>div.flex.flex-wrap{gap:12px;margin-top:4px
 body #hero [data-slot="button"]{min-height:48px;padding:12px 20px!important}
 body #hero>div:last-child{min-height:480px;position:relative}
 body #hero>div:last-child>div{background:#dededb!important}
-@media(min-width:1200px){:root{--scroll-offset:148px}}
-@media(min-width:768px) and (max-width:1199px){
+@media(min-width:1280px){:root{--scroll-offset:148px}body header>.shell:last-child{display:flex!important}}
+@media(min-width:768px) and (max-width:1279px){
  body header>.shell:first-child{grid-template-columns:44px auto minmax(120px,1fr) auto;gap:12px;min-height:80px}
  body header>.shell:first-child>[aria-label="Open menu"]{display:inline-flex!important;grid-column:1;grid-row:1}
  body header>.shell:first-child>a{grid-column:2}
