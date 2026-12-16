@@ -20,8 +20,7 @@
     "radix-ui": "^1.4.3",
     "next-themes": "^0.4.6",
     "@fontsource-variable/inter": "^5.2.6",
-    "@icon-monks/font": "^0.4.3",
-    "@fontsource-variable/jetbrains-mono": "^5.2.6"
+    "@icon-monks/font": "^0.4.3"
   },
   "devDependencies": {
     "vite": "^7.0.0",
