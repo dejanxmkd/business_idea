@@ -4,9 +4,9 @@ import { Input } from "@/components/ui/input"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Dialog, DialogContent, DialogTitle, DialogDescription, DialogHeader } from "@/components/ui/dialog"
-import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetHeader, SheetFooter } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTitle, SheetDescription, SheetHeader, SheetFooter, SheetClose } from "@/components/ui/sheet"
 import { Label } from "@/components/ui/label"
-import { Plus, Minus, ShoppingBag } from "@/components/icons"
+import { Plus, Minus, ShoppingBag, Trash, X } from "@/components/icons"
 import "./ecommerce.css"
 
 // Original storefront compositions using the existing open-source shadcn/Radix primitives.
@@ -69,9 +69,12 @@ export function CartDrawer({open,onClose,products,cart,count,total,onChange,onCh
  const titleRef=React.useRef(null)
  const items=products.filter(p=>cart[p.id]>0)
  return <Sheet open={open} onOpenChange={v=>{if(!v)onClose()}}>
-  <SheetContent side="right" className="shop-cart-sheet" onOpenAutoFocus={event=>{event.preventDefault();titleRef.current?.focus({preventScroll:true})}}>
+  <SheetContent side="right" className="shop-cart-sheet" showCloseButton={false} onOpenAutoFocus={event=>{event.preventDefault();titleRef.current?.focus({preventScroll:true})}}>
    <SheetHeader className="shop-cart-header">
-    <SheetTitle ref={titleRef} tabIndex={-1}>Your bag ({count})</SheetTitle>
+    <div className="shop-cart-header-line">
+     <SheetTitle ref={titleRef} tabIndex={-1}>Your bag ({count})</SheetTitle>
+     <SheetClose asChild><Button type="button" className="shop-cart-close" variant="outline" size="icon" aria-label="Close"><X/></Button></SheetClose>
+    </div>
     <SheetDescription>Review your selected items.</SheetDescription>
    </SheetHeader>
    <div className="shop-cart-body">
@@ -79,13 +82,14 @@ export function CartDrawer({open,onClose,products,cart,count,total,onChange,onCh
      items.map(p=><article className="shop-cart-row" key={p.id}>
       <Media className="shop-cart-media"/>
       <div className="shop-cart-item">
-       <p className="shop-cart-name">{p.name}</p>
-       <Price product={p}/>
+       <div className="shop-cart-item-heading">
+        <div className="shop-cart-item-copy"><p className="shop-cart-name">{p.name}</p><Price product={p}/></div>
+        <Button type="button" variant="ghost" size="icon" className="shop-remove" aria-label={"Remove "+p.name} title="Remove item" onClick={()=>onChange(p.id,-cart[p.id])}><Trash/></Button>
+       </div>
        <div className="shop-cart-row-actions">
         <Quantity value={cart[p.id]} label={"Quantity for "+p.name} onChange={v=>{if(v!==""&&Number.isFinite(Number(v)))onChange(p.id,Math.max(1,Math.min(999,Math.floor(Number(v))))-cart[p.id])}}/>
-        <Button type="button" variant="link" className="shop-remove" onClick={()=>onChange(p.id,-cart[p.id])}>Remove</Button>
+        <span className="shop-row-total">{money(p.price*cart[p.id])}</span>
        </div>
-       <span className="shop-row-total">{money(p.price*cart[p.id])}</span>
       </div>
      </article>)}
    </div>

@@ -56,12 +56,14 @@ jobs:
             await page.screenshot({path:'audit-results/home-'+width+'.png',fullPage:true}); console.log('LAYOUT '+JSON.stringify({width,layout,errors})); const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
             await page.screenshot({path:'audit-results/home-'+width+'.png',fullPage:true});
             const headerSpacing=await page.evaluate(()=>{const header=document.querySelector('header');const row=header?.querySelector(':scope > .shell:last-child');const visible=row&&getComputedStyle(row).display!=='none';const b=row?.querySelector(':scope > button');const rect=row?.getBoundingClientRect();const btn=b?.getBoundingClientRect();return {visible,top:visible&&btn?Math.round(btn.top-rect.top):null,bottom:visible&&btn?Math.round(rect.bottom-btn.bottom):null,menuGap:getComputedStyle(header.querySelector('[data-slot="navigation-menu-list"]')).gap}}); let hoverDecoration=null;if(headerSpacing.visible){const link=page.locator('header [data-slot="navigation-menu-link"]').first();await link.hover();hoverDecoration=await link.evaluate(e=>getComputedStyle(e).textDecorationLine);await page.mouse.move(0,0);} console.log('NAV '+JSON.stringify({width,headerSpacing,hoverDecoration}));const cardAudit=await page.evaluate(()=>{const cards=[...document.querySelectorAll('.shop-product')]; const rows=new Map();const issues=[];for(const card of cards){const rect=card.getBoundingClientRect();const key=Math.round(rect.top);const price=card.querySelector('.shop-price');const action=card.querySelector('.shop-quick-view');const buttons=card.querySelectorAll('button');const pr=price?.getBoundingClientRect();const ar=action?.getBoundingClientRect();const image=card.querySelector('.shop-product-media')?.getBoundingClientRect();const inset=widthForInset(card);function widthForInset(c){return innerWidth<768?12:16}if(buttons.length!==1||!pr||!ar||!image||ar.bottom>rect.bottom-inset+1||ar.left<rect.left+inset-1||ar.right>rect.right-inset+1||image.left<rect.left+inset-1||image.top<rect.top+inset-1||card.scrollWidth>card.clientWidth+1)issues.push(card.textContent);const row=rows.get(key)||[];row.push({height:rect.height,priceBottom:pr?.bottom,actionBottom:ar?.bottom});rows.set(key,row)}return {count:cards.length,issues,rows:[...rows.values()].map(row=>({count:row.length,heightSpread:Math.max(...row.map(r=>r.height))-Math.min(...row.map(r=>r.height)),actionSpread:Math.max(...row.map(r=>r.actionBottom))-Math.min(...row.map(r=>r.actionBottom)),priceSpread:Math.max(...row.map(r=>r.priceBottom))-Math.min(...row.map(r=>r.priceBottom))}))}}); const navAudit=await page.evaluate(()=>{const h=document.querySelector('.shop-header');const main=h.querySelector('.shop-nav-main');const box=main.getBoundingClientRect();const controls=[...main.querySelectorAll('button,input')].filter(e=>e.getBoundingClientRect().width>0);return {mainHeight:box.height,mainWidth:box.width,contentWidth:document.querySelector('main>.shell').getBoundingClientRect().width,controls:controls.map(e=>({label:e.getAttribute('aria-label')||e.textContent,height:Math.round(e.getBoundingClientRect().height),inside:e.getBoundingClientRect().left>=box.left-1&&e.getBoundingClientRect().right<=box.right+1}))}}); console.log('CARDS '+JSON.stringify({width,cardAudit,navAudit})); await page.locator('header').screenshot({path:'audit-results/nav-'+width+'.png'}); await page.locator('#as-colour').screenshot({path:'audit-results/cards-'+width+'.png'}); const report={width,layout,errors,headerSpacing,hoverDecoration,cardAudit,navAudit,axe:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target).slice(0,8)}))};
-            if(width===375||width===1440){try{
+            if(width===320||width===375||width===1440){try{
               await page.getByRole('button',{name:/shopping bag/i}).click();
               await page.getByRole('dialog').waitFor();
               report.bagOpened=true;
+              report.bagHeader=await page.locator(".shop-cart-header-line").evaluate(e=>{const title=e.querySelector("[data-slot=sheet-title]"),close=e.querySelector("button"),a=title.getBoundingClientRect(),b=close.getBoundingClientRect();return {size:getComputedStyle(title).fontSize,aligned:Math.abs((a.top+a.height/2)-(b.top+b.height/2))<1,closeCircle:getComputedStyle(close).borderRadius,closeIcon:close.querySelector(".im-x")!==null,inside:b.right<=e.getBoundingClientRect().right+1}});
+              if(!report.bagHeader.aligned||report.bagHeader.closeCircle!=="50%"||!report.bagHeader.closeIcon||!report.bagHeader.inside||report.bagHeader.size!==(width<360?"18px":"32px"))throw Error("Bag header geometry: "+JSON.stringify(report.bagHeader));
               await page.screenshot({path:'audit-results/cart-empty-'+width+'.png'});
-              await page.keyboard.press('Escape');
+              await page.getByRole('button',{name:'Close',exact:true}).click();
               await page.getByRole('dialog').waitFor({state:'hidden'});
               await page.getByRole('button',{name:/view AS Colour Heavy Tee/i}).first().click();
               await page.getByRole('button',{name:'Add to bag'}).waitFor();
@@ -75,6 +77,10 @@ jobs:
               await page.screenshot({path:'audit-results/quick-view-'+width+'.png'});
               const noAutoFocus=initialQuantity.focused==='dialog-title'&&initialQuantity.children.every(c=>c.height>=44&&c.width>=44&&c.outline==='none');
               const initiallyDisabled=await minus.isDisabled();
+              await plus.hover();
+              const stepperStyle=await page.locator(".shop-detail-controls .shop-stepper").evaluate(e=>{const b=e.querySelectorAll("button"),s=[...b].map(x=>({radius:getComputedStyle(x).borderRadius,icon:x.querySelector(".monks-icon")&&getComputedStyle(x.querySelector(".monks-icon"),"::before").content,bg:getComputedStyle(x).backgroundColor}));return {border:getComputedStyle(e).borderTopWidth,buttons:s,primary:getComputedStyle(document.querySelector(".shop-nav-quote")).backgroundColor}});
+              report.stepperStyle=stepperStyle;
+              if(stepperStyle.border!=="0px"||stepperStyle.buttons.some(b=>b.radius!=="50%"||!b.icon||b.icon==="none"||b.icon==="normal")||stepperStyle.buttons[1].bg!==stepperStyle.primary)throw Error("Quantity circle style: "+JSON.stringify(stepperStyle));
               await plus.click();
               const increments=await quantity.inputValue()==='2'&&await lineTotal.innerText()==='$90.00';
               await minus.click();
@@ -98,8 +104,12 @@ jobs:
               await page.getByRole('dialog').waitFor();
               await page.getByRole('button',{name:'Increase quantity'}).click();
               report.quantityUpdated=(await page.locator('.shop-cart-footer').innerText()).includes('$90.00');
+              const row=page.locator('.shop-cart-row').first();
+              const remove=row.getByRole('button',{name:/^Remove /});
+              report.cartRow=await row.evaluate(e=>{const r=e.getBoundingClientRect(),del=e.querySelector('.shop-remove'),i=del.querySelector('.im-trash'),q=e.querySelector('.shop-stepper'),qr=q.getBoundingClientRect(),d=del.getBoundingClientRect();return {noOverflow:e.scrollWidth<=e.clientWidth+1&&qr.right<=r.right+1&&d.right<=r.right+1,trashIcon:!!i&& !['none','normal','""'].includes(getComputedStyle(i,'::before').content),removeText:del.textContent.trim(),removeSize:d.width,removeRadius:getComputedStyle(del).borderRadius}});
+              if(!report.cartRow.noOverflow||!report.cartRow.trashIcon||report.cartRow.removeText||report.cartRow.removeSize!==44||report.cartRow.removeRadius!=='50%')throw Error('Bag item geometry: '+JSON.stringify(report.cartRow));
               await page.screenshot({path:'audit-results/cart-filled-'+width+'.png'});
-              await page.getByRole('button',{name:'Remove',exact:true}).click();
+              await remove.click();
               report.removeWorks=await page.getByText('Your bag is empty.',{exact:true}).isVisible();
               await page.keyboard.press('Escape');
               await page.getByRole('dialog').waitFor({state:'hidden'});

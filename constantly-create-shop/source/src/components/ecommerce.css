@@ -10,30 +10,25 @@ body .shop-detail-heading{text-align:left;gap:12px}
 body .shop-detail-heading [data-slot="dialog-title"]{font-size:24px;line-height:32px;letter-spacing:-.3px;font-weight:600}
 body .shop-detail-heading [data-slot="dialog-description"]{font-size:14px;line-height:20px}
 .shop-detail-controls{display:flex;flex-direction:column;gap:12px;margin-top:auto}
-body .shop-stepper{display:inline-grid;grid-template-columns:44px minmax(40px,52px) 44px;width:max-content;max-width:100%;height:44px;align-items:center;border:1px solid var(--control-border);overflow:hidden}
-body .shop-stepper [data-slot="button"]{height:42px;width:44px;min-height:0;padding:0!important}
-body .shop-stepper [data-slot="button"]:hover{background:var(--accent)!important}
-body .shop-stepper [data-slot="input"]{min-width:0;width:100%;height:42px!important;border:0!important;border-radius:0!important;text-align:center;padding:0!important;font-variant-numeric:tabular-nums;appearance:textfield}
 .shop-stepper input::-webkit-inner-spin-button,.shop-stepper input::-webkit-outer-spin-button{appearance:none;margin:0}
 .shop-line-total{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:16px;line-height:24px;font-variant-numeric:tabular-nums}
 .shop-line-total strong{font-weight:600}
 body .shop-full-action{width:100%;min-height:48px}
 body .shop-cart-sheet{width:100%;max-width:480px!important;gap:0!important;box-shadow:none!important;background:var(--card)!important}
-body .shop-cart-header{padding:24px 64px 24px 24px;gap:8px;border-bottom:1px solid var(--border)}
+body .shop-cart-header{padding:20px 24px;gap:8px;border-bottom:1px solid var(--border)}
 .shop-cart-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 24px}
 .shop-cart-row{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--border)}
 .shop-cart-media{aspect-ratio:4/5;width:88px}
-.shop-cart-item{display:flex;flex-direction:column;gap:8px;min-width:0}
-body .shop-cart-name{font-size:14px;line-height:20px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.shop-cart-item{display:flex;flex-direction:column;gap:12px;min-width:0}
+body .shop-cart-name{font-size:var(--type-title-sm-size);line-height:var(--type-title-sm-leading);font-weight:var(--type-title-sm-weight);margin:0;overflow-wrap:anywhere}
 body .shop-cart-item .shop-price{font-size:14px;line-height:20px}
-.shop-cart-row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-body .shop-remove{padding:4px 8px!important;min-height:36px;font-size:12px}
-.shop-row-total{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.shop-cart-row-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.shop-row-total{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
 body .shop-cart-footer{padding:24px;gap:12px;border-top:1px solid var(--border);background:var(--card);padding-bottom:max(24px,env(safe-area-inset-bottom))}
 .shop-empty{min-height:240px;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center}
 .shop-empty>.monks-icon{font-size:32px}
-body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:last-child{width:44px;height:44px;display:grid;place-items:center;top:8px;right:8px;background:var(--card);color:var(--foreground);z-index:2}
-@media(max-width:767px){.shop-detail-grid{grid-template-columns:1fr}.shop-detail-media{min-height:0;aspect-ratio:4/3}.shop-detail-info{padding:24px;gap:16px}.shop-cart-body{padding:0 16px}.shop-cart-row{grid-template-columns:72px minmax(0,1fr);gap:12px}.shop-cart-media{width:72px}body .shop-cart-header,body .shop-cart-footer{padding-left:16px;padding-right:16px}body .shop-cart-header{padding-right:60px}}
+body .shop-quick-dialog [data-slot="dialog-close"]{width:44px;height:44px;display:grid;place-items:center;top:8px;right:8px;background:var(--card);color:var(--foreground);z-index:2}
+@media(max-width:767px){.shop-detail-grid{grid-template-columns:1fr}.shop-detail-media{min-height:0;aspect-ratio:4/3}.shop-detail-info{padding:24px;gap:16px}.shop-cart-body{padding:0 16px}.shop-cart-row{grid-template-columns:72px minmax(0,1fr);gap:12px}.shop-cart-media{width:72px}body .shop-cart-header,body .shop-cart-footer{padding-left:16px;padding-right:16px}body .shop-cart-header{padding-right:16px}}
 @media(prefers-reduced-motion:reduce){.shop-product-image{transition:none}}
 
 /* Commerce surfaces use Coinbase tokens. */
@@ -41,11 +36,8 @@ body .shop-price{font-weight:500}
 body .shop-quick-dialog{border-radius:6px!important}
 .shop-detail-media{border-radius:6px 0 0 16px}
 body .shop-detail-heading [data-slot="dialog-title"]{font-weight:500;line-height:1.4}
-body .shop-stepper{border-radius:6px}
-body .shop-stepper [data-slot="input"]{border-radius:0!important}
 .shop-cart-media{border-radius:6px}
-body .shop-cart-name{font-weight:500}
-body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:last-child{border-radius:8px}
+body .shop-quick-dialog [data-slot="dialog-close"]{border-radius:8px}
 
 /* Unslop by Damir Sokolovsky (CC BY 4.0) + UI/UX Pro Max:
    one interaction per tile, consistent nested radii, equal-height rows. */
@@ -69,9 +61,8 @@ body [data-slot="card"].shop-product{border-radius:12px!important}
 .shop-sale{background:var(--card);color:var(--foreground);border-color:var(--control-border)}
 body .shop-quick-dialog{border-radius:12px!important}
 .shop-detail-media{border-radius:12px 0 0 12px}
-body .shop-stepper{border-radius:6px}
 body .shop-cart-sheet,body .shop-cart-footer{background:var(--card)!important;color:var(--foreground)}
-body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:last-child{background:var(--card);color:var(--foreground)}
+body .shop-quick-dialog [data-slot="dialog-close"]{background:var(--card);color:var(--foreground)}
 .shop-tile-button:focus-visible{outline-color:var(--ring);border-radius:12px}
 @media(max-width:767px){.shop-detail-media{border-radius:12px 12px 0 0}}
 
@@ -84,9 +75,8 @@ body .shop-price,body .shop-product .shop-price,.shop-row-total,.shop-line-total
 .shop-tile-button:focus-visible{border-radius:24px}
 body .shop-quick-dialog{border-radius:24px!important}
 .shop-detail-media{border-radius:24px 0 0 24px}
-body .shop-stepper{border-radius:12px}
 .shop-cart-media{border-radius:12px}
-body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:last-child{border-radius:100px}
+body .shop-quick-dialog [data-slot="dialog-close"]{border-radius:100px}
 @media(max-width:767px){.shop-detail-media{border-radius:24px 24px 0 0}}
 
 /* Icon-only product action. Keep one accessible button per card. */
@@ -98,9 +88,25 @@ body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:
 @media(max-width:479px){.shop-product-footer{grid-template-columns:minmax(0,1fr);gap:8px}.shop-quick-view{justify-self:end}}
 @media(prefers-reduced-motion:reduce){.shop-quick-view{transition:none}}
 
-/* Quantity: one neutral frame, full touch targets, and an unclipped keyboard focus cue. */
-body .shop-stepper{grid-template-columns:44px 52px 44px;height:46px;align-items:stretch;border-radius:12px}
-body .shop-stepper>button[data-slot="button"]{height:44px!important;width:44px!important;min-height:44px!important;padding:0!important;border-radius:0!important}
-body .shop-stepper>input[data-slot="input"]{height:44px!important;min-height:44px;min-width:0;border:0!important;border-radius:8px!important;padding:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font-size:16px;line-height:24px}
-body .shop-stepper>:is(button[data-slot="button"],input[data-slot="input"]):focus-visible{outline:2px solid var(--ring)!important;outline-offset:-3px!important;border-radius:8px!important;box-shadow:none!important}
 body .shop-detail-heading [data-slot="dialog-title"]:focus,body .shop-cart-header [data-slot="sheet-title"]:focus{outline:none}
+
+/* Commerce controls — Icon Monks, shared circle geometry and DESIGN.md type roles. */
+body .shop-stepper{display:inline-grid;grid-template-columns:44px 52px 44px;gap:8px;align-items:center;width:max-content;max-width:100%;height:44px;border:0;border-radius:0;overflow:visible}
+body .shop-cart-item .shop-stepper{grid-template-columns:44px 44px 44px;gap:4px}
+body .shop-stepper>button[data-slot="button"]{display:grid;place-items:center;flex-shrink:0;height:44px!important;width:44px!important;min-height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--secondary)!important;color:var(--foreground)!important;transition:background-color .16s ease,color .16s ease}
+body .shop-stepper>button[data-slot="button"]>.monks-icon{font-size:18px}
+body .shop-stepper>button[data-slot="button"]:not(:disabled):hover{background:var(--primary)!important;color:var(--primary-foreground)!important}
+body .shop-stepper>button[data-slot="button"]:disabled{background:var(--muted)!important;color:var(--muted-foreground)!important;opacity:.65}
+body .shop-stepper>input[data-slot="input"]{min-width:0;width:100%;height:44px!important;min-height:44px;border:0!important;border-radius:8px!important;padding:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font-family:var(--font-number);font-size:18px;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums;appearance:textfield}
+body .shop-stepper>input[data-slot="input"]:focus-visible{outline:2px solid var(--ring)!important;outline-offset:-3px!important;box-shadow:none!important}
+body .shop-stepper>button[data-slot="button"]:focus-visible,body .shop-cart-header .shop-cart-close:focus-visible,body .shop-cart-item .shop-remove:focus-visible{outline:2px solid var(--ring)!important;outline-offset:2px!important}
+.shop-cart-header-line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+body .shop-cart-header [data-slot="sheet-title"]{flex:1;min-width:0;font-family:var(--font-ui);font-size:32px!important;font-weight:400!important;line-height:1.13!important;letter-spacing:-.4px!important;overflow-wrap:anywhere}
+body .shop-cart-header [data-slot="sheet-description"]{font-family:var(--font-ui);font-size:14px;line-height:1.5;font-weight:400;letter-spacing:0}
+body .shop-cart-header .shop-cart-close,body .shop-cart-item .shop-remove{display:grid;place-items:center;flex-shrink:0;width:44px!important;height:44px!important;min-width:44px;min-height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;background:var(--secondary)!important;color:var(--foreground)!important;transition:background-color .16s ease,color .16s ease}
+body .shop-cart-header .shop-cart-close>.monks-icon,body .shop-cart-item .shop-remove>.monks-icon{font-size:18px}
+body .shop-cart-header .shop-cart-close:hover{background:#dee1e6!important}
+body .shop-cart-item .shop-remove:hover{background:var(--muted)!important;color:var(--destructive)!important}
+.shop-cart-item-heading{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:8px;min-width:0}
+.shop-cart-item-copy{display:grid;gap:6px;min-width:0}
+@media(max-width:359px){body .shop-cart-header [data-slot="sheet-title"]{font-size:var(--type-title-md-size)!important;font-weight:var(--type-title-md-weight)!important;line-height:var(--type-title-md-leading)!important;letter-spacing:0!important}}
