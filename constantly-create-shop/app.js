@@ -23,7 +23,7 @@ function App(){
  const [cart,setCart]=useState(()=>{try{return JSON.parse(localStorage.getItem("ccs-shadcn-cart")||"{}")}catch{return {}}});
  const timer=useRef(null);
  useEffect(()=>{try{localStorage.setItem("ccs-shadcn-cart",JSON.stringify(cart))}catch{}},[cart]);
- useEffect(()=>()=>clearTimeout(timer.current),[]);
+ useEffect(()=>{const root=document.getElementById("root");const fallback=document.getElementById("storefront-fallback");root.hidden=false;if(fallback)fallback.hidden=true;return ()=>clearTimeout(timer.current)},[]);
  const notify=t=>{setNote(t);clearTimeout(timer.current);timer.current=setTimeout(()=>setNote(""),2600)};
  const go=id=>{setModal(null);setTimeout(()=>document.getElementById(id)?.scrollIntoView(),0)};
  const filter=q=>{setQuery(q);go("collections")};
