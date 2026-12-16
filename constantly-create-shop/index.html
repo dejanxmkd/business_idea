@@ -159,4 +159,9 @@ body footer.border-t>.shell>.grid>div>div:nth-child(2),body footer.border-t>.she
 body footer.border-t>.shell>.grid button{min-height:32px;text-align:left;text-decoration:none!important}
 body footer.border-t>.shell>.grid a{text-decoration:none!important}
 body footer.border-t>.shell>p{font-size:14px!important;line-height:20px!important}
+</style><style id="shop-nav-sliding-pill">
+body header.shop-header .shop-nav-flow:before{display:block!important;width:calc(100px * var(--nav-highlight-scale,1));transform:translate3d(var(--nav-highlight-x,0px),0,0);border-radius:9999px!important;transition:width .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1),opacity .12s ease!important}
+body header.shop-header .shop-nav-flow[data-highlight-active]:before{opacity:1}
+body header.shop-header .shop-nav-flow[data-highlight-active] [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]){background:transparent!important}
+@media(prefers-reduced-motion:reduce){body header.shop-header .shop-nav-flow:before{transition:none!important}}
 </style></head><body><div id="root"></div></body></html>
