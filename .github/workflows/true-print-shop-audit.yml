@@ -51,7 +51,7 @@ jobs:
             const layout=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:document.querySelector('h1')?.textContent,sections:document.querySelectorAll('main section').length,products:document.querySelectorAll('.product-tile').length,hero:document.querySelector('#hero')?.getBoundingClientRect().toJSON(),footer:getComputedStyle(document.querySelector('footer')).backgroundColor,gutter:getComputedStyle(document.documentElement).getPropertyValue('--page-gutter'),missingIcons:[...document.querySelectorAll('.monks-icon')].filter(e=>['none','normal','""'].includes(getComputedStyle(e,'::before').content)).map(e=>e.className).slice(0,20)}));
             await page.screenshot({path:'audit-results/home-'+width+'.png',fullPage:true}); console.log('LAYOUT '+JSON.stringify({width,layout,errors})); const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
             await page.screenshot({path:'audit-results/home-'+width+'.png',fullPage:true});
-            const report={width,layout,errors,axe:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target).slice(0,8)}))};
+            const headerSpacing=await page.evaluate(()=>{const header=document.querySelector('header');const row=header?.querySelector(':scope > .shell:last-child');const visible=row&&getComputedStyle(row).display!=='none';const b=row?.querySelector(':scope > button');const rect=row?.getBoundingClientRect();const btn=b?.getBoundingClientRect();return {visible,top:visible&&btn?Math.round(btn.top-rect.top):null,bottom:visible&&btn?Math.round(rect.bottom-btn.bottom):null,menuGap:getComputedStyle(header.querySelector('[data-slot="navigation-menu-list"]')).gap}}); let hoverDecoration=null;if(headerSpacing.visible){const link=page.locator('header [data-slot="navigation-menu-link"]').first();await link.hover();hoverDecoration=await link.evaluate(e=>getComputedStyle(e).textDecorationLine);await page.mouse.move(0,0);} console.log('NAV '+JSON.stringify({width,headerSpacing,hoverDecoration}));const report={width,layout,errors,headerSpacing,hoverDecoration,axe:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target).slice(0,8)}))};
             if(width===375||width===1440){try{
               await page.getByRole('button',{name:/shopping bag/i}).click();
               await page.getByRole('dialog').waitFor();
@@ -75,7 +75,7 @@ jobs:
           }
           await fs.writeFile('audit-results/results.json',JSON.stringify(reports,null,2));
           await browser.close();
-          if(reports.some(r=>r.errors.length||r.layout.scrollWidth>r.width+1||!r.layout.products||r.addToBag===false||r.interactionError))process.exitCode=1;
+          if(reports.some(r=>r.errors.length||r.layout.scrollWidth>r.width+1||!r.layout.products||r.addToBag===false||r.interactionError||(r.headerSpacing?.visible&&(r.headerSpacing.top<8||r.headerSpacing.bottom<8||r.hoverDecoration!=='none'))))process.exitCode=1;
           JS
       - name: Upload audit evidence
         if: always()
