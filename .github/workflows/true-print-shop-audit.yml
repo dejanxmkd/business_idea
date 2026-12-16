@@ -69,6 +69,8 @@ jobs:
               const minus=page.getByRole('button',{name:'Decrease quantity'});
               const plus=page.getByRole('button',{name:'Increase quantity'});
               const lineTotal=page.locator('.shop-detail-controls .shop-line-total strong');
+              // Dialog zoom-in changes bounding rectangles until the entrance settles.
+              await page.waitForFunction(()=>{const e=document.querySelector('.shop-detail-controls .shop-stepper');return e&&Math.abs(e.getBoundingClientRect().height-e.offsetHeight)<.1});
               const initialQuantity=await page.locator('.shop-detail-controls .shop-stepper').evaluate(e=>({focused:document.activeElement?.getAttribute('data-slot'),height:e.getBoundingClientRect().height,children:[...e.children].map(c=>({height:c.getBoundingClientRect().height,width:c.getBoundingClientRect().width,outline:getComputedStyle(c).outlineStyle}))}));
               await page.screenshot({path:'audit-results/quick-view-'+width+'.png'});
               const noAutoFocus=initialQuantity.focused==='dialog-title'&&initialQuantity.children.every(c=>c.height>=44&&c.width>=44&&c.outline==='none');
