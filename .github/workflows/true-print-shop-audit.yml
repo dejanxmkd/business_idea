@@ -1,0 +1,85 @@
+name: True Print Shop UI audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/true-print-shop-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: constantly-create-shop/source
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run upstream UI UX Pro Max searches
+        run: |
+          git clone --depth 1 https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git "$RUNNER_TEMP/uiux"
+          cd "$RUNNER_TEMP/uiux/.claude/skills/ui-ux-pro-max"
+          python scripts/search.py "ecommerce apparel responsive" --domain ux
+          python scripts/search.py "responsive product card spacing" --stack shadcn
+      - run: npm install
+      - run: npm run build
+      - name: Browser audit with Playwright
+        run: |
+          npm install --no-save playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+          npm run preview -- --host 127.0.0.1 > /tmp/true-print-preview.log 2>&1 &
+          for n in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import AxeBuilder from '@axe-core/playwright';
+          import fs from 'node:fs/promises';
+          const browser = await chromium.launch({headless:true});
+          await fs.mkdir('audit-results',{recursive:true});
+          const reports=[];
+          for (const width of [375, 768, 1024, 1440]) {
+            const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+            const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+            await page.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+            await page.locator('h1').waitFor();
+            await page.evaluate(()=>document.fonts.ready);
+            const layout=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,heading:document.querySelector('h1')?.textContent,sections:document.querySelectorAll('main section').length,products:document.querySelectorAll('.product-tile').length,hero:document.querySelector('#hero')?.getBoundingClientRect().toJSON(),footer:getComputedStyle(document.querySelector('footer')).backgroundColor,gutter:getComputedStyle(document.documentElement).getPropertyValue('--page-gutter'),missingIcons:[...document.querySelectorAll('.monks-icon')].filter(e=>['none','normal','""'].includes(getComputedStyle(e,'::before').content)).map(e=>e.className).slice(0,20)}));
+            const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
+            await page.screenshot({path:'audit-results/home-'+width+'.png',fullPage:true});
+            const report={width,layout,errors,axe:axe.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target).slice(0,8)}))};
+            if(width===375||width===1440){
+              await page.getByRole('button',{name:/shopping bag/i}).click();
+              await page.getByRole('dialog').waitFor();
+              report.bagOpened=true;
+              await page.keyboard.press('Escape');
+              await page.getByRole('dialog').waitFor({state:'hidden'});
+              await page.getByRole('button',{name:/view AS Colour Heavy Tee/i}).first().click();
+              await page.getByRole('button',{name:'Add to bag'}).click();
+              report.addToBag=(await page.getByRole('button',{name:/shopping bag, 1 items/i}).count())===1;
+              await page.getByRole('searchbox').count().catch(()=>0);
+              await page.getByRole('textbox',{name:'Search products'}).fill('Heavy Tee');
+              report.searchMatches=await page.locator('.product-tile').count();
+              if(width===375){
+                await page.getByRole('button',{name:'Open menu'}).click();
+                await page.getByRole('dialog').waitFor();
+                report.mobileMenuOpened=true;
+                await page.keyboard.press('Escape');
+              }
+            }
+            reports.push(report);console.log(JSON.stringify(report));await page.close();
+          }
+          await fs.writeFile('audit-results/results.json',JSON.stringify(reports,null,2));
+          await browser.close();
+          if(reports.some(r=>r.errors.length||r.layout.scrollWidth>r.width+1||!r.layout.products||r.addToBag===false))process.exitCode=1;
+          JS
+      - name: Upload audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: true-print-shop-audit
+          path: constantly-create-shop/source/audit-results/
