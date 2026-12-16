@@ -62,4 +62,6 @@ body .shop-home #visit.shop-visit .shop-visit-copy,body .shop-home #visit.shop-v
 body #hero .shop-hero-actions [data-slot=button]>:is(svg,.monks-icon){display:none!important}
 </style><script id="shop-filled-icons">
 (()=>{const apply=root=>{if(root.nodeType!==1&&root.nodeType!==9)return;if(root.matches?.(".monks-icon.im"))root.classList.add("im-fill");root.querySelectorAll?.(".monks-icon.im:not(.im-fill)").forEach(el=>el.classList.add("im-fill"))};apply(document);new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)apply(node)}).observe(document.documentElement,{childList:true,subtree:true})})();
-</script></head><body><div id="root"></div></body></html>
+</script><style id="shop-collection-cta-no-icons">
+body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]>:is(svg,.monks-icon){display:none!important}
+</style></head><body><div id="root"></div></body></html>
