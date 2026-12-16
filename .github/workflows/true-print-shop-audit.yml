@@ -30,6 +30,7 @@ jobs:
           python scripts/search.py "responsive product card spacing" --stack shadcn
           python scripts/search.py "navigation keyboard hover touch targets" --domain ux
           python scripts/search.py "hover motion spatial continuity reduced motion" --domain ux
+          python scripts/search.py "input focus visibility keyboard navigation" --domain ux
       - run: npm install
       - run: npm run build
       - name: Browser audit with Playwright
@@ -64,7 +65,28 @@ jobs:
               await page.getByRole('dialog').waitFor({state:'hidden'});
               await page.getByRole('button',{name:/view AS Colour Heavy Tee/i}).first().click();
               await page.getByRole('button',{name:'Add to bag'}).waitFor();
+              const quantity=page.getByRole('spinbutton',{name:'Quantity',exact:true});
+              const minus=page.getByRole('button',{name:'Decrease quantity'});
+              const plus=page.getByRole('button',{name:'Increase quantity'});
+              const lineTotal=page.locator('.shop-detail-controls .shop-line-total strong');
+              const initialQuantity=await page.locator('.shop-detail-controls .shop-stepper').evaluate(e=>({focused:document.activeElement?.getAttribute('data-slot'),height:e.getBoundingClientRect().height,children:[...e.children].map(c=>({height:c.getBoundingClientRect().height,width:c.getBoundingClientRect().width,outline:getComputedStyle(c).outlineStyle}))}));
               await page.screenshot({path:'audit-results/quick-view-'+width+'.png'});
+              const noAutoFocus=initialQuantity.focused==='dialog-title'&&initialQuantity.children.every(c=>c.height>=44&&c.width>=44&&c.outline==='none');
+              const initiallyDisabled=await minus.isDisabled();
+              await plus.click();
+              const increments=await quantity.inputValue()==='2'&&await lineTotal.innerText()==='$90.00';
+              await minus.click();
+              const decrements=await quantity.inputValue()==='1'&&await lineTotal.innerText()==='$45.00'&&await minus.isDisabled();
+              await quantity.fill('3');
+              const typing=await lineTotal.innerText()==='$135.00';
+              await quantity.fill('1');
+              await page.getByRole('button',{name:'Add to bag'}).focus();
+              await page.keyboard.press('Shift+Tab');
+              await page.keyboard.press('Shift+Tab');
+              const focus=await quantity.evaluate(e=>({focused:document.activeElement===e,offset:getComputedStyle(e).outlineOffset,style:getComputedStyle(e).outlineStyle}));
+              await page.screenshot({path:'audit-results/quantity-focus-'+width+'.png'});
+              report.quantityControl={noAutoFocus,initiallyDisabled,increments,decrements,typing,focus,initialQuantity};
+              if(!noAutoFocus||!initiallyDisabled||!increments||!decrements||!typing||!focus.focused||focus.offset!=='-3px'||focus.style!=='solid')throw new Error('Quantity control regression: '+JSON.stringify(report.quantityControl));
               await page.getByRole('button',{name:'Add to bag'}).click();
               report.addToBag=(await page.getByRole('button',{name:/shopping bag, 1 items/i}).count())===1;
               await page.getByRole('button',{name:/shopping bag, 1 items/i}).click();

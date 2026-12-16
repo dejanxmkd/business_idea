@@ -99,3 +99,10 @@ body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:
 @media(hover:hover){.shop-tile-button:hover .shop-quick-view{background:var(--primary);color:var(--primary-foreground)}}
 @media(max-width:479px){.shop-product-footer{grid-template-columns:minmax(0,1fr);gap:8px}.shop-quick-view{justify-self:end}}
 @media(prefers-reduced-motion:reduce){.shop-quick-view{transition:none}}
+
+/* Quantity: one neutral frame, full touch targets, and an unclipped keyboard focus cue. */
+body .shop-stepper{grid-template-columns:44px 52px 44px;height:46px;align-items:stretch;border-radius:12px}
+body .shop-stepper>button[data-slot="button"]{height:44px!important;width:44px!important;min-height:44px!important;padding:0!important;border-radius:0!important}
+body .shop-stepper>input[data-slot="input"]{height:44px!important;min-height:44px;min-width:0;border:0!important;border-radius:8px!important;padding:0!important;background:transparent!important;box-shadow:none!important;text-align:center;font-size:16px;line-height:24px}
+body .shop-stepper>:is(button[data-slot="button"],input[data-slot="input"]):focus-visible{outline:2px solid var(--ring)!important;outline-offset:-3px!important;border-radius:8px!important;box-shadow:none!important}
+body .shop-detail-heading [data-slot="dialog-title"]:focus,body .shop-cart-header [data-slot="sheet-title"]:focus{outline:none}

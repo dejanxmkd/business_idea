@@ -43,13 +43,14 @@ export function ProductTile({product:p,onView}){
  </Card>
 }
 export function ProductQuickView({product,open,onClose,quantity,setQuantity,onAdd}){
+ const titleRef=React.useRef(null)
  return <Dialog open={open} onOpenChange={v=>{if(!v)onClose()}}>
-  {product&&<DialogContent className="shop-quick-dialog" showCloseButton>
+  {product&&<DialogContent className="shop-quick-dialog" showCloseButton onOpenAutoFocus={event=>{event.preventDefault();titleRef.current?.focus({preventScroll:true})}}>
    <div className="shop-detail-grid">
     <Media className="shop-detail-media"/>
     <div className="shop-detail-info">
      <DialogHeader className="shop-detail-heading">
-      <DialogTitle>{product.name}</DialogTitle>
+      <DialogTitle ref={titleRef} tabIndex={-1}>{product.name}</DialogTitle>
       <DialogDescription>Customize this product with your own artwork.</DialogDescription>
      </DialogHeader>
      <Price product={product}/>
@@ -65,11 +66,12 @@ export function ProductQuickView({product,open,onClose,quantity,setQuantity,onAd
  </Dialog>
 }
 export function CartDrawer({open,onClose,products,cart,count,total,onChange,onCheckout}){
+ const titleRef=React.useRef(null)
  const items=products.filter(p=>cart[p.id]>0)
  return <Sheet open={open} onOpenChange={v=>{if(!v)onClose()}}>
-  <SheetContent side="right" className="shop-cart-sheet">
+  <SheetContent side="right" className="shop-cart-sheet" onOpenAutoFocus={event=>{event.preventDefault();titleRef.current?.focus({preventScroll:true})}}>
    <SheetHeader className="shop-cart-header">
-    <SheetTitle>Your bag ({count})</SheetTitle>
+    <SheetTitle ref={titleRef} tabIndex={-1}>Your bag ({count})</SheetTitle>
     <SheetDescription>Review your selected items.</SheetDescription>
    </SheetHeader>
    <div className="shop-cart-body">
