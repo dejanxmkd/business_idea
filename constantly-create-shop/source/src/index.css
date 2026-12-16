@@ -2,19 +2,21 @@
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
 @theme inline {
- --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
- --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --radius-sm:calc(var(--radius) - 4px); --radius-md:calc(var(--radius) - 2px); --radius-lg:var(--radius); --radius-xl:calc(var(--radius) + 4px);
+ --font-sans: "Inter Variable", Inter, system-ui, sans-serif; --font-mono: "JetBrains Mono Variable", monospace;
+ --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--card-foreground); --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground); --color-destructive: var(--destructive); --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --radius-sm:0px; --radius-md:0px; --radius-lg:var(--radius); --radius-xl:0px;
 }
 :root {
- --radius: .625rem;
- --background: oklch(1 0 0); --foreground: oklch(.145 0 0);
- --card: oklch(1 0 0); --card-foreground: oklch(.145 0 0);
- --popover: oklch(1 0 0); --popover-foreground: oklch(.145 0 0);
- --primary: oklch(.205 0 0); --primary-foreground: oklch(.985 0 0);
- --secondary: oklch(.97 0 0); --secondary-foreground: oklch(.205 0 0);
- --muted: oklch(.97 0 0); --muted-foreground: oklch(.48 0 0);
- --accent: oklch(.97 0 0); --accent-foreground: oklch(.205 0 0);
- --destructive: oklch(.577 .245 27.325); --border: oklch(.922 0 0); --input: oklch(.922 0 0); --ring: oklch(.708 0 0);
+ --radius: 0px;
+ --background:#ffffff; --foreground:#000000;
+ --card:#ffffff; --card-foreground:#000000;
+ --popover:#ffffff; --popover-foreground:#000000;
+ --primary:#e8e8e8; --primary-foreground:#000000;
+ --secondary:#ffffff; --secondary-foreground:#000000;
+ --muted:#f7f7f7; --muted-foreground:#666666;
+ --accent:#efefef; --accent-foreground:#000000;
+ --destructive:#000000; --border:#e8e8e8; --input:#e8e8e8; --ring:#000000;
+ --surface-tile:#f0f0f0; --surface-pink:#f6e3e6; --surface-pink-wash:#faf2f4;
+ --brand-voltage:#0600ff; --hairline-soft:#e9e9eb;
 }
 @layer base {
  * { @apply border-border outline-ring/50; }
@@ -24,7 +26,31 @@
 }
 @layer components {
  .shell { @apply mx-auto max-w-[1480px] px-4 sm:px-8 lg:px-12; }
- .section { @apply py-10 md:py-14; }
+ .section { padding-block: 36px; } @media(min-width:768px){.section{padding-block:60px}}
 }
 @media (max-width:767px){html{scroll-padding-top:150px}}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;}}
+
+/* Glossier DESIGN.md: globally enforce the flat retail vocabulary on registry components. */
+html {font-size:14px;line-height:1.4}
+body, button, input, textarea, select {font-family:"Inter Variable",Inter,sans-serif;font-weight:400;letter-spacing:0;}
+body :where(h1,h2,h3,h4,p,span,a,button,label,[data-slot]) {font-weight:400;}
+body :where(h1,h2,h3){letter-spacing:0;}
+[data-slot], [data-slot] *, .rounded-md,.rounded-full,.rounded-lg,.rounded-xl {border-radius:0!important;box-shadow:none!important;}
+[data-slot="button"] {font-size:14px;font-weight:400;letter-spacing:.02625px;min-height:40px;}
+[data-slot="button"][data-variant="default"]{background:#e8e8e8;color:#000;border:1px solid #000;padding:8px 16px;}
+[data-slot="button"][data-variant="default"]:hover{background:#efefef;}
+[data-slot="button"][data-variant="outline"]{background:#fff;color:#000;border:1px solid #000;}
+[data-slot="button"][data-variant="link"],[data-slot="button"][data-variant="ghost"]{border:0;background:transparent;min-height:0;}
+[data-slot="button"][data-variant="link"]:hover,[data-slot="button"][data-variant="ghost"]:hover{text-decoration:underline;}
+[data-slot="input"]{height:46px;background:#fff;border:1px solid #e8e8e8;font-size:14px;}
+[data-slot="navigation-menu-trigger"],[data-slot="navigation-menu-link"]{font-size:14px;font-weight:400;letter-spacing:.03px;}
+[data-slot="navigation-menu-trigger"]:hover,[data-slot="navigation-menu-link"]:hover{text-decoration:underline;}
+[data-slot="separator"]{background:#e9e9eb;}
+[data-slot="card"].product-tile{background:var(--surface-pink-wash);border:0;}
+[data-slot="badge"].hero-pull-tag{background:var(--brand-voltage);color:white;font-family:"JetBrains Mono Variable",monospace;font-size:12px;padding:4px 12px;border:0;}
+.cart-dot{border-radius:50%!important;min-width:14px;height:14px;display:inline-grid;place-items:center;background:#000;color:white;font-size:10px;font-weight:700!important;}
+.promo-strip{height:26.59px;}
+.monks-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;line-height:1;width:1em;height:1em;font-weight:400!important;font-style:normal;}
+.monks-icon::before{font-size:inherit;line-height:1;}
+.monks-icon.size-3\\.5{font-size:14px;}
