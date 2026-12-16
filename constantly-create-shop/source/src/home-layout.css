@@ -9,8 +9,6 @@ body .shop-home #hero .shop-hero-eyebrow{font-size:14px;line-height:20px;color:#
 body .shop-home #hero h1{font-size:clamp(44px,5vw,72px)!important;line-height:1.04!important;letter-spacing:-.025em!important;max-width:19ch;color:#fff;overflow-wrap:normal;text-wrap:balance}
 body .shop-home #hero p{font-size:18px;line-height:28px;max-width:48ch;color:#a8acb3!important}
 .shop-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:4px}
-body .shop-home #hero .shop-hero-visual{min-height:0;aspect-ratio:3.2/1;border-radius:24px;position:relative;overflow:hidden;background:#383b41;border:0}
-body .shop-home #hero .shop-hero-visual>div{background:#383b41!important}
 body .shop-home #visit.shop-visit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:320px;gap:0;padding:0;margin:64px 0 0!important;border-radius:24px!important;border:0!important;background:var(--muted)!important}
 body .shop-home #visit .shop-visit-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:40px!important;min-width:0;min-height:0}
 body .shop-home #visit h2{font-size:clamp(32px,3vw,44px)!important;line-height:1.12!important}
@@ -50,7 +48,6 @@ body .shop-home #learn .shop-learn-card [data-slot="card-description"]{font-size
 @media(min-width:768px) and (max-width:1023px){
  body .shop-home .shop-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  body .shop-home #visit .shop-visit-copy{padding:32px!important}
- body .shop-home #hero .shop-hero-visual{aspect-ratio:2.5/1}
  body .shop-home .shop-category-label{font-size:16px!important}
 }
 @media(max-width:767px){
@@ -59,7 +56,6 @@ body .shop-home #learn .shop-learn-card [data-slot="card-description"]{font-size
  body .shop-home #hero .shop-hero-copy{gap:16px}
  body .shop-home #hero h1{font-size:clamp(36px,8vw,48px)!important;line-height:1.08!important}
  body .shop-home #hero p{font-size:16px;line-height:24px}
- body .shop-home #hero .shop-hero-visual{aspect-ratio:4/3;border-radius:16px}
  body .shop-home #visit.shop-visit{grid-template-columns:minmax(0,1fr);margin-top:48px!important;min-height:0}
  body .shop-home #visit .shop-visit-copy{padding:24px!important}
  body .shop-home #visit .shop-visit-media{min-height:0;aspect-ratio:16/10}
@@ -90,4 +86,16 @@ body .shop-home #categories .shop-category-button:hover{background:transparent!i
 }
 @media(prefers-reduced-motion:reduce){
  body .shop-home [data-slot="card"]:not(#hero),body .shop-home [data-slot="card"]:not(#hero) :is(.shop-product-image,.shop-category-media,.shop-learn-media,.shop-visit-media){transition:none!important;transform:none!important}
+}
+
+/* Full-bleed photographic hero background */
+
+body .shop-home #hero.shop-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:0;min-height:clamp(760px,62.5vw,1200px);padding:clamp(40px,3.2vw,64px) 0 0!important;overflow:visible;background:transparent!important;border:0!important;border-radius:0!important}
+body .shop-home #hero.shop-hero:before{content:"";position:absolute;inset:0 calc((100% - 100vw)/2);z-index:-1;pointer-events:none;background:#050609 url("/assets/hero-embroidery.webp") center top / cover no-repeat;clip-path:none;box-shadow:none}
+body .shop-home #hero.shop-hero>.shop-hero-copy{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;aspect-ratio:auto;overflow:visible;border:0;border-radius:0;background:transparent!important}
+body .shop-home #hero.shop-hero>.shop-hero-copy>.shop-hero-actions{background:transparent!important}
+@media(min-width:2200px),(min-width:1200px) and (min-resolution:2dppx){body .shop-home #hero.shop-hero:before{background-image:url("/assets/hero-embroidery-8k.webp")}}
+@media(max-width:767px){
+body .shop-home #hero.shop-hero{min-height:clamp(660px,100svh,820px);padding:40px 0 0!important;gap:0}
+body .shop-home #hero.shop-hero:before{background-color:#050609;background-image:linear-gradient(to bottom,#050609 0%,#050609 12%,transparent 60%),url("/assets/hero-embroidery.webp");background-position:center,center bottom;background-size:100% 100%,auto 76%;background-repeat:no-repeat}
 }

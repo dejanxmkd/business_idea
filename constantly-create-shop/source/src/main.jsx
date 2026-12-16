@@ -96,7 +96,6 @@ function App(){
      <p>Custom apparel for your brand, team or next event.</p>
      <div className="shop-hero-actions"><Button size="lg" onClick={()=>form("Quote Request")}>Request a quote <ArrowUpRight/></Button><Button size="lg" variant="outline" onClick={()=>form("Book Appointment")}>Come visit us</Button></div>
    </CardContent>
-   <div className="shop-hero-visual"><Media className="absolute inset-0"/></div>
  </Card>
  <Card id="visit" className="shop-visit">
    <CardContent className="shop-visit-copy"><div className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4"/>Madeville, NY</div><h2>Visit our shop</h2><p className="text-muted-foreground">Explore the showroom, see samples in person and choose the right apparel for your project.</p><Button variant="outline" onClick={()=>form("Book Appointment")}>Book appointment <ArrowUpRight/></Button></CardContent>
