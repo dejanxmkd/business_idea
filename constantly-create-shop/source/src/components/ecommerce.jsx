@@ -23,17 +23,21 @@ function Quantity({value,onChange,label="Quantity",min=1}){
  </div>
 }
 export function ProductTile({product:p,onView}){
- return <Card className="product-tile shop-product group">
-  <div className="shop-product-media">
-   <button type="button" className="shop-media-button" aria-label={"View "+p.name} onClick={()=>onView(p)}><Media className="shop-product-image"/></button>
-   {p.old>0&&<Badge variant="secondary" className="shop-sale">Sale</Badge>}
-  </div>
-  <CardContent className="shop-product-info">
-   <button type="button" className="shop-product-name" onClick={()=>onView(p)}>{p.name}</button>
-   <Price product={p}/>
-   <p className="shop-meta">Customizable</p>
-   <Button variant="outline" className="shop-quick-view" onClick={()=>onView(p)}>Quick view <Plus/></Button>
-  </CardContent>
+ return <Card className="product-tile shop-product">
+  <button type="button" className="shop-tile-button" aria-label={"View "+p.name} onClick={()=>onView(p)}>
+   <span className="shop-product-media">
+    <span aria-hidden="true" className="shop-placeholder shop-product-image"/>
+    {p.old>0&&<span className="shop-sale">Sale</span>}
+   </span>
+   <span className="shop-product-info">
+    <span className="shop-product-name">{p.name}</span>
+    <span className="shop-product-bottom">
+     <span className="shop-price"><span>{money(p.price)}</span>{p.old>0&&<del>{money(p.old)}</del>}</span>
+     <span className="shop-meta">Customizable</span>
+    </span>
+    <span className="shop-quick-view">Quick view <Plus/></span>
+   </span>
+  </button>
  </Card>
 }
 export function ProductQuickView({product,open,onClose,quantity,setQuantity,onAdd}){
