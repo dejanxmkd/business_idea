@@ -33,7 +33,7 @@ body .shop-cart-footer{padding:24px;gap:12px;border-top:1px solid #e6e7ea;backgr
 .shop-empty{min-height:240px;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;text-align:center}
 .shop-empty>.monks-icon{font-size:32px}
 body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:last-child{width:44px;height:44px;display:grid;place-items:center;top:8px;right:8px;background:#fff;color:#323338;z-index:2}
-@media(max-width:767px){.shop-detail-grid{grid-template-columns:1fr}.shop-detail-media{min-height:0;aspect-ratio:4/3}.shop-detail-info{padding:24px;gap:16px}body .shop-product .shop-quick-view{padding:8px!important}.shop-cart-body{padding:0 16px}.shop-cart-row{grid-template-columns:72px minmax(0,1fr);gap:12px}.shop-cart-media{width:72px}body .shop-cart-header,body .shop-cart-footer{padding-left:16px;padding-right:16px}body .shop-cart-header{padding-right:60px}}
+@media(max-width:767px){.shop-detail-grid{grid-template-columns:1fr}.shop-detail-media{min-height:0;aspect-ratio:4/3}.shop-detail-info{padding:24px;gap:16px}.shop-cart-body{padding:0 16px}.shop-cart-row{grid-template-columns:72px minmax(0,1fr);gap:12px}.shop-cart-media{width:72px}body .shop-cart-header,body .shop-cart-footer{padding-left:16px;padding-right:16px}body .shop-cart-header{padding-right:60px}}
 @media(prefers-reduced-motion:reduce){.shop-product-image{transition:none}}
 
 /* Monday commerce adaptation, shared tokens for all shopping states. */
@@ -50,19 +50,19 @@ body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:
 /* Unslop by Damir Sokolovsky (CC BY 4.0) + UI/UX Pro Max:
    one interaction per tile, consistent nested radii, equal-height rows. */
 body [data-slot="card"].shop-product{padding:0!important;gap:0;min-width:0;overflow:hidden!important;border:1px solid var(--border);border-radius:16px!important;background:var(--card);transition:border-color .16s ease,background-color .16s ease}
-.shop-tile-button{display:flex;flex-direction:column;flex:1;align-items:stretch;width:100%;min-width:0;height:100%;padding:12px;background:none;border:0;text-align:left;color:var(--foreground);font:inherit;cursor:pointer}
+.shop-tile-button{display:flex;flex-direction:column;flex:1;align-items:stretch;width:100%;min-width:0;height:100%;padding:16px!important;background:none;border:0;text-align:left;color:var(--foreground);font:inherit;cursor:pointer}
 .shop-product-media{position:relative;display:block;width:100%;overflow:hidden;border-radius:8px}
 .shop-product-image{display:block;width:100%;aspect-ratio:4/4.5;background:var(--placeholder);transition:background-color .16s ease}
 .shop-sale{position:absolute;top:8px;left:8px;background:#fff;color:var(--foreground);font-size:12px;line-height:18px;padding:4px 8px;border:1px solid var(--border);border-radius:8px;font-weight:500}
-.shop-product-info{display:flex;flex-direction:column;flex:1;gap:12px;padding:16px 4px 4px;min-width:0}
-.shop-product-name{display:block;font-size:14px;line-height:21px;font-weight:500;overflow-wrap:anywhere;flex:1}
+.shop-product-info{display:flex;flex-direction:column;flex:1;gap:8px;padding:16px 0 0;min-width:0}
+.shop-product-name{display:block;font-size:14px;line-height:21px;font-weight:500;overflow-wrap:anywhere;flex:1;min-height:42px}
 .shop-product-bottom{display:flex;flex-direction:column;gap:4px;min-width:0}
 body .shop-product .shop-price{display:flex;gap:4px 8px;align-items:baseline;flex-wrap:wrap;font-size:18px;line-height:24px;font-weight:500;font-variant-numeric:tabular-nums}
 .shop-product .shop-price del{font-size:12px;line-height:18px;color:var(--muted-foreground)}
 .shop-meta{display:block;font-size:12px;line-height:18px;color:var(--muted-foreground)}
-.shop-quick-view{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 0 0;border-top:1px solid var(--border);font-size:13px;font-weight:500;line-height:20px}
+.shop-quick-view{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 12px!important;border:1px solid var(--border);border-radius:8px;margin-top:8px;font-size:13px;font-weight:500;line-height:20px}
 .shop-quick-view>.monks-icon{font-size:16px}
 .shop-tile-button:focus-visible{outline:2px solid #6161ff;outline-offset:-3px;border-radius:16px}
 @media(hover:hover){body [data-slot="card"].shop-product:has(.shop-tile-button:hover){border-color:#c3c6d4}.shop-tile-button:hover .shop-product-image{background:#dfe0e5}.shop-tile-button:hover .shop-quick-view{color:#4b00d7}}
-@media(max-width:767px){.shop-tile-button{padding:8px}.shop-product-info{padding:12px 2px 2px;gap:8px}.shop-product-name{font-size:13px;line-height:20px}body .shop-product .shop-price{font-size:16px;line-height:24px}.shop-quick-view{font-size:12px}.shop-detail-media{border-radius:16px 16px 0 0}}
+@media(max-width:767px){.shop-tile-button{padding:12px!important}.shop-product-info{padding:12px 0 0;gap:8px}.shop-product-name{font-size:13px;line-height:20px}body .shop-product .shop-price{font-size:16px;line-height:24px}.shop-quick-view{font-size:12px}.shop-detail-media{border-radius:16px 16px 0 0}}
 @media(prefers-reduced-motion:reduce){.shop-product-image,body [data-slot="card"].shop-product{transition:none}}
