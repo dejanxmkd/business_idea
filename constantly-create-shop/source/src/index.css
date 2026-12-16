@@ -175,8 +175,10 @@ body .shop-nav-search [data-slot="input"]{height:44px!important;padding-left:44p
 body .shop-nav-search [data-slot="input"]:focus-visible{outline:2px solid var(--ring)!important;outline-offset:2px}
 .shop-nav-actions{grid-column:3;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
 body header.shop-header .shop-nav-actions>[data-slot="button"]{height:44px!important;min-height:44px;padding:8px 16px!important;line-height:20px;font-size:14px;font-weight:600;letter-spacing:0;border-radius:100px!important;flex-shrink:0}
-body header.shop-header button[aria-label="Account"],body header.shop-header button[aria-label="Open menu"]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;align-items:center;justify-content:center;border-radius:100px!important}
-body header.shop-header button[aria-label="Account"]{display:inline-flex}
+body header.shop-header button[aria-label="Open menu"]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;align-items:center;justify-content:center;border-radius:100px!important}
+body header.shop-header .shop-nav-actions>button.shop-nav-account{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;height:44px!important;min-height:44px;min-width:44px;padding:8px 16px!important;gap:8px;font-size:14px;line-height:20px;font-weight:600;letter-spacing:0;border:1px solid transparent!important;border-radius:100px!important;background:var(--secondary)!important;color:var(--foreground)!important}
+body header.shop-header .shop-nav-actions>button.shop-nav-account:hover,body header.shop-header .shop-nav-actions>button.shop-nav-account[data-state="open"]{background:#dee1e6!important}
+body header.shop-header .shop-nav-actions>button.shop-nav-account:focus-visible{outline:2px solid var(--ring)!important;outline-offset:3px}
 body header.shop-header button[aria-label="Open menu"]{display:none!important}
 body header.shop-header .shop-nav-actions>[data-slot="button"][data-variant="default"]{background:var(--primary)!important;color:var(--primary-foreground)!important;border-color:var(--primary)!important}
 body header.shop-header .shop-nav-actions>[data-slot="button"][data-variant="default"]:hover{background:var(--primary-dark)!important;border-color:var(--primary-dark)!important}
@@ -215,3 +217,18 @@ body header.shop-header a:hover,body header.shop-header button:hover{text-decora
  :root{--scroll-offset:132px}
 }
 @media(max-width:359px){.shop-nav-brand>span{font-size:14px}}
+
+/* Navigation polish: same quiet 8px row surface as the dropdown, shared between top-level links. */
+body header.shop-header .shop-nav-flow{position:relative;isolation:isolate}
+body header.shop-header .shop-nav-flow::before{content:"";position:absolute;pointer-events:none;z-index:0;left:0;top:50%;margin-top:-22px;height:44px;width:100px;border-radius:8px;background:var(--accent);opacity:0;transform-origin:left center;transform:translate3d(var(--nav-highlight-x,0px),0,0) scaleX(var(--nav-highlight-scale,1));transition:opacity 120ms ease-out}
+body header.shop-header .shop-nav-flow[data-highlight-active]::before{opacity:1;transition:transform 180ms cubic-bezier(.22,1,.36,1),opacity 120ms ease-out}
+body header.shop-header .shop-nav-flow [data-slot="navigation-menu-item"]>:is([data-slot="navigation-menu-trigger"],[data-slot="navigation-menu-link"]){position:relative;z-index:1;border-radius:8px!important;background:transparent!important;transition:color 120ms ease-out}
+body header.shop-header .shop-nav-flow:not([data-highlight-active]) [data-slot="navigation-menu-item"]>[data-slot="navigation-menu-trigger"][data-state="open"]{background:var(--accent)!important}
+body header.shop-header .shop-nav-flow [data-slot="navigation-menu-item"]>:is([data-slot="navigation-menu-trigger"],[data-slot="navigation-menu-link"]):focus-visible{outline:2px solid var(--ring)!important;outline-offset:2px}
+@media(max-width:480px){
+ body header.shop-header .shop-nav-actions>button.shop-nav-account{width:44px!important;padding:0!important}
+ .shop-nav-account-label{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ body header.shop-header .shop-nav-flow::before,body header.shop-header .shop-nav-flow[data-highlight-active]::before{transition:none}
+}

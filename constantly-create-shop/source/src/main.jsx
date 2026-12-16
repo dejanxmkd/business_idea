@@ -36,6 +36,27 @@ const categories = [["T-Shirts","T-Shirts"],["Hats","Hats"],["Hoodies and Sweate
 const services = ["Screenprinting","Embroidery","DTG/DTF","Patches","Webstores","Promo Items","Cut + Sew"]
 function Media({className=""}) {return <div aria-hidden="true" className={"bg-[#f0f0f0] "+className}/>}
 function Heading({title,description,action}) {return <div className="shop-section-heading"><div className="shop-section-copy"><h2>{title}</h2>{description&&<p className="text-muted-foreground">{description}</p>}</div>{action}</div>}
+// One shared hover surface follows the top-level navigation, not its dropdown rows.
+function moveNavHighlight(event) {
+ if (event.type === "pointerover" && event.pointerType === "touch") return
+ const root=event.currentTarget
+ const item=event.target.closest?.('[data-slot="navigation-menu-item"]')
+ if (!item || !root.contains(item)) return
+ const control=item.firstElementChild
+ if (!control) return
+ const outer=root.getBoundingClientRect(), inner=control.getBoundingClientRect()
+ root.style.setProperty("--nav-highlight-x", (inner.left-outer.left)+"px")
+ root.style.setProperty("--nav-highlight-scale", String(inner.width/100))
+ if (!root.hasAttribute("data-highlight-active")) {
+  // Position the hidden surface before fading it in.
+  getComputedStyle(root,"::before").transform
+  root.setAttribute("data-highlight-active","")
+ }
+}
+function clearNavHighlight(event) {
+ if (event.type==="blur" && (event.currentTarget.contains(event.relatedTarget) || event.currentTarget.matches(":hover"))) return
+ event.currentTarget.removeAttribute("data-highlight-active")
+}
 function App(){
  const [query,setQuery]=useState(""), [modal,setModal]=useState(null), [quantity,setQuantity]=useState(1)
  const [cart,setCart]=useState(()=>{try{const v=JSON.parse(localStorage.getItem("ccs-cart")||"{}");return v&&typeof v==="object"?v:{}}catch{return {}}})
@@ -64,9 +85,9 @@ function App(){
  <Button size="icon" variant="ghost" className="xl:hidden" aria-label="Open menu" onClick={()=>setModal({kind:"menu"})}><Menu/></Button>
  <a href="#" className="shop-nav-brand" aria-label="Home"><span className="font-semibold text-sm sm:text-base leading-tight">True Print Shop</span></a>
  <form role="search" className="shop-nav-search" onSubmit={e=>{e.preventDefault();go("collections")}}><Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground"/><Input className="pl-9 h-10" placeholder="Search products" aria-label="Search products" value={query} onChange={e=>setQuery(e.target.value)}/></form>
- <div className="shop-nav-actions"><DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon" aria-label="Account"><UserRound/></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem onSelect={()=>form("Log in")}>Log in</DropdownMenuItem><DropdownMenuItem onSelect={()=>form("Register")}>Register</DropdownMenuItem></DropdownMenuContent></DropdownMenu><Button variant="outline" aria-label={"Shopping bag, "+count+" items"} onClick={()=>setModal({kind:"cart"})}><ShoppingBag/><span className="cart-dot tabular-nums">{count}</span></Button><Button className="shop-nav-quote hidden xl:inline-flex" onClick={()=>form("Quote Request")}>Request a quote <ArrowUpRight/></Button></div>
+ <div className="shop-nav-actions"><DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" className="shop-nav-account" aria-label="Account"><UserRound/><span className="shop-nav-account-label">Account</span></Button></DropdownMenuTrigger><DropdownMenuContent align="end"><DropdownMenuItem onSelect={()=>form("Log in")}>Log in</DropdownMenuItem><DropdownMenuItem onSelect={()=>form("Register")}>Register</DropdownMenuItem></DropdownMenuContent></DropdownMenu><Button variant="outline" aria-label={"Shopping bag, "+count+" items"} onClick={()=>setModal({kind:"cart"})}><ShoppingBag/><span className="cart-dot tabular-nums">{count}</span></Button><Button className="shop-nav-quote hidden xl:inline-flex" onClick={()=>form("Quote Request")}>Request a quote <ArrowUpRight/></Button></div>
  </div><Separator/>
- <div className="shell shop-nav-sub hidden xl:flex items-center justify-between"><NavigationMenu viewport={false}><NavigationMenuList>{nav.map(([label,action])=><NavigationMenuItem key={label}><NavigationMenuLink asChild><Button variant="ghost" onClick={action}>{label}</Button></NavigationMenuLink></NavigationMenuItem>)}{navGroup("Promo Items",promo)}{navGroup("Apparel",apparel)}{navGroup("Browse by Fit",fits)}{navGroup("More",more)}</NavigationMenuList></NavigationMenu><Button variant="outline" size="sm" onClick={()=>browse("deals")}>Deals <ArrowRight/></Button></div>
+ <div className="shell shop-nav-sub hidden xl:flex items-center justify-between"><NavigationMenu viewport={false} className="shop-nav-flow" onPointerOver={moveNavHighlight} onPointerLeave={clearNavHighlight} onFocus={moveNavHighlight} onBlur={clearNavHighlight}><NavigationMenuList>{nav.map(([label,action])=><NavigationMenuItem key={label}><NavigationMenuLink asChild><Button variant="ghost" onClick={action}>{label}</Button></NavigationMenuLink></NavigationMenuItem>)}{navGroup("Promo Items",promo)}{navGroup("Apparel",apparel)}{navGroup("Browse by Fit",fits)}{navGroup("More",more)}</NavigationMenuList></NavigationMenu><Button variant="outline" size="sm" onClick={()=>browse("deals")}>Deals <ArrowRight/></Button></div>
  </header>
  <main id="main" className="shop-home">
  <div className="shell shop-home-shell">

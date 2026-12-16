@@ -29,6 +29,7 @@ jobs:
           python scripts/search.py "ecommerce apparel responsive" --domain ux
           python scripts/search.py "responsive product card spacing" --stack shadcn
           python scripts/search.py "navigation keyboard hover touch targets" --domain ux
+          python scripts/search.py "hover motion spatial continuity reduced motion" --domain ux
       - run: npm install
       - run: npm run build
       - name: Browser audit with Playwright
@@ -87,6 +88,39 @@ jobs:
             }catch(e){report.interactionError=String(e)}}
             reports.push(report);console.log(JSON.stringify(report));await context.close();
           }
+          // Separate normal-motion browser context verifies a single sliding highlight and account behavior.
+          const motionContext=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
+          const motionPage=await motionContext.newPage();
+          await motionPage.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'});
+          await motionPage.evaluate(()=>document.fonts.ready);
+          const nav=motionPage.locator('.shop-nav-flow');
+          const first=nav.getByRole('button',{name:'Quote Request',exact:true});
+          const second=nav.getByRole('button',{name:'Book Appointment',exact:true});
+          await first.hover();
+          await motionPage.waitForTimeout(220);
+          const initial=await nav.evaluate(e=>({transform:getComputedStyle(e,'::before').transform,opacity:getComputedStyle(e,'::before').opacity}));
+          await second.hover();
+          const target=await nav.evaluate(e=>({x:e.style.getPropertyValue('--nav-highlight-x'),transform:getComputedStyle(e,'::before').transform,transition:getComputedStyle(e,'::before').transitionProperty}));
+          await motionPage.waitForTimeout(240);
+          const settled=await nav.evaluate(e=>({transform:getComputedStyle(e,'::before').transform,opacity:getComputedStyle(e,'::before').opacity,radius:getComputedStyle(e,'::before').borderRadius}));
+          await motionPage.locator('header').screenshot({path:'audit-results/nav-hover-1440.png'});
+          await motionPage.mouse.move(0,0);
+          await motionPage.waitForTimeout(160);
+          const hidden=await nav.evaluate(e=>getComputedStyle(e,'::before').opacity);
+          const account=motionPage.getByRole('button',{name:'Account',exact:true});
+          const bag=motionPage.getByRole('button',{name:/shopping bag/i});
+          const shapes=await motionPage.evaluate(()=>[...document.querySelectorAll('.shop-nav-actions>button')].filter(e=>e.getAttribute('aria-label')==='Account'||e.getAttribute('aria-label')?.startsWith('Shopping bag')).map(e=>({background:getComputedStyle(e).backgroundColor,radius:getComputedStyle(e).borderRadius,height:e.getBoundingClientRect().height})));
+          await account.focus();
+          await motionPage.keyboard.press('Enter');
+          const accountOpened=await motionPage.getByRole('menuitem',{name:'Log in'}).isVisible()&&await motionPage.getByRole('menuitem',{name:'Register'}).isVisible();
+          await motionPage.keyboard.press('Escape');
+          const accountMatch=shapes.length===2&&JSON.stringify(shapes[0])===JSON.stringify(shapes[1])&&await account.innerText()==='Account';
+          const motionOK=initial.opacity==='1'&&settled.opacity==='1'&&initial.transform!==settled.transform&&target.transition.includes('transform')&&settled.radius==='8px'&&hidden==='0';
+          const navMotion={initial,target,settled,hidden,accountOpened,accountMatch,motionOK,shapes};
+          console.log('NAV MOTION '+JSON.stringify(navMotion));
+          await motionContext.close();
+          await fs.writeFile('audit-results/nav-motion.json',JSON.stringify(navMotion,null,2));
+          if(!motionOK||!accountOpened||!accountMatch)process.exitCode=1;
           await fs.writeFile('audit-results/results.json',JSON.stringify(reports,null,2));
           await browser.close();
           if(reports.some(r=>r.errors.length||r.layout.scrollWidth>r.width+1||!r.layout.products||r.addToBag===false||r.interactionError||r.quantityUpdated===false||r.removeWorks===false||r.dropdownOpened===false||r.cardAudit.issues.length||r.cardAudit.rows.some(row=>row.heightSpread>1||row.actionSpread>1)||r.navAudit.controls.some(c=>!c.inside||c.height<44)||(r.headerSpacing?.visible&&(r.headerSpacing.top<8||r.headerSpacing.bottom<8||r.hoverDecoration!=='none'))))process.exitCode=1;
