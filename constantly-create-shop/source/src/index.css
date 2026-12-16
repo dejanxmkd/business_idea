@@ -51,7 +51,7 @@ body header [data-slot="navigation-menu"]{min-width:0;max-width:100%;flex:1;just
 body header [data-slot="navigation-menu-list"]{gap:4px;justify-content:flex-start}
 body header [data-slot="navigation-menu-trigger"],body header [data-slot="navigation-menu-link"],body header [data-slot="button"][data-variant="ghost"]{color:#fff!important;background:transparent!important}
 body header [data-slot="navigation-menu-trigger"],body header [data-slot="navigation-menu-link"]{min-height:40px;padding:8px 12px!important;font-size:14px;font-weight:400;line-height:20px;white-space:nowrap;border-radius:9999px!important}
-body header [data-slot="navigation-menu-trigger"]:hover,body header [data-slot="navigation-menu-trigger"][data-state="open"],body header [data-slot="navigation-menu-link"]:hover{background:#5f1260!important;text-decoration:underline;text-underline-offset:4px}
+body header [data-slot="navigation-menu-trigger"]:hover,body header [data-slot="navigation-menu-trigger"][data-state="open"],body header [data-slot="navigation-menu-link"]:hover{background:#5f1260!important;text-decoration:none}
 body header [data-slot="navigation-menu-content"]{color:#2d2d2d!important;background:#fff!important}
 body header [data-slot="navigation-menu-content"] [data-slot="button"],body header [data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]{color:#2d2d2d!important;background:transparent!important;white-space:normal;min-height:40px}
 body header [data-slot="navigation-menu-content"] [data-slot="button"]:hover{background:#f5f5f5!important}
@@ -71,7 +71,7 @@ body [data-slot="button"][data-variant="outline"],body [data-slot="button"][data
 body [data-slot="button"][data-variant="outline"]:hover{background:#f5f5f5}
 body [data-slot="button"][data-variant="ghost"],body [data-slot="button"][data-variant="link"]{background:transparent;border:0;font-weight:400;min-height:0}
 body [data-slot="button"][data-variant="link"]{color:#7f187f}
-body [data-slot="button"][data-variant="link"]:hover{text-decoration:underline}
+body [data-slot="button"][data-variant="link"]:hover{text-decoration:none}
 body [data-slot="button"][data-size="icon"]{width:44px;height:44px;padding:8px!important;min-height:44px}
 body [data-slot="button"].h-auto{height:auto;min-height:0}
 body [data-slot="button"][data-variant="ghost"].h-auto{border-radius:0!important}
@@ -171,3 +171,27 @@ body .monks-icon::before{font-size:inherit;line-height:1}
 }
 @media(max-width:359px){body header a[aria-label="Home"]>span{font-size:14px}body #hero h1{font-size:28px!important;line-height:36px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Navigation spacing review — Unslop + UI/UX Pro Max. */
+body header>.shell:first-child{min-height:80px;padding-block:16px!important;align-items:center}
+body header>.shell:first-child>div:last-child{gap:12px;align-items:center}
+body header>.shell:first-child>div:last-child>[data-slot="button"]{height:44px;min-height:44px;align-self:center}
+body header>.shell:last-child{min-height:64px;height:auto;padding-block:12px!important;align-items:center;gap:16px}
+body header [data-slot="navigation-menu-list"]{gap:8px;align-items:center;margin:0}
+body header [data-slot="navigation-menu-trigger"],body header [data-slot="navigation-menu-link"]{height:40px;min-height:40px;padding:8px 12px!important;line-height:20px;align-items:center;justify-content:center;border-radius:9999px!important}
+body header>.shell:last-child>[data-slot="button"]{height:40px;min-height:40px;align-self:center;padding:8px 20px!important}
+body header [data-slot="navigation-menu-trigger"]:hover,body header [data-slot="navigation-menu-trigger"][data-state="open"],body header [data-slot="navigation-menu-link"]:hover,body header [data-slot="button"][data-variant="ghost"]:hover{background:rgba(255,255,255,.14)!important;text-decoration:none!important}
+body header [data-slot="navigation-menu-content"] [data-slot="button"],body header [data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]{justify-content:flex-start;min-height:44px;height:auto}
+body header [data-slot="navigation-menu-content"] [data-slot="button"]:hover,body header [data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]:hover{background:#f5f5f5!important;color:#5f1260!important}
+body header [data-slot="button"][data-variant="default"]:hover{background:#f5f5f5!important;color:#5f1260!important}
+body a:hover,body [data-slot="button"][data-variant="link"]:hover,body [data-slot="navigation-menu-link"]:hover,body [data-slot="navigation-menu-trigger"]:hover{text-decoration:none!important;text-decoration-line:none!important}
+body .promo-strip [data-slot="button"]:hover{opacity:.82}
+body footer a:hover,body footer [data-slot="button"]:hover,body .product-tile [data-slot="button"][data-variant="link"]:hover{color:#5f1260!important}
+@media(min-width:1280px){:root{--scroll-offset:160px}}
+@media(min-width:768px) and (max-width:1279px){body header>.shell:first-child{gap:12px;min-height:80px}}
+@media(max-width:767px){
+ body header>.shell:first-child{padding-block:12px!important;gap:8px}
+ body header>.shell:first-child>div:last-child{gap:8px}
+ body header>.shell:first-child>div:last-child>[data-slot="button"]{min-height:44px;height:44px}
+}
+@media(max-width:359px){body header>.shell:first-child>div:last-child{gap:4px}}
