@@ -195,3 +195,25 @@ body footer a:hover,body footer [data-slot="button"]:hover,body .product-tile [d
  body header>.shell:first-child>div:last-child>[data-slot="button"]{min-height:44px;height:44px}
 }
 @media(max-width:359px){body header>.shell:first-child>div:last-child{gap:4px}}
+
+/* Navigation spacing correction — Unslop / UI UX Pro Max.
+   Equal control heights, 4px spacing scale, no underlined hover. */
+body header>.shell:first-child{min-height:80px;padding-block:16px!important;column-gap:24px}
+body header>.shell:first-child>div:last-child{gap:12px;align-items:center}
+body header>.shell:last-child{height:auto!important;min-height:64px;padding-block:12px!important;align-items:center;gap:16px}
+body header [data-slot="navigation-menu-list"]{gap:8px;align-items:center}
+body header [data-slot="navigation-menu-item"]{margin:0}
+body header [data-slot="navigation-menu-trigger"],body header [data-slot="navigation-menu-link"],body header>.shell:last-child>[data-slot="button"]{height:40px!important;min-height:40px!important;padding:8px 16px!important;line-height:20px;align-items:center;justify-content:center;box-sizing:border-box}
+body header [data-slot="navigation-menu-trigger"],body header [data-slot="navigation-menu-link"]{gap:8px;border-radius:9999px!important}
+body header [data-slot="navigation-menu-trigger"]:hover,body header [data-slot="navigation-menu-trigger"][data-state="open"],body header [data-slot="navigation-menu-link"]:hover,body header [data-slot="button"][data-variant="ghost"]:hover{background:rgba(255,255,255,.12)!important}
+body header [data-slot="navigation-menu-content"] [data-slot="button"]:hover,body header [data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]:hover{background:#f5f5f5!important;color:#2d2d2d!important}
+body header [data-slot="navigation-menu-content"] [data-slot="navigation-menu-link"]{justify-content:flex-start}
+body header [data-slot="button"][data-variant="default"]:hover{background:#f5f5f5!important;color:#5f1260!important}
+body header [data-slot="button"][data-variant="outline"]:hover{background:rgba(255,255,255,.12)!important}
+body header a,body header button,body header a:hover,body header button:hover,body header [data-slot="navigation-menu-link"]:hover,body header [data-slot="navigation-menu-trigger"]:hover,body .promo-strip [data-slot="button"]:hover,body [data-slot="button"][data-variant="link"]:hover,body a:hover{text-decoration:none!important}
+body .promo-strip [data-slot="button"]{padding:4px 8px!important;border-radius:9999px!important}
+body .promo-strip [data-slot="button"]:hover{background:rgba(255,255,255,.12)!important}
+body header [data-slot="button"],body header [data-slot="navigation-menu-trigger"],body header [data-slot="navigation-menu-link"]{transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+@media(min-width:1280px){:root{--scroll-offset:160px}}
+@media(min-width:768px) and (max-width:1279px){body header>.shell:first-child{min-height:72px;padding-block:12px!important;column-gap:12px}body header>.shell:first-child>div:last-child{gap:8px}}
+@media(max-width:767px){body header>.shell:first-child{min-height:0;padding-block:12px!important;gap:12px 8px}body header>.shell:first-child>div:last-child{gap:8px}body header>.shell:last-child{display:none!important}}
