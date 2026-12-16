@@ -61,7 +61,11 @@ body .shop-home #visit.shop-visit .shop-visit-copy,body .shop-home #visit.shop-v
 </style><style id="shop-hero-cta-no-icons">
 body #hero .shop-hero-actions [data-slot=button]>:is(svg,.monks-icon){display:none!important}
 </style><script id="shop-filled-icons">
-(()=>{const apply=root=>{if(root.nodeType!==1&&root.nodeType!==9)return;if(root.matches?.(".monks-icon.im"))root.classList.add("im-fill");root.querySelectorAll?.(".monks-icon.im:not(.im-fill)").forEach(el=>el.classList.add("im-fill"))};apply(document);new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)apply(node)}).observe(document.documentElement,{childList:true,subtree:true})})();
+(()=>{const apply=root=>{if(root.nodeType!==1&&root.nodeType!==9)return;if(root.matches?.(".monks-icon.im"))root.classList.toggle("im-fill",!root.classList.contains("im-magnifying-glass"));root.querySelectorAll?.(".monks-icon.im:not(.im-fill)").forEach(el=>el.classList.toggle("im-fill",!el.classList.contains("im-magnifying-glass")))};apply(document);new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)apply(node)}).observe(document.documentElement,{childList:true,subtree:true})})();
 </script><style id="shop-collection-cta-no-icons">
 body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]>:is(svg,.monks-icon){display:none!important}
+</style><style id="shop-icon-gray-refinement">
+body header.shop-header .shop-nav-actions>button.shop-nav-icon>.monks-icon{color:#626b78!important}
+body .shop-nav-search .im-magnifying-glass{color:#737b87!important;font-size:20px!important}
+body .shop-remove .im-trash{color:#626b78!important}
 </style></head><body><div id="root"></div></body></html>
