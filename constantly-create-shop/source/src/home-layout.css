@@ -1,0 +1,83 @@
+/* Homepage editorial layout — Unslop by Damir Sokolovsky (CC BY 4.0), UI/UX Pro Max.
+   Direction: print showroom / calm, tactile, exact / apparel catalogue /
+   broad hero canvas + collection rhythm / consistent product image proportions.
+   No new content or interactions; existing Coinbase tokens and shadcn primitives. */
+body .shop-home>.shop-home-shell{max-width:1248px;padding-top:0!important;padding-bottom:96px!important}
+body .shop-home #hero.shop-hero{display:flex;flex-direction:column;align-items:stretch;gap:40px;padding:64px 0 48px!important;min-height:0;border:0!important;border-radius:0!important;overflow:visible;background:#0a0b0d!important}
+body .shop-home #hero .shop-hero-copy{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:20px;min-height:0;padding:0!important;max-width:900px;margin-inline:auto;width:100%}
+body .shop-home #hero .shop-hero-eyebrow{font-size:14px;line-height:20px;color:#a8acb3!important}
+body .shop-home #hero h1{font-size:clamp(44px,5vw,72px)!important;line-height:1.04!important;letter-spacing:-.025em!important;max-width:19ch;color:#fff;overflow-wrap:normal;text-wrap:balance}
+body .shop-home #hero p{font-size:18px;line-height:28px;max-width:48ch;color:#a8acb3!important}
+.shop-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:4px}
+body .shop-home #hero .shop-hero-visual{min-height:0;aspect-ratio:3.2/1;border-radius:24px;position:relative;overflow:hidden;background:#383b41;border:0}
+body .shop-home #hero .shop-hero-visual>div{background:#383b41!important}
+body .shop-home .shop-services{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:20px 0!important;border-bottom:1px solid var(--border)}
+body .shop-home .shop-services [data-slot="button"]{min-height:44px;padding:8px 12px!important;font-size:14px;font-weight:500;line-height:20px;color:var(--foreground);border:0!important;background:transparent!important}
+body .shop-home .shop-services [data-slot="button"]:hover{background:var(--secondary)!important}
+body .shop-home #visit.shop-visit{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:320px;gap:0;padding:0;margin:64px 0 0!important;border-radius:24px!important;border:0!important;background:var(--muted)!important}
+body .shop-home #visit .shop-visit-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding:40px!important;min-width:0;min-height:0}
+body .shop-home #visit h2{font-size:clamp(32px,3vw,44px)!important;line-height:1.12!important}
+body .shop-home #visit p{max-width:37ch;font-size:16px;line-height:24px}
+body .shop-home #visit .shop-visit-media{min-height:320px;align-self:stretch}
+body .shop-home .section{margin:80px 0 0!important}
+body .shop-home .shop-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 24px!important}
+body .shop-home .shop-section-copy{min-width:0;max-width:780px}
+body .shop-home .shop-section-heading h2{font-size:clamp(30px,3vw,44px)!important;line-height:1.12!important;letter-spacing:-.025em!important;text-wrap:balance}
+body .shop-home .shop-section-heading p{margin:8px 0 0!important;font-size:15px;line-height:24px;max-width:64ch}
+body .shop-home .shop-section-heading>[data-slot="button"]{min-height:44px;flex-shrink:0;font-size:14px;line-height:20px;padding:8px 16px!important}
+body .shop-home .shop-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important}
+body .shop-home #categories .shop-category-card{padding:0!important;gap:0!important;border-radius:24px!important}
+body .shop-home #categories .shop-category-button{display:grid;grid-template-columns:minmax(88px,36%) minmax(0,1fr);align-items:center;gap:20px;min-height:132px;width:100%;height:100%;padding:12px!important;border-radius:24px!important;text-align:left;white-space:normal}
+body .shop-home .shop-category-media{width:100%;aspect-ratio:4/3;border-radius:12px}
+body .shop-home #categories .shop-category-label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 0!important;font-size:18px;line-height:24px;font-weight:600;min-width:0}
+body .shop-home .shop-category-label>.monks-icon{font-size:18px;flex-shrink:0}
+body .shop-home .shop-collections{margin-top:80px;position:relative}
+body .shop-home .shop-collection{margin:0!important;padding:40px 0!important;border-top:1px solid var(--border)!important}
+body .shop-home .shop-collection:first-of-type{padding-top:0!important;border-top:0!important}
+body .shop-home .shop-collection:last-of-type{padding-bottom:0!important}
+body .shop-home .shop-collection .shop-section-heading{margin-bottom:20px!important}
+body .shop-home .shop-product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px!important;align-items:stretch}
+body .shop-home .shop-search-results{padding-bottom:24px}
+body .shop-home #learn.shop-learn{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:32px!important;background:var(--muted);border-radius:24px;margin-top:80px!important}
+body .shop-home #learn .shop-section-heading{margin:0!important}
+body .shop-home .shop-learn-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px!important}
+body .shop-home .shop-learn-card{padding:12px!important;gap:0;display:flex;flex-direction:column;border-radius:24px!important}
+body .shop-home .shop-learn-media{aspect-ratio:4/3;border-radius:12px}
+body .shop-home #learn .shop-learn-card [data-slot="card-header"]{padding:16px 4px 8px!important;gap:8px}
+body .shop-home #learn .shop-learn-card [data-slot="card-description"]{font-size:14px;line-height:20px}
+@media(min-width:1024px){
+ body .shop-home #learn.shop-learn{grid-template-columns:minmax(0,232px) minmax(0,1fr);align-items:center;gap:32px}
+ body .shop-home #learn .shop-section-heading{align-items:flex-start}
+ body .shop-home #learn .shop-section-heading h2{font-size:36px!important;line-height:40px!important}
+}
+@media(min-width:768px) and (max-width:1023px){
+ body .shop-home .shop-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body .shop-home #visit .shop-visit-copy{padding:32px!important}
+ body .shop-home #hero .shop-hero-visual{aspect-ratio:2.5/1}
+ body .shop-home .shop-category-label{font-size:16px!important}
+}
+@media(max-width:767px){
+ body .shop-home>.shop-home-shell{padding-bottom:48px!important}
+ body .shop-home #hero.shop-hero{padding:40px 0 24px!important;gap:28px}
+ body .shop-home #hero .shop-hero-copy{gap:16px}
+ body .shop-home #hero h1{font-size:clamp(36px,8vw,48px)!important;line-height:1.08!important}
+ body .shop-home #hero p{font-size:16px;line-height:24px}
+ body .shop-home #hero .shop-hero-visual{aspect-ratio:4/3;border-radius:16px}
+ body .shop-home .shop-services{justify-content:center;padding:16px 0!important;gap:4px}
+ body .shop-home .shop-services [data-slot="button"]{font-size:13px;padding:8px!important}
+ body .shop-home #visit.shop-visit{grid-template-columns:minmax(0,1fr);margin-top:48px!important;min-height:0}
+ body .shop-home #visit .shop-visit-copy{padding:24px!important}
+ body .shop-home #visit .shop-visit-media{min-height:0;aspect-ratio:16/10}
+ body .shop-home .section,body .shop-home .shop-collections{margin-top:48px!important}
+ body .shop-home .shop-section-heading{align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:16px!important}
+ body .shop-home .shop-section-copy{flex:1 1 100%}
+ body .shop-home .shop-category-grid{gap:12px!important}
+ body .shop-home #categories .shop-category-button{grid-template-columns:minmax(0,1fr);gap:12px;padding:8px!important;min-height:0}
+ body .shop-home #categories .shop-category-label{font-size:14px;line-height:20px;padding:0 4px 4px!important;min-height:44px}
+ body .shop-home .shop-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
+ body .shop-home .shop-collection{margin-top:0!important;padding:32px 0!important}
+ body .shop-home .shop-collection:first-of-type{padding-top:0!important}
+ body .shop-home .shop-collection:last-of-type{padding-bottom:0!important}
+ body .shop-home #learn.shop-learn{margin-top:48px!important;padding:20px 16px!important;gap:20px}
+ body .shop-home .shop-learn-grid{grid-template-columns:minmax(0,1fr);gap:12px!important}
+}
