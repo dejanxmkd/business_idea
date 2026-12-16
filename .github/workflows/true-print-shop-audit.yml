@@ -151,7 +151,7 @@ jobs:
           const typeOf=e=>{const s=getComputedStyle(e);return {size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,spacing:s.letterSpacing,family:s.fontFamily}};
           const expected=(v,size,weight,leading)=>v.size===size&&v.weight===weight&&Math.abs(parseFloat(v.leading)-leading)<.1&&v.spacing==='0px'&&v.family.includes('Inter');
           const headerType=await motionPage.evaluate(()=>{const t=e=>{const s=getComputedStyle(e);return {size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,spacing:s.letterSpacing,family:s.fontFamily}};return {links:[...document.querySelectorAll('.shop-nav-flow [data-slot="navigation-menu-item"]>:is([data-slot="navigation-menu-link"],[data-slot="navigation-menu-trigger"])')].map(t),search:t(document.querySelector('.shop-nav-search input')),quote:t(document.querySelector('.shop-nav-quote')),deals:t(document.querySelector('.shop-nav-sub>button')),badge:t(document.querySelector('.shop-nav-bag>.cart-dot')),brand:t(document.querySelector('.shop-nav-brand>span'))}});
-          await motionPage.getByRole('button',{name:'Apparel',exact:true}).click();
+          await nav.getByRole('button',{name:'Apparel',exact:true}).click();
           const nested=motionPage.getByRole('button',{name:'Samples',exact:true});await nested.waitFor();
           const nestedType=await nested.evaluate(typeOf);
           await motionPage.keyboard.press('Escape');
