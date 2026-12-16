@@ -53,4 +53,9 @@ body .shop-home [data-slot=card]:not(#hero):not(#visit):hover :is(.shop-product-
 }
 body .shop-home #visit.shop-visit:hover{transform:none!important;box-shadow:none!important}
 @media(prefers-reduced-motion:reduce){body .shop-home [data-slot=card]:not(#hero):not(#visit):hover{transform:none!important;transition:none!important}}
+</style><style id="shop-card-no-shadow">
+body .shop-home [data-slot=card]:not(#hero),body .shop-home [data-slot=card]:not(#hero):hover{box-shadow:none!important}
+body .shop-home #visit.shop-visit,body .shop-home #visit.shop-visit:hover,body .shop-home #visit.shop-visit:focus-within{background:var(--muted)!important;box-shadow:none!important;transform:none!important;transition:none!important;border:0!important}
+body .shop-home #visit.shop-visit .shop-visit-media,body .shop-home #visit.shop-visit:hover .shop-visit-media{background:var(--placeholder)!important;box-shadow:none!important;transform:none!important;transition:none!important}
+body .shop-home #visit.shop-visit .shop-visit-copy,body .shop-home #visit.shop-visit:hover .shop-visit-copy{box-shadow:none!important;transform:none!important;transition:none!important}
 </style></head><body><div id="root"></div></body></html>
