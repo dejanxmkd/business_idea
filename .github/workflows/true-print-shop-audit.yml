@@ -110,6 +110,9 @@ jobs:
                 await page.getByRole('button',{name:'Open menu'}).click();
                 await page.getByRole('dialog').waitFor();
                 report.mobileMenuOpened=true;
+                const mobileType=await page.locator('.shop-mobile-nav [data-slot="button"]').first().evaluate(e=>{const s=getComputedStyle(e);return {size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,family:s.fontFamily}});
+                report.mobileType=mobileType;
+                if(mobileType.size!=='14px'||mobileType.weight!=='500'||Math.abs(parseFloat(mobileType.leading)-19.6)>.1||!mobileType.family.includes('Inter'))throw Error('Mobile navigation typography mismatch '+JSON.stringify(mobileType));
                 await page.keyboard.press('Escape');
               }
             }catch(e){report.interactionError=String(e)}}
@@ -144,6 +147,22 @@ jobs:
           const accountMatch=shapes.length===2&&JSON.stringify(shapes[0])===JSON.stringify(shapes[1])&&shapes.every(s=>s.width===44&&s.height===44&&s.radius==='50%')&&(await account.innerText()).trim()==='';
           const promoRemoved=await motionPage.locator('.promo-strip').count()===0&&await motionPage.locator('header').evaluate(e=>e.getBoundingClientRect().top===0);
           const motionOK=initial.opacity==='1'&&settled.opacity==='1'&&initial.transform!==settled.transform&&target.transition.includes('transform')&&settled.radius==='8px'&&hidden==='0';
+          // Check the measured DESIGN.md typography on every type of navigation item.
+          const typeOf=e=>{const s=getComputedStyle(e);return {size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,spacing:s.letterSpacing,family:s.fontFamily}};
+          const expected=(v,size,weight,leading)=>v.size===size&&v.weight===weight&&Math.abs(parseFloat(v.leading)-leading)<.1&&v.spacing==='0px'&&v.family.includes('Inter');
+          const headerType=await motionPage.evaluate(()=>{const t=e=>{const s=getComputedStyle(e);return {size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,spacing:s.letterSpacing,family:s.fontFamily}};return {links:[...document.querySelectorAll('.shop-nav-flow [data-slot="navigation-menu-item"]>:is([data-slot="navigation-menu-link"],[data-slot="navigation-menu-trigger"])')].map(t),search:t(document.querySelector('.shop-nav-search input')),quote:t(document.querySelector('.shop-nav-quote')),deals:t(document.querySelector('.shop-nav-sub>button')),badge:t(document.querySelector('.shop-nav-bag>.cart-dot')),brand:t(document.querySelector('.shop-nav-brand>span'))}});
+          await motionPage.getByRole('button',{name:'Apparel',exact:true}).click();
+          const nested=motionPage.getByRole('button',{name:'Samples',exact:true});await nested.waitFor();
+          const nestedType=await nested.evaluate(typeOf);
+          await motionPage.keyboard.press('Escape');
+          await account.click();
+          const accountLabel=motionPage.getByRole('menuitem',{name:'Log in'});await accountLabel.waitFor();
+          const accountType=await accountLabel.evaluate(typeOf);
+          await motionPage.locator('.shop-account-menu').screenshot({path:'audit-results/account-type-1440.png'});
+          await motionPage.keyboard.press('Escape');
+          const navTypeOK=headerType.links.length===7&&headerType.links.every(v=>expected(v,'14px','500',19.6))&&expected(headerType.search,'16px','400',24)&&expected(headerType.quote,'16px','600',18.4)&&expected(headerType.deals,'16px','600',18.4)&&expected(headerType.badge,'12px','600',18)&&expected(headerType.brand,'18px','600',23.94)&&expected(nestedType,'14px','500',19.6)&&expected(accountType,'14px','500',19.6);
+          console.log('NAV TYPOGRAPHY '+JSON.stringify({navTypeOK,headerType,nestedType,accountType}));
+          if(!navTypeOK)process.exitCode=1;
           const cardHovers=[];
           for(const [selector,mediaSelector] of [['.shop-visit','.shop-visit-media'],['.shop-category-card','.shop-category-media'],['.shop-product','.shop-product-image'],['.shop-learn-card','.shop-learn-media']]){
             await motionPage.mouse.move(0,0);
@@ -151,13 +170,14 @@ jobs:
             await card.scrollIntoViewIfNeeded();
             await motionPage.mouse.move(0,0);
             await motionPage.waitForTimeout(220);
-            const read=()=>card.evaluate((e,m)=>({border:getComputedStyle(e).borderColor,shadow:getComputedStyle(e).boxShadow,transform:getComputedStyle(e).transform,media:getComputedStyle(e.querySelector(m)).backgroundColor}),mediaSelector);
+            const read=()=>card.evaluate((e,m)=>({border:getComputedStyle(e).borderColor,shadow:getComputedStyle(e).boxShadow,transform:getComputedStyle(e).transform,surface:getComputedStyle(e).backgroundColor,media:getComputedStyle(e.querySelector(m)).backgroundColor}),mediaSelector);
             const before=await read();
             await card.hover();
             await motionPage.waitForTimeout(240);
             const after=await read();
-            cardHovers.push({selector,before,after,ok:before.border===after.border&&before.shadow==='none'&&after.shadow!=='none'&&after.transform==='matrix(1, 0, 0, 1, 0, -2)'&&before.media!==after.media});
+            cardHovers.push({selector,before,after,ok:before.border===after.border&&before.shadow==='none'&&after.shadow!=='none'&&after.transform==='matrix(1, 0, 0, 1, 0, -2)'&&before.media!==after.media&&(selector!=='.shop-visit'||before.surface!==after.surface)});
             await card.screenshot({path:'audit-results/hover-'+selector.slice(1)+'.png'});
+            if(selector==='.shop-visit'){await card.locator('.shop-visit-copy h2').hover();await motionPage.waitForTimeout(240);const left=await read();if(left.shadow!==after.shadow||left.media!==after.media||left.surface!==after.surface)throw Error('Showroom hover missing over copy');}
           }
           const cardHoverOK=cardHovers.every(c=>c.ok)&&new Set(cardHovers.map(c=>c.after.shadow)).size===1&&await motionPage.locator('.shop-services').count()===0;
           console.log('CARD HOVERS '+JSON.stringify({cardHoverOK,cardHovers}));

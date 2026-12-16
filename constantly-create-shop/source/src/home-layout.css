@@ -79,12 +79,13 @@ body .shop-home #learn .shop-learn-card [data-slot="card-description"]{font-size
 
 /* One consistent card interaction. The hero is a section, not a hoverable tile.
    Unslop + UI/UX Pro Max: neutral surface, short motion, no changing borders. */
-body .shop-home [data-slot="card"]:not(#hero){transition:transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease-out;box-shadow:none!important}
+body .shop-home [data-slot="card"]:not(#hero){transition:transform 180ms cubic-bezier(.22,1,.36,1),box-shadow 180ms ease-out,background-color 180ms ease-out;box-shadow:none!important}
 body .shop-home [data-slot="card"]:not(#hero) :is(.shop-product-image,.shop-category-media,.shop-learn-media,.shop-visit-media){transition:background-color 180ms ease-out}
 body .shop-home #categories .shop-category-button:hover{background:transparent!important}
-@media(hover:hover) and (pointer:fine){
+@media(any-hover:hover){
  body .shop-home [data-slot="card"]:not(#hero):hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(10,11,13,.08)!important}
- body .shop-home [data-slot="card"]:not(#hero):hover :is(.shop-product-image,.shop-category-media,.shop-learn-media,.shop-visit-media){background-color:#dce0e5!important}
+ body .shop-home [data-slot="card"]:not(#hero):hover :is(.shop-product-image,.shop-category-media,.shop-learn-media,.shop-visit-media){background-color:#d4d8de!important}
+ body .shop-home #visit.shop-visit:hover{background-color:var(--secondary)!important}
 }
 @media(prefers-reduced-motion:reduce){
  body .shop-home [data-slot="card"]:not(#hero),body .shop-home [data-slot="card"]:not(#hero) :is(.shop-product-image,.shop-category-media,.shop-learn-media,.shop-visit-media){transition:none!important;transform:none!important}
