@@ -60,9 +60,7 @@ body .shop-home #visit.shop-visit .shop-visit-media,body .shop-home #visit.shop-
 body .shop-home #visit.shop-visit .shop-visit-copy,body .shop-home #visit.shop-visit:hover .shop-visit-copy{box-shadow:none!important;transform:none!important;transition:none!important}
 </style><style id="shop-hero-cta-no-icons">
 body #hero .shop-hero-actions [data-slot=button]>:is(svg,.monks-icon){display:none!important}
-</style><script id="shop-filled-icons">
-(()=>{const apply=root=>{if(root.nodeType!==1&&root.nodeType!==9)return;if(root.matches?.(".monks-icon.im"))root.classList.toggle("im-fill",!root.classList.contains("im-magnifying-glass"));root.querySelectorAll?.(".monks-icon.im:not(.im-fill)").forEach(el=>el.classList.toggle("im-fill",!el.classList.contains("im-magnifying-glass")))};apply(document);new MutationObserver(records=>{for(const record of records)for(const node of record.addedNodes)apply(node)}).observe(document.documentElement,{childList:true,subtree:true})})();
-</script><style id="shop-collection-cta-no-icons">
+</style><style id="shop-collection-cta-no-icons">
 body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]>:is(svg,.monks-icon){display:none!important}
 </style><style id="shop-icon-gray-refinement">
 body header.shop-header .shop-nav-actions>button.shop-nav-icon>.monks-icon{color:#626b78!important}
@@ -71,4 +69,12 @@ body .shop-remove .im-trash{color:#626b78!important}
 </style><style id="shop-hero-blue-glow">
 body .shop-home #hero.shop-hero{background:transparent!important}
 body .shop-home #hero.shop-hero:before{background:radial-gradient(ellipse 66% 112% at 50% 115%,#7099ee 0%,#2866d7 27%,#123e9b 48%,#071b4d 67%,#030916 85%,#030405 100%);box-shadow:none;left:calc((100% - 100vw)/2);right:calc((100% - 100vw)/2);clip-path:none}
-</style></head><body><div id="root"></div></body></html>
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/fill/style.css">
+<style id="shop-phosphor-refinement">
+body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]{background:#0a0b0d!important;color:#fff!important;border-color:transparent!important}
+body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]:hover{background:#292c31!important}
+body header.shop-header .shop-nav-actions>button.shop-nav-icon>.monks-icon{color:#626b78!important}
+</style>
+<script id="shop-phosphor-icons">
+(()=>{const names=new Set(["arrow-up-right","arrow-right","magnifying-glass","shopping-bag","trash","user","list","plus","minus","star","map-pin","x","check","caret-right","caret-down","circle","check-circle","info","spinner","x-circle","warning"]);function apply(root){if(root.nodeType!==1&&root.nodeType!==9)return;const nodes=[...(root.matches?.(".monks-icon.im")?[root]:[]),...root.querySelectorAll(".monks-icon.im")];for(const el of nodes){const name=[...el.classList].map(c=>c.slice(3)).find(n=>names.has(n)&&el.classList.contains("im-"+n));if(!name)continue;el.classList.remove("im","im-fill","im-"+name);el.classList.add(name==="magnifying-glass"?"ph":name==="trash"?"ph-fill":"ph-duotone","ph-"+name)}}apply(document);new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)apply(n)}).observe(document.documentElement,{childList:true,subtree:true})})();
+</script></head><body><div id="root"></div></body></html>
