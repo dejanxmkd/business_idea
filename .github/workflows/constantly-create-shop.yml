@@ -1,0 +1,38 @@
+name: Build Constantly Create Shop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'constantly-create-shop/source/**'
+      - '.github/workflows/constantly-create-shop.yml'
+permissions:
+  contents: write
+concurrency:
+  group: constantly-create-shop-build
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: constantly-create-shop/source
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm run install:ui
+      - run: npm run build
+      - name: Save official components and publish compiled storefront
+        run: |
+          mkdir -p ../live
+          find ../live -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+          cp -a dist/. ../live/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src package.json package-lock.json components.json ../live
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Build storefront with official shadcn components"
+          git push
