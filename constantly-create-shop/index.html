@@ -45,4 +45,12 @@ body [data-sonner-toast] [data-icon] .monks-icon{font-size:26px!important;line-h
 </style><style id="shop-nav-pill-refinement">
 body header.shop-header .shop-nav-flow:before,
 body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]){border-radius:9999px!important}
+</style><style id="shop-card-hover-refinement">
+@media(hover:hover) and (pointer:fine){
+body .shop-home [data-slot=card]:not(#hero):not(#visit){transition:transform .18s ease,box-shadow .18s ease!important}
+body .shop-home [data-slot=card]:not(#hero):not(#visit):hover{transform:translateY(-1px)!important;box-shadow:0 3px 10px #0a0b0d0a!important}
+body .shop-home [data-slot=card]:not(#hero):not(#visit):hover :is(.shop-product-image,.shop-category-media,.shop-learn-media){background-color:color-mix(in srgb,var(--placeholder) 97%,#0a0b0d 3%)!important}
+}
+body .shop-home #visit.shop-visit:hover{transform:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){body .shop-home [data-slot=card]:not(#hero):not(#visit):hover{transform:none!important;transition:none!important}}
 </style></head><body><div id="root"></div></body></html>
