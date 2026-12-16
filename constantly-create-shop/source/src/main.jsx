@@ -33,7 +33,6 @@ const groups=[
 const products = groups.flatMap(g => g.items.map((p,i)=>({id:g.id+"-"+i,name:p[0],price:p[1],old:p[2],tags:p[3],group:g.title})))
 const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n)
 const categories = [["T-Shirts","T-Shirts"],["Hats","Hats"],["Hoodies and Sweaters","Hoodies"],["Denim","Denim"]]
-const services = ["Screenprinting","Embroidery","DTG/DTF","Patches","Webstores","Promo Items","Cut + Sew"]
 function Media({className=""}) {return <div aria-hidden="true" className={"bg-[#f0f0f0] "+className}/>}
 function Heading({title,description,action}) {return <div className="shop-section-heading"><div className="shop-section-copy"><h2>{title}</h2>{description&&<p className="text-muted-foreground">{description}</p>}</div>{action}</div>}
 // One shared hover surface follows the top-level navigation, not its dropdown rows.
@@ -99,7 +98,6 @@ function App(){
    </CardContent>
    <div className="shop-hero-visual"><Media className="absolute inset-0"/></div>
  </Card>
- <div className="shop-services" aria-label="Decoration services">{services.map(s=><Button variant="ghost" size="sm" key={s} onClick={()=>s==="Embroidery"?browse("embroidered"):form(s)}>{s}</Button>)}</div>
  <Card id="visit" className="shop-visit">
    <CardContent className="shop-visit-copy"><div className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin className="size-4"/>Madeville, NY</div><h2>Visit our shop</h2><p className="text-muted-foreground">Explore the showroom, see samples in person and choose the right apparel for your project.</p><Button variant="outline" onClick={()=>form("Book Appointment")}>Book appointment <ArrowUpRight/></Button></CardContent>
    <Media className="shop-visit-media"/>

@@ -144,6 +144,24 @@ jobs:
           const accountMatch=shapes.length===2&&JSON.stringify(shapes[0])===JSON.stringify(shapes[1])&&shapes.every(s=>s.width===44&&s.height===44&&s.radius==='50%')&&(await account.innerText()).trim()==='';
           const promoRemoved=await motionPage.locator('.promo-strip').count()===0&&await motionPage.locator('header').evaluate(e=>e.getBoundingClientRect().top===0);
           const motionOK=initial.opacity==='1'&&settled.opacity==='1'&&initial.transform!==settled.transform&&target.transition.includes('transform')&&settled.radius==='8px'&&hidden==='0';
+          const cardHovers=[];
+          for(const [selector,mediaSelector] of [['.shop-visit','.shop-visit-media'],['.shop-category-card','.shop-category-media'],['.shop-product','.shop-product-image'],['.shop-learn-card','.shop-learn-media']]){
+            await motionPage.mouse.move(0,0);
+            const card=motionPage.locator(selector).first();
+            await card.scrollIntoViewIfNeeded();
+            await motionPage.mouse.move(0,0);
+            await motionPage.waitForTimeout(220);
+            const read=()=>card.evaluate((e,m)=>({border:getComputedStyle(e).borderColor,shadow:getComputedStyle(e).boxShadow,transform:getComputedStyle(e).transform,media:getComputedStyle(e.querySelector(m)).backgroundColor}),mediaSelector);
+            const before=await read();
+            await card.hover();
+            await motionPage.waitForTimeout(240);
+            const after=await read();
+            cardHovers.push({selector,before,after,ok:before.border===after.border&&before.shadow==='none'&&after.shadow!=='none'&&after.transform==='matrix(1, 0, 0, 1, 0, -2)'&&before.media!==after.media});
+            await card.screenshot({path:'audit-results/hover-'+selector.slice(1)+'.png'});
+          }
+          const cardHoverOK=cardHovers.every(c=>c.ok)&&new Set(cardHovers.map(c=>c.after.shadow)).size===1&&await motionPage.locator('.shop-services').count()===0;
+          console.log('CARD HOVERS '+JSON.stringify({cardHoverOK,cardHovers}));
+          if(!cardHoverOK)process.exitCode=1;
           const navMotion={initial,target,settled,hidden,accountOpened,accountMatch,promoRemoved,motionOK,shapes};
           console.log('NAV MOTION '+JSON.stringify(navMotion));
           await motionContext.close();

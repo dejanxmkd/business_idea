@@ -61,7 +61,6 @@ body .shop-product .shop-price{display:flex;gap:4px 8px;align-items:baseline;fle
 .shop-product .shop-price del{font-size:12px;line-height:18px;color:var(--muted-foreground)}
 .shop-meta{display:block;font-size:12px;line-height:18px;color:var(--muted-foreground)}
 .shop-tile-button:focus-visible{outline:2px solid var(--ring);outline-offset:-3px;border-radius:6px}
-@media(hover:hover){body [data-slot="card"].shop-product:has(.shop-tile-button:hover){border-color:var(--control-border)}.shop-tile-button:hover .shop-product-image{background:#d9dce1}}
 @media(max-width:767px){.shop-tile-button{padding:12px!important}.shop-product-info{padding:12px 0 0;gap:8px}.shop-product-name{font-size:13px;line-height:20px}body .shop-product .shop-price{font-size:16px;line-height:24px}.shop-detail-media{border-radius:6px 16px 0 0}}
 @media(prefers-reduced-motion:reduce){.shop-product-image,body [data-slot="card"].shop-product{transition:none}}
 
@@ -88,7 +87,6 @@ body .shop-quick-dialog{border-radius:24px!important}
 body .shop-stepper{border-radius:12px}
 .shop-cart-media{border-radius:12px}
 body .shop-quick-dialog [data-slot="dialog-close"],body .shop-cart-sheet>button:last-child{border-radius:100px}
-@media(hover:hover){body [data-slot="card"].shop-product:has(.shop-tile-button:hover){box-shadow:0 4px 12px rgba(0,0,0,.04)!important}}
 @media(max-width:767px){.shop-detail-media{border-radius:24px 24px 0 0}}
 
 /* Icon-only product action. Keep one accessible button per card. */
