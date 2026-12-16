@@ -166,3 +166,15 @@ body .monks-icon::before{font-size:inherit;line-height:1}
 }
 @media(max-width:359px){body header a[aria-label="Home"]>span{font-size:14px}body #hero h1{font-size:28px!important;line-height:36px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Preview compatibility with the last compiled bundle until the new build publishes. */
+body:has(.promo-strip) .promo-strip{background:#5f1260}
+body div:has(>.promo-strip){background:#5f1260!important;color:#fff!important}
+body #hero{margin-inline:0!important}
+body #hero h1{color:#2d2d2d!important}
+body #hero [data-slot="button"][data-variant="default"]{background:#7f187f!important;color:#fff!important;border-color:#7f187f!important}
+body #hero [data-slot="button"][data-variant="outline"]{background:#fff!important;color:#7f187f!important;border-color:#7f187f!important}
+body #visit h2,body #visit p,body #visit .text-muted-foreground{color:#2d2d2d!important}
+body #visit [data-slot="button"][data-variant="outline"]{background:#fff!important;color:#7f187f!important;border-color:#7f187f!important}
+body footer [data-slot="button"]:focus-visible,body #visit [data-slot="button"]:focus-visible,body #hero [data-slot="button"]:focus-visible{outline-color:#7f187f!important}
+body #hero [data-slot="card-content"]{padding-left:clamp(24px,4vw,64px)!important}
