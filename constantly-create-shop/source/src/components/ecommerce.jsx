@@ -31,11 +31,13 @@ export function ProductTile({product:p,onView}){
    </span>
    <span className="shop-product-info">
     <span className="shop-product-name">{p.name}</span>
-    <span className="shop-product-bottom">
-     <span className="shop-price"><span>{money(p.price)}</span>{p.old>0&&<del>{money(p.old)}</del>}</span>
-     <span className="shop-meta">Customizable</span>
+    <span className="shop-product-footer">
+     <span className="shop-product-bottom">
+      <span className="shop-price"><span>{money(p.price)}</span>{p.old>0&&<del>{money(p.old)}</del>}</span>
+      <span className="shop-meta">Customizable</span>
+     </span>
+     <span className="shop-quick-view" aria-hidden="true"><Plus/></span>
     </span>
-    <span className="shop-quick-view">Quick view <Plus/></span>
    </span>
   </button>
  </Card>
