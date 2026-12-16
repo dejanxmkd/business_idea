@@ -32,7 +32,8 @@
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;}}
 
 /* Glossier DESIGN.md: globally enforce the flat retail vocabulary on registry components. */
-html {font-size:14px;line-height:1.4}
+html {font-size:16px;line-height:1.4}
+body {font-size:14px;line-height:19.6px;}
 body, button, input, textarea, select {font-family:"Inter Variable",Inter,sans-serif;font-weight:400;letter-spacing:0;}
 body :where(h1,h2,h3,h4,p,span,a,button,label,[data-slot]) {font-weight:400;}
 body :where(h1,h2,h3){letter-spacing:0;}
@@ -53,4 +54,6 @@ body :where(h1,h2,h3){letter-spacing:0;}
 .promo-strip{height:26.59px;}
 .monks-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px;line-height:1;width:1em;height:1em;font-weight:400!important;font-style:normal;}
 .monks-icon::before{font-size:inherit;line-height:1;}
-.monks-icon.size-3\\.5{font-size:14px;}
+.monks-icon[class~='size-3.5']{font-size:14px;}
+
+[data-slot="dialog-title"],[data-slot="sheet-title"]{font-size:20px;line-height:28px;font-weight:400;} [data-slot="card-title"]{font-size:14px;line-height:19.6px;font-weight:400;} [data-slot="button"][data-size="icon"].size-7{min-height:28px;} [data-slot="button"][data-variant="link"].text-white{color:#fff;} [data-slot="button"][data-variant="ghost"].h-auto{height:auto;min-height:0;} .cart-dot{font-size:12px;line-height:14px;} .font-mono{font-family:"JetBrains Mono Variable",monospace;} .text-base{font-size:14px;line-height:19.6px;}
