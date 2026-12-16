@@ -125,4 +125,8 @@ body .shop-product .shop-product-footer{align-items:center}
 body .shop-account-menu[data-slot=dropdown-menu-content]{padding:4px!important;border-radius:12px!important;border:1px solid var(--border)!important;background:var(--popover)!important;box-shadow:none!important;min-width:160px}
 body .shop-account-menu [data-slot=dropdown-menu-item]{display:flex;align-items:center;min-height:44px!important;padding:8px 12px!important;border-radius:8px!important;font-family:var(--font-ui);font-size:16px!important;line-height:24px!important;font-weight:500!important;cursor:pointer;transition:background-color .15s ease}
 body .shop-account-menu [data-slot=dropdown-menu-item]:is(:hover,[data-highlighted]){background:var(--accent)!important;color:var(--foreground)!important}
+</style><style id="shop-pointer-focus-refinement">
+body :is(button,[role=button],[data-slot=navigation-menu-trigger]):focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+body header.shop-header .shop-nav-icon[data-state=open]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+body :is(button,[role=button]):focus-visible{outline:2px solid var(--ring)!important;outline-offset:2px!important;box-shadow:none!important}
 </style></head><body><div id="root"></div></body></html>
