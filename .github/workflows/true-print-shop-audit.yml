@@ -149,7 +149,7 @@ jobs:
           const motionOK=initial.opacity==='1'&&settled.opacity==='1'&&initial.transform!==settled.transform&&target.transition.includes('transform')&&settled.radius==='8px'&&hidden==='0';
           // Check the measured DESIGN.md typography on every type of navigation item.
           const typeOf=e=>{const s=getComputedStyle(e);return {size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,spacing:s.letterSpacing,family:s.fontFamily}};
-          const expected=(v,size,weight,leading)=>v.size===size&&v.weight===weight&&Math.abs(parseFloat(v.leading)-leading)<.1&&v.spacing==='0px'&&v.family.includes('Inter');
+          const expected=(v,size,weight,leading)=>v.size===size&&v.weight===weight&&Math.abs(parseFloat(v.leading)-leading)<.1&&(v.spacing==='0px'||v.spacing==='normal')&&v.family.includes('Inter');
           const headerType=await motionPage.evaluate(()=>{const t=e=>{const s=getComputedStyle(e);return {size:s.fontSize,weight:s.fontWeight,leading:s.lineHeight,spacing:s.letterSpacing,family:s.fontFamily}};return {links:[...document.querySelectorAll('.shop-nav-flow [data-slot="navigation-menu-item"]>:is([data-slot="navigation-menu-link"],[data-slot="navigation-menu-trigger"])')].map(t),search:t(document.querySelector('.shop-nav-search input')),quote:t(document.querySelector('.shop-nav-quote')),deals:t(document.querySelector('.shop-nav-sub>button')),badge:t(document.querySelector('.shop-nav-bag>.cart-dot')),brand:t(document.querySelector('.shop-nav-brand>span'))}});
           await nav.getByRole('button',{name:'Apparel',exact:true}).click();
           const nested=motionPage.getByRole('button',{name:'Samples',exact:true});await nested.waitFor();
