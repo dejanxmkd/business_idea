@@ -308,6 +308,8 @@ let tintKey='';
 function garmentAnchor(){
   const product=$('product').value;
   if(product==='Cap')return capAnchors[view];
+  if(product==='T-Shirt'&&view==='Left')return [365,209];
+  if(product==='T-Shirt'&&view==='Right')return [235,209];
   return positions[view][$('placement').value]||Object.values(positions[view])[0];
 }
 function garmentImage(product,angle){
@@ -341,10 +343,14 @@ function paintGarment(){
   if(tintKey!==key){
     const from=entry.source.data,out=tintContext.createImageData(600,600),to=out.data;
     const rgb=hex.match(/[0-9a-f]{2}/gi).map(x=>parseInt(x,16));
-    // Keep baked fabric detail & shadows while replacing the neutral fabric hue.
+    // White and pastels need highlight headroom, not a flat white plateau.
+    // Blend in a soft studio curve for light colors; preserve brand-blue response.
+    const pale=Math.max(0,Math.min(1,(Math.min(...rgb)-142)/113));
     const lut=rgb.map(channel=>Uint8ClampedArray.from({length:256},(_,l)=>{
       const shade=l/206;
-      return shade<=1 ? channel*shade**1.65 : channel+(255-channel)*(shade-1)*.38;
+      const opaque=shade<=1?channel*shade**1.65:channel+(255-channel)*(shade-1)*.38;
+      const studio=l<=200?l*1.1:220+(l-200)*.57;
+      return opaque*(1-pale)+studio*(channel/255)*pale;
     }));
     for(let i=0;i<from.length;i+=4){
       if(!from[i+3])continue;
