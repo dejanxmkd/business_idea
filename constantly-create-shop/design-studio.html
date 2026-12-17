@@ -1,1 +1,196 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design Studio | True Print Shop</title><link rel="stylesheet" href="./assets/index-Dd7Q0fXG.css"><style> *{box-sizing:border-box}body{margin:0;background:white;color:#15171a;font-family:var(--font-ui,Inter,Arial,sans-serif)}header{display:flex;align-items:center;justify-content:space-between;padding:20px max(24px,5vw);border-bottom:1px solid #eee}a{color:inherit;text-decoration:none}main{max-width:1280px;margin:auto;padding:40px 24px}h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:0}p{color:#626b78} .layout{display:grid;grid-template-columns:340px 1fr;gap:24px;margin-top:30px}.panel,.preview{background:#f7f7f7;border-radius:24px;padding:24px}.panel{display:grid;gap:16px;align-content:start}label{display:grid;gap:8px;font-weight:600;font-size:14px}select,input,textarea,button{font:inherit}select,input:not([type=color]):not([type=range]),textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;background:white;color:#171717}button{border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:white;color:#171717;font-weight:600}.primary{background:#0052ff;color:white}.views{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.views button.active{background:#171717;color:white}canvas{display:block;width:100%;max-width:560px;margin:auto;touch-action:none;aspect-ratio:1}.preview{display:flex;flex-direction:column;justify-content:center;gap:16px}.note{font-size:13px;text-align:center}dialog{border:0;border-radius:24px;padding:24px;width:min(460px,92vw)}dialog form{display:grid;gap:12px}dialog::backdrop{background:#0007}@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{grid-row:1}main{padding:24px 16px}.panel,.preview{padding:16px}}</style></head><body><header><a href="./index.html"><strong>TRUE PRINT SHOP</strong></a><a href="./index.html">Back to shop</a></header><main><h1>Design Studio</h1><p>Make it yours. Preview your artwork before requesting a quote.</p><div class="layout"><section class="panel"><label>Product<select id="product"><option>T-Shirt</option><option>Hoodie</option><option>Cap</option></select></label><label>Garment color<input id="color" type="color" value="#202124"></label><label>Upload artwork<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><label>Placement<select id="placement"></select></label><label>Artwork size<input id="size" type="range" min="25" max="200" value="90"></label><label>Quantity<input id="qty" type="number" min="1" value="12"></label><button class="primary" id="quote">Request a Quote</button></section><section class="preview"><canvas id="canvas" width="600" height="600" aria-label="Garment artwork preview"></canvas><div class="views" id="views"></div><p class="note">Drag your artwork to position it. Preview is illustrative; final proof is prepared by our team.</p></section></div></main><dialog id="dialog"><form id="request"><h2>Request a Quote</h2><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Notes<textarea name="notes"></textarea></label><p class="note">Download your quote request package to share with True Print Shop. Online submission is not connected yet.</p><button class="primary">Download quote package</button><button type="button" id="cancel">Cancel</button></form></dialog><script>const $=id=>document.getElementById(id),c=$('canvas'),ctx=c.getContext('2d');let view='Front',art={},drag=false;const positions={'Front':{'Center chest':[300,245],'Left chest':[365,205],'Right chest':[235,205]},'Back':{'Full back':[300,245]},'Left':{'Left sleeve':[300,220]},'Right':{'Right sleeve':[300,220]}};function state(){return art[view]}function setup(){let cap=$('product').value==='Cap';let opts=cap?['Front','Back']:['Front','Back','Left','Right'];if(!opts.includes(view))view='Front';$('views').replaceChildren(...opts.map(v=>{let b=document.createElement('button');b.textContent=v;b.className=v===view?'active':'';b.onclick=()=>{view=v;setup()};return b}));$('placement').replaceChildren(...Object.keys(cap?{[view+' panel']: [300,285]}:positions[view]).map(v=>new Option(v,v)));$('size').value=state()?.size||90;draw()}function draw(){ctx.clearRect(0,0,600,600);ctx.fillStyle=$('color').value;ctx.strokeStyle='#888';ctx.lineWidth=2;let p=$('product').value;ctx.beginPath();if(p==='Cap'){ctx.ellipse(300,290,155,105,0,Math.PI,0);ctx.lineTo(455,300);ctx.quadraticCurveTo(520,360,360,360);ctx.lineTo(145,300);ctx.closePath()}else if(view==='Left'||view==='Right'){ctx.roundRect(205,95,190,420,32)}else{ctx.moveTo(220,95);ctx.lineTo(140,120);ctx.lineTo(65,p==='Hoodie'?440:235);ctx.lineTo(145,p==='Hoodie'?460:275);ctx.lineTo(180,220);ctx.lineTo(180,520);ctx.lineTo(420,520);ctx.lineTo(420,220);ctx.lineTo(455,p==='Hoodie'?460:275);ctx.lineTo(535,p==='Hoodie'?440:235);ctx.lineTo(460,120);ctx.lineTo(380,95);ctx.quadraticCurveTo(300,p==='Hoodie'?5:155,220,95);ctx.closePath()}ctx.fill();ctx.stroke();let a=state();if(a?.img){let h=a.size*a.img.height/a.img.width;ctx.drawImage(a.img,a.x-a.size/2,a.y-h/2,a.size,h)}}$('upload').onchange=()=>{let f=$('upload').files[0];if(!f)return;let v=view,r=new FileReader();r.onload=()=>{let img=new Image();img.onload=()=>{art[v]={img,original:r.result,name:f.name,x:300,y:$('product').value==='Cap'?285:245,size:90};if(view===v)draw()};img.src=r.result};r.readAsDataURL(f)};$('placement').onchange=()=>{if(state()){let p=positions[view][$('placement').value]||[300,285];[state().x,state().y]=p;draw()}};$('size').oninput=()=>{if(state()){state().size=+$('size').value;draw()}};$('color').oninput=draw;$('product').onchange=()=>{art={};setup()};function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]}c.onpointerdown=e=>{if(state()){drag=true;c.setPointerCapture(e.pointerId)}};c.onpointermove=e=>{if(drag&&state()){let [x,y]=point(e);state().x=Math.max(100,Math.min(500,x));state().y=Math.max(100,Math.min(500,y));draw()}};c.onpointerup=c.onpointercancel=()=>drag=false;$('quote').onclick=()=>{$('dialog').showModal()};$('cancel').onclick=()=>$('dialog').close();$('request').onsubmit=e=>{e.preventDefault();let old=view,items={};for(let v of Object.keys(art)){view=v;draw();let a=art[v];items[v]={filename:a.name,original:a.original,x:a.x,y:a.y,size:a.size,preview:c.toDataURL()}}view=old;draw();let data={product:$('product').value,color:$('color').value,quantity:+$('qty').value,contact:Object.fromEntries(new FormData(e.target)),artwork:items};let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let link=document.createElement('a');link.href=url;link.download='true-print-quote.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('dialog').close()};setup();</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Design Studio | True Print Shop</title>  <script type="module" crossorigin src="./assets/index-Ct9omGZ9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dd7Q0fXG.css">
+<style id="shop-navigation-refinement">
+body header.shop-header {--type-nav-size:16px;--type-nav-leading:24px;--type-nav-weight:500}
+body header.shop-header .shop-nav-actions>button.shop-nav-icon>.monks-icon {font-size:26px!important;line-height:1}
+body header.shop-header .shop-nav-actions>button.shop-nav-icon>svg {width:26px!important;height:26px!important}
+body header.shop-header button[aria-label="Open menu"]>.monks-icon {font-size:26px!important}
+body header.shop-header button[aria-label="Open menu"]>svg {width:26px!important;height:26px!important}
+body header.shop-header [data-slot=navigation-menu-content] [data-slot=navigation-menu-link] {font-size:16px;line-height:24px;font-weight:500}
+@media(min-width:1200px){
+body header.shop-header>.shop-nav-sub {min-height:72px}
+body header.shop-header [data-slot=navigation-menu-list] {gap:8px}
+body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]) {padding-inline:12px!important}
+}
+</style><style id="shop-visit-refinement">
+body .shop-home #visit.shop-visit:hover{background:var(--muted)!important}
+body .shop-home #visit.shop-visit .shop-visit-copy>div:first-child{display:none!important}
+body .shop-home #visit.shop-visit .shop-visit-copy>[data-slot=button],body .shop-home #visit.shop-visit:hover .shop-visit-copy>[data-slot=button]:hover{background:var(--primary)!important;color:var(--primary-foreground)!important;border-color:var(--primary)!important}
+body .shop-home #visit.shop-visit .shop-visit-media,body .shop-home #visit.shop-visit:hover .shop-visit-media{background:var(--placeholder)!important;transition:none!important;transform:none!important}
+</style><style id="shop-toast-refinement">
+body [data-sonner-toaster]{--normal-bg:#181b20;--normal-border:#343941;--normal-text:#f8fafc;--success-bg:#14251e;--success-border:#28543e;--success-text:#a7f3c5;--error-bg:#2b1b20;--error-border:#69343d;--error-text:#fecaca}
+body [data-sonner-toast][data-styled=true]{background:#181b20!important;color:#f8fafc!important;border:1px solid #343941!important;border-radius:16px!important;padding:16px!important;gap:12px!important;box-shadow:0 8px 28px #0003!important;font-family:var(--font-ui,inherit)!important;font-size:14px!important;line-height:20px!important}
+body [data-sonner-toast][data-type=success]{background:#14251e!important;border-color:#28543e!important}
+body [data-sonner-toast][data-type=error]{background:#2b1b20!important;border-color:#69343d!important}
+body [data-sonner-toast] [data-title]{font-weight:600!important;color:#f8fafc!important}
+body [data-sonner-toast] [data-description]{color:#c1c7ce!important;font-size:13px!important;line-height:19px!important}
+body [data-sonner-toast] [data-icon]{width:28px!important;height:28px!important;flex:0 0 28px!important;display:grid!important;place-items:center!important;border-radius:50%!important;margin:0!important;background:#ffffff12;color:#e5e7eb}
+body [data-sonner-toast] [data-icon] svg{width:17px!important;height:17px!important}
+body [data-sonner-toast][data-type=success] [data-icon]{background:#22c55e24!important;color:#6ee7a0!important}
+body [data-sonner-toast][data-type=error] [data-icon]{background:#ef444424!important;color:#fca5a5!important}
+body [data-sonner-toast] [data-close-button]{background:#292d34!important;border-color:#414650!important;color:#e5e7eb!important}
+body [data-sonner-toast] [data-button]{background:#f8fafc!important;color:#181b20!important;border-radius:8px!important}
+</style><style id="shop-button-refinement">
+body header.shop-header .shop-nav-quote> :is(svg,.monks-icon),
+body header.shop-header .shop-nav-sub>[data-slot=button]> :is(svg,.monks-icon),
+body .shop-home #categories .shop-section-heading>[data-slot=button]> :is(svg,.monks-icon){display:none!important}
+body header.shop-header .shop-nav-quote,
+body header.shop-header .shop-nav-sub>[data-slot=button],
+body .shop-home .shop-section-heading>[data-slot=button],
+body .shop-home #collections .section>div:first-child>[data-slot=button]{height:44px!important;min-height:44px!important;font-size:16px!important;line-height:24px!important;font-weight:600!important;padding:8px 20px!important;border-radius:9999px!important}
+</style><style id="shop-toast-icon-unification">
+body [data-sonner-toast] [data-icon]{width:44px!important;height:44px!important;flex:0 0 44px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;line-height:1!important;margin:0!important}
+body [data-sonner-toast] [data-icon] svg{width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;margin:0!important;flex-shrink:0!important;display:block!important}
+body [data-sonner-toast] [data-icon] .monks-icon{font-size:26px!important;line-height:1!important}
+</style><style id="shop-nav-pill-refinement">
+body header.shop-header .shop-nav-flow:before,
+body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]){border-radius:9999px!important}
+</style><style id="shop-card-hover-refinement">
+@media(hover:hover) and (pointer:fine){
+body .shop-home [data-slot=card]:not(#hero):not(#visit){transition:background-color .18s ease!important}
+body .shop-home [data-slot=card]:not(#hero):not(#visit):hover{transform:none!important;box-shadow:none!important}
+body .shop-home [data-slot=card]:not(#hero):not(#visit):hover :is(.shop-product-image,.shop-category-media,.shop-learn-media){background-color:color-mix(in srgb,var(--placeholder) 97%,#0a0b0d 3%)!important}
+}
+body .shop-home #visit.shop-visit:hover{transform:none!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){body .shop-home [data-slot=card]:not(#hero):not(#visit):hover{transform:none!important;transition:none!important}}
+</style><style id="shop-card-no-shadow">
+body .shop-home [data-slot=card]:not(#hero),body .shop-home [data-slot=card]:not(#hero):hover{box-shadow:none!important}
+body .shop-home #visit.shop-visit,body .shop-home #visit.shop-visit:hover,body .shop-home #visit.shop-visit:focus-within{background:var(--muted)!important;box-shadow:none!important;transform:none!important;transition:none!important;border:0!important}
+body .shop-home #visit.shop-visit .shop-visit-media,body .shop-home #visit.shop-visit:hover .shop-visit-media{background:var(--placeholder)!important;box-shadow:none!important;transform:none!important;transition:none!important}
+body .shop-home #visit.shop-visit .shop-visit-copy,body .shop-home #visit.shop-visit:hover .shop-visit-copy{box-shadow:none!important;transform:none!important;transition:none!important}
+</style><style id="shop-hero-cta-no-icons">
+body #hero .shop-hero-actions [data-slot=button]>:is(svg,.monks-icon){display:none!important}
+</style><style id="shop-collection-cta-no-icons">
+body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]>:is(svg,.monks-icon){display:none!important}
+</style><style id="shop-icon-gray-refinement">
+body header.shop-header .shop-nav-actions>button.shop-nav-icon>.monks-icon{color:#626b78!important}
+body .shop-nav-search .im-magnifying-glass{color:#737b87!important;font-size:20px!important}
+body .shop-remove .im-trash{color:#626b78!important}
+</style><style id="shop-hero-blue-glow">
+body .shop-home #hero.shop-hero{background:transparent!important}
+body .shop-home #hero.shop-hero:before{background:radial-gradient(ellipse 66% 112% at 50% 115%,#7099ee 0%,#2866d7 27%,#123e9b 48%,#071b4d 67%,#030916 85%,#030405 100%);box-shadow:none;left:calc((100% - 100vw)/2);right:calc((100% - 100vw)/2);clip-path:none}
+</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/regular/style.css">
+<style id="shop-phosphor-refinement">
+body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]{background:#0a0b0d!important;color:#fff!important;border-color:transparent!important}
+body .shop-home #collections .shop-collection .shop-section-heading>[data-slot=button]:hover{background:#292c31!important}
+body header.shop-header .shop-nav-actions>button.shop-nav-icon>.monks-icon{color:#626b78!important}
+</style>
+<script id="shop-phosphor-icons">
+(()=>{const names=new Set(["arrow-up-right","arrow-right","magnifying-glass","shopping-bag","trash","user","list","plus","minus","star","map-pin","x","check","caret-right","caret-down","circle","check-circle","info","spinner","x-circle","warning"]);function apply(root){if(root.nodeType!==1&&root.nodeType!==9)return;const nodes=[...(root.matches?.(".monks-icon.im")?[root]:[]),...root.querySelectorAll(".monks-icon.im")];for(const el of nodes){const name=[...el.classList].map(c=>c.slice(3)).find(n=>names.has(n)&&el.classList.contains("im-"+n));if(!name)continue;el.classList.remove("im","im-fill","im-"+name);el.classList.add("ph","ph-"+name)}}apply(document);new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)apply(n)}).observe(document.documentElement,{childList:true,subtree:true})})();
+</script><style id="shop-hero-ghost-cta">
+body #hero .shop-hero-actions [data-slot=button][data-variant=outline]{background:transparent!important;color:#fff!important;border:1px solid #ffffff66!important}
+body #hero .shop-hero-actions [data-slot=button][data-variant=outline]:hover{background:#ffffff12!important;border-color:#ffffff99!important}
+</style><style id="shop-regular-icon-system">
+body .monks-icon{font-size:20px;line-height:1}
+body .shop-nav-actions .shop-nav-icon .monks-icon,body [data-sonner-toast] [data-icon] .monks-icon{font-size:26px!important}
+body .shop-nav-search .monks-icon,body .shop-stepper .monks-icon{font-size:20px!important}
+body .monks-icon.ph-trash{color:#dc2626!important}
+body header.shop-header .shop-nav-flow:before,body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]){border-radius:12px!important}
+body .shop-home .shop-section-heading>[data-slot=button][data-variant=outline]{background:#0a0b0d!important;color:#fff!important;border-color:transparent!important}
+body .shop-home .shop-section-heading>[data-slot=button][data-variant=outline]:hover{background:#292c31!important}
+</style><style id="shop-trash-size-unification">
+body .monks-icon.ph-trash,body .shop-remove .monks-icon.ph-trash{font-size:26px!important;width:26px!important;height:26px!important;line-height:26px!important;display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;color:#dc2626!important}
+</style><style id="shop-nav-final-pill">
+body header.shop-header .shop-nav-flow:before,body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]){border-radius:9999px!important}
+</style><style id="shop-row-total-size">
+body .shop-cart-row-actions .shop-row-total{font-family:var(--font-number);font-size:18px!important;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums}
+</style><style id="shop-hero-ghost-borderless">
+body #hero .shop-hero-actions [data-slot=button][data-variant=outline],body #hero .shop-hero-actions [data-slot=button][data-variant=outline]:hover{border-color:transparent!important}
+</style><style id="shop-nav-true-pill">
+body header.shop-header .shop-nav-flow:before{display:none!important}
+body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]){border-radius:9999px!important;transition:background-color .15s ease,color .15s ease!important}
+body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]):hover,body header.shop-header .shop-nav-flow [data-slot=navigation-menu-item]>[data-slot=navigation-menu-trigger][data-state=open]{background:var(--accent)!important}
+</style><style id="shop-borderless-collections">
+body .shop-home .shop-collection{border-top:0!important}
+body .shop-home [data-slot=card].shop-product,body .shop-home [data-slot=card].shop-product:hover{border:0!important;box-shadow:none!important;background:transparent!important}
+body .shop-home .shop-product .shop-tile-button{padding:0!important}
+body .shop-home .shop-product .shop-product-media{border-radius:16px}
+body .shop-home .shop-product .shop-product-info{padding-inline:0!important}
+</style><style id="shop-deals-dark">
+body header.shop-header .shop-nav-sub>[data-slot=button]{background:#0a0b0d!important;color:#fff!important;border-color:transparent!important}
+body header.shop-header .shop-nav-sub>[data-slot=button]:hover{background:#292c31!important;color:#fff!important}
+</style><style id="shop-detail-inline-total">
+body .shop-detail-controls{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 8px}
+body .shop-detail-controls>label,body .shop-detail-controls>.shop-full-action{grid-column:1/-1}
+body .shop-detail-controls>.shop-stepper{grid-column:1;grid-row:2}
+body .shop-detail-controls>.shop-line-total{grid-column:2;grid-row:2;display:flex!important;align-items:center;justify-content:flex-end;gap:8px;white-space:nowrap;margin:0!important;padding:0!important;border:0!important}
+body .shop-detail-controls>.shop-line-total>span{display:none}
+body .shop-detail-controls>.shop-line-total>strong{font-size:18px!important;line-height:1.4;font-weight:500}
+body .shop-detail-controls>.shop-full-action{width:100%}
+body .shop-product .shop-product-name{min-height:42px;line-height:21px}
+body .shop-product .shop-product-info{gap:8px}
+body .shop-product .shop-product-footer{align-items:center}
+@media(max-width:360px){body .shop-detail-controls>.shop-stepper{grid-template-columns:44px 36px 44px;gap:4px}body .shop-detail-controls>.shop-line-total>strong{font-size:16px!important}}
+</style><style id="shop-account-dropdown-consistency">
+body .shop-account-menu[data-slot=dropdown-menu-content]{padding:4px!important;border-radius:12px!important;border:1px solid var(--border)!important;background:var(--popover)!important;box-shadow:none!important;min-width:160px}
+body .shop-account-menu [data-slot=dropdown-menu-item]{display:flex;align-items:center;min-height:44px!important;padding:8px 12px!important;border-radius:8px!important;font-family:var(--font-ui);font-size:16px!important;line-height:24px!important;font-weight:500!important;cursor:pointer;transition:background-color .15s ease}
+body .shop-account-menu [data-slot=dropdown-menu-item]:is(:hover,[data-highlighted]){background:var(--accent)!important;color:var(--foreground)!important}
+</style><style id="shop-pointer-focus-refinement">
+body :is(button,[role=button],[data-slot=navigation-menu-trigger]):focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+body header.shop-header .shop-nav-icon[data-state=open]:focus:not(:focus-visible){outline:none!important;box-shadow:none!important}
+body :is(button,[role=button]):focus-visible{outline:2px solid var(--ring)!important;outline-offset:2px!important;box-shadow:none!important}
+</style><style id="shop-card-layout-final">
+body .shop-home #categories .shop-category-label>:is(svg,.monks-icon){display:none!important}
+body .shop-home [data-slot=card].shop-product{overflow:visible!important;border-radius:0!important;box-shadow:none!important}
+body .shop-home .shop-product .shop-tile-button{border-radius:0!important;overflow:visible!important;gap:0}
+body .shop-home .shop-product .shop-product-info{padding:12px 0 0!important;gap:8px;overflow:visible}
+body .shop-home .shop-product .shop-product-name{flex:none;min-height:42px;font-size:14px;line-height:21px}
+body .shop-home .shop-product .shop-product-footer{grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:8px;margin-top:auto}
+body .shop-home .shop-product .shop-product-bottom{overflow:visible}
+body .shop-home .shop-product .shop-meta{white-space:normal;overflow-wrap:normal;line-height:18px}
+body .shop-home .shop-product .shop-quick-view{width:44px;height:44px;border-radius:9999px}
+@media(max-width:480px){body .shop-home .shop-product .shop-product-footer{grid-template-columns:minmax(0,1fr) 36px;gap:4px}body .shop-home .shop-product .shop-quick-view{width:36px;height:36px;min-width:36px;min-height:36px}body .shop-home .shop-product .shop-product-name{font-size:13px;line-height:20px;min-height:40px}}
+</style><style id="shop-card-padding-polish">
+body .shop-home [data-slot=card]:not(#hero),body .shop-home [data-slot=card]:not(#hero):hover,body .shop-home [data-slot=card]:not(#hero) :is(.shop-tile-button,.shop-category-button,.shop-quick-view){box-shadow:none!important;filter:none!important}
+body .shop-home [data-slot=card].shop-product{border-radius:20px!important}
+body .shop-home .shop-product .shop-tile-button{padding:10px!important;border-radius:20px!important;white-space:normal;justify-content:flex-start}
+body .shop-home .shop-product .shop-product-info{padding:12px 4px 4px!important;gap:8px}
+body .shop-home .shop-product .shop-product-media{border-radius:14px}
+body .shop-home .shop-product .shop-product-footer{align-items:center}
+@media(max-width:480px){body .shop-home .shop-product .shop-tile-button{padding:6px!important}body .shop-home .shop-product .shop-product-info{padding:10px 2px 4px!important}}
+</style><style id="shop-learn-borderless">body .shop-home .shop-learn-card,body .shop-home .shop-learn-card:hover,body .shop-home .shop-learn-card:focus-within{border-color:transparent!important;box-shadow:none!important;filter:none!important;transform:none!important}body .shop-home .shop-learn-card:hover :is(button,a,.shop-learn-media){box-shadow:none!important;filter:none!important}</style><style id="shop-no-card-shadows-global">
+body .shop-home :is([data-slot=card],.shop-product,.shop-category-card,.shop-learn-card),body .shop-home :is([data-slot=card],.shop-product,.shop-category-card,.shop-learn-card) *,body .shop-home :is([data-slot=card],.shop-product,.shop-category-card,.shop-learn-card)::before,body .shop-home :is([data-slot=card],.shop-product,.shop-category-card,.shop-learn-card)::after,body .shop-home :is([data-slot=card],.shop-product,.shop-category-card,.shop-learn-card) *::before,body .shop-home :is([data-slot=card],.shop-product,.shop-category-card,.shop-learn-card) *::after{box-shadow:none!important;filter:none!important;--tw-shadow:0 0 #0000!important;--tw-ring-shadow:0 0 #0000!important;--tw-ring-offset-shadow:0 0 #0000!important;--tw-drop-shadow:none!important}
+</style><style id="shop-unified-gray-cards">
+body .shop-home [data-slot=card].shop-product,body .shop-home [data-slot=card].shop-product:hover,body .shop-home #categories .shop-category-card,body .shop-home #categories .shop-category-card:hover,body .shop-home #learn .shop-learn-card,body .shop-home #learn .shop-learn-card:hover{background:var(--muted)!important;border-color:transparent!important;box-shadow:none!important}
+</style><style id="shop-footer-typography">
+body footer.border-t>.shell{font-family:var(--font-ui,inherit);font-size:16px;line-height:24px}
+body footer.border-t>.shell>.grid>div>div:first-child{font-size:18px!important;line-height:24px!important;font-weight:600!important;margin-bottom:12px}
+body footer.border-t>.shell>.grid>div>div:nth-child(2),body footer.border-t>.shell>.grid :is(a,p,button){font-size:15px!important;line-height:24px!important;font-weight:400!important}
+body footer.border-t>.shell>.grid button{min-height:32px;text-align:left;text-decoration:none!important}
+body footer.border-t>.shell>.grid a{text-decoration:none!important}
+body footer.border-t>.shell>p{font-size:14px!important;line-height:20px!important}
+</style><style id="shop-nav-sliding-pill">
+body header.shop-header .shop-nav-flow:before{display:block!important;width:calc(100px * var(--nav-highlight-scale,1));transform:translate3d(var(--nav-highlight-x,0px),0,0);border-radius:9999px!important;transition:width .2s cubic-bezier(.22,1,.36,1),transform .2s cubic-bezier(.22,1,.36,1),opacity .12s ease!important}
+body header.shop-header .shop-nav-flow[data-highlight-active]:before{opacity:1}
+body header.shop-header .shop-nav-flow[data-highlight-active] [data-slot=navigation-menu-item]>:is([data-slot=navigation-menu-trigger],[data-slot=navigation-menu-link]){background:transparent!important}
+@media(prefers-reduced-motion:reduce){body header.shop-header .shop-nav-flow:before{transition:none!important}}
+</style><style id="shop-visit-cta-no-icon">body .shop-home #visit .shop-visit-copy [data-slot=button] :is(svg,.monks-icon){display:none!important}</style><style id="shop-hero-height-only">
+body .shop-home #hero.shop-hero{min-height:clamp(580px,72svh,780px);justify-content:center;align-items:center;gap:0;padding:64px 0!important;box-sizing:border-box}
+body .shop-home #hero .shop-hero-visual{display:none!important}
+@media(max-width:767px){body .shop-home #hero.shop-hero{min-height:clamp(480px,70svh,640px);padding:40px 0!important}}
+</style><style id="shop-mobile-card-rails">
+@media(max-width:767px){
+body .shop-home :is(.shop-product-grid,.shop-category-grid,.shop-learn-grid){
+ display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 12px)/1.5);gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0;width:100%;overscroll-behavior-x:contain;padding-bottom:2px;
+}
+body .shop-home :is(.shop-product-grid,.shop-category-grid,.shop-learn-grid)::-webkit-scrollbar{display:none}
+body .shop-home :is(.shop-product-grid,.shop-category-grid,.shop-learn-grid)>*{min-width:0;scroll-snap-align:start}
+}
+</style><style id="shop-learn-blue-section">
+body .shop-home #learn.shop-learn{background:#123e9b!important;color:#fff!important}
+body .shop-home #learn.shop-learn :is(h2,h3,p){color:#fff!important}
+body .shop-home #learn.shop-learn .shop-learn-card,body .shop-home #learn.shop-learn .shop-learn-card:hover{background:transparent!important;color:#fff!important}
+body .shop-home #learn.shop-learn .shop-learn-card :is(h3,p,span){color:#fff!important}
+body .shop-home #learn.shop-learn .shop-learn-media,body .shop-home #learn.shop-learn .shop-learn-card:hover .shop-learn-media{background:#fff!important}
+</style><style id="shop-learn-white-text">
+body .shop-home #learn.shop-learn .shop-section-heading,
+body .shop-home #learn.shop-learn .shop-section-heading *,
+body .shop-home #learn.shop-learn .shop-learn-card [data-slot=card-title],
+body .shop-home #learn.shop-learn .shop-learn-card [data-slot=card-description],
+body .shop-home #learn.shop-learn .shop-learn-card [data-slot=card-header] {color:#fff!important}
+</style><style id="shop-footer-bottom-layout">
+body footer.border-t>.shell>p{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:15px!important;line-height:24px!important;font-weight:400!important}
+body footer.border-t>.shell>p>a{font:inherit;color:inherit;text-decoration:none}
+</style><script id="shop-footer-email-relocation">
+(()=>{function move(){const footer=document.querySelector('footer.border-t');const email=footer?.querySelector('a[href^="mailto:"]');const bottom=footer?.querySelector('.shell > p');if(email&&bottom&&email.parentElement!==bottom){bottom.append(email);email.classList.remove('block','break-all')}}new MutationObserver(move).observe(document.documentElement,{childList:true,subtree:true});move()})();
+</script><style> *{box-sizing:border-box}body{margin:0;background:white;color:#15171a;font-family:var(--font-ui,Inter,Arial,sans-serif)}#studio-content a{color:inherit;text-decoration:none}#studio-content main{max-width:1280px;margin:auto;padding:40px 24px}#studio-content h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;margin:0}#studio-content p{color:#626b78} .layout{display:grid;grid-template-columns:340px 1fr;gap:24px;margin-top:30px}.panel,.preview{background:#f7f7f7;border-radius:24px;padding:24px}.panel{display:grid;gap:16px;align-content:start}#studio-content label{display:grid;gap:8px;font-weight:600;font-size:14px}#studio-content select,#studio-content input,#studio-content textarea,#studio-content button{font:inherit}#studio-content select,#studio-content input:not([type=color]):not([type=range]),#studio-content textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;background:white;color:#171717}#studio-content button{border:0;border-radius:999px;padding:12px 20px;cursor:pointer;background:white;color:#171717;font-weight:600}.primary{background:#0052ff;color:white}.views{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.views button.active{background:#171717;color:white}#studio-content canvas{display:block;width:100%;max-width:560px;margin:auto;touch-action:none;aspect-ratio:1}.preview{display:flex;flex-direction:column;justify-content:center;gap:16px}.note{font-size:13px;text-align:center}#studio-content dialog{border:0;border-radius:24px;padding:24px;width:min(460px,92vw)}#studio-content dialog form{display:grid;gap:12px}#studio-content dialog::backdrop{background:#0007}@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{grid-row:1}#studio-content main{padding:24px 16px}.panel,.preview{padding:16px}} #root .shop-home,#root footer{display:none!important}</style></head><body><div id="root"></div><div id="studio-content"><main><h1>Design Studio</h1><p>Make it yours. Preview your artwork before requesting a quote.</p><div class="layout"><section class="panel"><label>Product<select id="product"><option>T-Shirt</option><option>Hoodie</option><option>Cap</option></select></label><label>Garment color<input id="color" type="color" value="#202124"></label><label>Upload artwork<input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label><label>Placement<select id="placement"></select></label><label>Artwork size<input id="size" type="range" min="25" max="200" value="90"></label><label>Quantity<input id="qty" type="number" min="1" value="12"></label><button class="primary" id="quote">Request a Quote</button></section><section class="preview"><canvas id="canvas" width="600" height="600" aria-label="Garment artwork preview"></canvas><div class="views" id="views"></div><p class="note">Drag your artwork to position it. Preview is illustrative; final proof is prepared by our team.</p></section></div></main><dialog id="dialog"><form id="request"><h2>Request a Quote</h2><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Notes<textarea name="notes"></textarea></label><p class="note">Download your quote request package to share with True Print Shop. Online submission is not connected yet.</p><button class="primary">Download quote package</button><button type="button" id="cancel">Cancel</button></form></dialog><script>const $=id=>document.getElementById(id),c=$('canvas'),ctx=c.getContext('2d');let view='Front',art={},drag=false;const positions={'Front':{'Center chest':[300,245],'Left chest':[365,205],'Right chest':[235,205]},'Back':{'Full back':[300,245]},'Left':{'Left sleeve':[300,220]},'Right':{'Right sleeve':[300,220]}};function state(){return art[view]}function setup(){let cap=$('product').value==='Cap';let opts=cap?['Front','Back']:['Front','Back','Left','Right'];if(!opts.includes(view))view='Front';$('views').replaceChildren(...opts.map(v=>{let b=document.createElement('button');b.textContent=v;b.className=v===view?'active':'';b.onclick=()=>{view=v;setup()};return b}));$('placement').replaceChildren(...Object.keys(cap?{[view+' panel']: [300,285]}:positions[view]).map(v=>new Option(v,v)));$('size').value=state()?.size||90;draw()}function draw(){ctx.clearRect(0,0,600,600);ctx.fillStyle=$('color').value;ctx.strokeStyle='#888';ctx.lineWidth=2;let p=$('product').value;ctx.beginPath();if(p==='Cap'){ctx.ellipse(300,290,155,105,0,Math.PI,0);ctx.lineTo(455,300);ctx.quadraticCurveTo(520,360,360,360);ctx.lineTo(145,300);ctx.closePath()}else if(view==='Left'||view==='Right'){ctx.roundRect(205,95,190,420,32)}else{ctx.moveTo(220,95);ctx.lineTo(140,120);ctx.lineTo(65,p==='Hoodie'?440:235);ctx.lineTo(145,p==='Hoodie'?460:275);ctx.lineTo(180,220);ctx.lineTo(180,520);ctx.lineTo(420,520);ctx.lineTo(420,220);ctx.lineTo(455,p==='Hoodie'?460:275);ctx.lineTo(535,p==='Hoodie'?440:235);ctx.lineTo(460,120);ctx.lineTo(380,95);ctx.quadraticCurveTo(300,p==='Hoodie'?5:155,220,95);ctx.closePath()}ctx.fill();ctx.stroke();let a=state();if(a?.img){let h=a.size*a.img.height/a.img.width;ctx.drawImage(a.img,a.x-a.size/2,a.y-h/2,a.size,h)}}$('upload').onchange=()=>{let f=$('upload').files[0];if(!f)return;let v=view,r=new FileReader();r.onload=()=>{let img=new Image();img.onload=()=>{art[v]={img,original:r.result,name:f.name,x:300,y:$('product').value==='Cap'?285:245,size:90};if(view===v)draw()};img.src=r.result};r.readAsDataURL(f)};$('placement').onchange=()=>{if(state()){let p=positions[view][$('placement').value]||[300,285];[state().x,state().y]=p;draw()}};$('size').oninput=()=>{if(state()){state().size=+$('size').value;draw()}};$('color').oninput=draw;$('product').onchange=()=>{art={};setup()};function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]}c.onpointerdown=e=>{if(state()){drag=true;c.setPointerCapture(e.pointerId)}};c.onpointermove=e=>{if(drag&&state()){let [x,y]=point(e);state().x=Math.max(100,Math.min(500,x));state().y=Math.max(100,Math.min(500,y));draw()}};c.onpointerup=c.onpointercancel=()=>drag=false;$('quote').onclick=()=>{$('dialog').showModal()};$('cancel').onclick=()=>$('dialog').close();$('request').onsubmit=e=>{e.preventDefault();let old=view,items={};for(let v of Object.keys(art)){view=v;draw();let a=art[v];items[v]={filename:a.name,original:a.original,x:a.x,y:a.y,size:a.size,preview:c.toDataURL()}}view=old;draw();let data={product:$('product').value,color:$('color').value,quantity:+$('qty').value,contact:Object.fromEntries(new FormData(e.target)),artwork:items};let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let link=document.createElement('a');link.href=url;link.download='true-print-quote.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('dialog').close()};setup();</script></div><script>(()=>{const attach=()=>{const h=document.querySelector('#root header.shop-header');const m=document.querySelector('#root main.shop-home');if(!h||!m)return; m.style.display='none';const f=document.querySelector('#root footer');if(f)f.style.display='none';const brand=h.querySelector('.shop-nav-brand');if(brand)brand.href='./index.html';};new MutationObserver(attach).observe(document.documentElement,{childList:true,subtree:true});attach()})();</script></body></html>
