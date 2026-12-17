@@ -168,4 +168,12 @@ body header.shop-header .shop-nav-flow[data-highlight-active] [data-slot=navigat
 body .shop-home #hero.shop-hero{min-height:clamp(580px,72svh,780px);justify-content:center;align-items:center;gap:0;padding:64px 0!important;box-sizing:border-box}
 body .shop-home #hero .shop-hero-visual{display:none!important}
 @media(max-width:767px){body .shop-home #hero.shop-hero{min-height:clamp(480px,70svh,640px);padding:40px 0!important}}
+</style><style id="shop-mobile-card-rails">
+@media(max-width:767px){
+body .shop-home :is(.shop-product-grid,.shop-category-grid,.shop-learn-grid){
+ display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 12px)/1.5);gap:12px!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;min-width:0;width:100%;overscroll-behavior-x:contain;padding-bottom:2px;
+}
+body .shop-home :is(.shop-product-grid,.shop-category-grid,.shop-learn-grid)::-webkit-scrollbar{display:none}
+body .shop-home :is(.shop-product-grid,.shop-category-grid,.shop-learn-grid)>*{min-width:0;scroll-snap-align:start}
+}
 </style></head><body><div id="root"></div></body></html>
