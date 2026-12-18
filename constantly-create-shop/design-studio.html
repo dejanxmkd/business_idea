@@ -289,6 +289,28 @@ body footer.border-t>.shell>p>a{font:inherit;color:inherit;text-decoration:none}
 #studio-content #catalog-swatches button:focus-visible{outline:2px solid #0052ff!important;outline-offset:0!important}
 #studio-content .panel select:not([hidden]){appearance:none;-webkit-appearance:none;display:block;box-sizing:border-box;width:100%;height:44px;min-height:44px;padding:0 40px 0 12px;border:1px solid var(--border,#e5e7eb);border-radius:12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m6 8 4 4 4-4' stroke='%2364676e' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center/18px no-repeat;color:var(--foreground,#171717);text-overflow:ellipsis;cursor:pointer}
 #studio-content .panel select:not([hidden]):focus-visible{outline:2px solid #0052ff!important;outline-offset:2px}
+</style><style id="studio-artwork-gallery">
+#studio-content .studio-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#studio-content .artwork-upload-group{display:grid;min-width:0;gap:8px}
+#studio-content .artwork-upload-group [hidden]{display:none}
+#studio-content .artwork-upload-group.has-artwork .studio-upload{min-height:48px;aspect-ratio:auto;flex-direction:row;gap:8px;padding:10px 12px}
+#studio-content .artwork-upload-group.has-artwork .studio-upload svg{width:18px;height:18px}
+#studio-content .studio-upload:hover{border-color:var(--primary,#0052ff)}
+#studio-content #artwork-list{display:grid;gap:6px;max-height:250px;overflow:auto;list-style:none;padding:2px;margin:0 -2px;scroll-padding:4px}
+#studio-content #artwork-list[hidden]{display:none}
+#studio-content .artwork-row{display:flex;align-items:center;min-width:0;gap:2px;background:var(--background,#fff);border:1px solid var(--border,#e5e7eb);border-radius:12px;padding:2px}
+#studio-content .artwork-row.is-active{border-color:var(--primary,#0052ff);background:#f5f8ff}
+#studio-content .artwork-row button{height:48px;border-radius:9px;background:transparent}
+#studio-content .artwork-row .artwork-pick{display:flex;flex:1;align-items:center;gap:9px;min-width:0;padding:4px 5px;text-align:left;color:var(--foreground,#171717)}
+#studio-content .artwork-pick:disabled{cursor:default}
+#studio-content .artwork-thumb{flex:none;width:36px;height:36px;object-fit:contain;background:#fff;border:1px solid var(--border,#e5e7eb);border-radius:7px;padding:2px}
+#studio-content .artwork-details{display:grid;gap:2px;min-width:0}
+#studio-content .artwork-filename{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#studio-content .artwork-side{font-size:11px;font-weight:500;color:var(--muted-foreground,#666)}
+#studio-content .artwork-row .artwork-delete{display:grid;place-items:center;flex:none;width:44px;padding:0;color:var(--muted-foreground,#666)}
+#studio-content .artwork-delete:hover{background:#fff0ee;color:#b42318}
+#studio-content #artwork-error{color:#b42318;font-size:12px;margin:0;overflow-wrap:anywhere}
+#studio-content .preview .studio-stage{flex:none}
 </style></head><body><div id="root"></div><div id="studio-content"><main><div class="layout"><section class="panel"><label>Product<select id="product"><option value="T-Shirt">T-Shirt · Staple Tee · 5001</option><option value="Hoodie">Hoodie · Relax Hood · 5161</option><option value="Crewneck">Crewneck · Relax Crew · 5160</option><option value="Polo">Polo · Chad Polo · 5402</option><option value="Cap">Cap · Finn Cap · 1103</option></select></label><div class="studio-color-field" id="studio-color-field">
   <span id="studio-color-label" class="studio-color-label">Garment color</span>
   <input id="color" type="hidden" value="#0052ff">
@@ -310,7 +332,42 @@ body footer.border-t>.shell>p>a{font:inherit;color:inherit;text-decoration:none}
     <div class="studio-hex-row"><label for="studio-hex">HEX</label><input id="studio-hex" type="text" spellcheck="false" autocomplete="off" maxlength="7" value="#0052FF" aria-describedby="studio-hex-error"></div>
     <p id="studio-hex-error" role="status" hidden>Enter a valid 3- or 6-digit HEX color.</p>
   </div>
-</div><div id="catalog-color-field" hidden><div id="catalog-color-label">Garment color <span id="catalog-color-name" role="status"></span></div><select id="catalog-color" hidden aria-label="Garment color"></select><div id="catalog-swatches" role="group" aria-labelledby="catalog-color-label"></div></div><label>Upload artwork<span class="studio-upload"><input id="upload" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><span id="upload-name">Choose artwork</span></span></label><label>Placement<select id="placement"></select></label><label><span class="studio-size-label">Artwork size </span><input id="size" type="range" min="25" max="200" value="90"></label><div class="studio-qty"><label for="qty">Quantity</label><div class="studio-number"><input id="qty" type="number" min="1" max="999" value="12" inputmode="numeric"><div class="studio-number-arrows"><button type="button" id="qty-up" aria-label="Increase quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" id="qty-down" aria-label="Decrease quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><button class="primary" id="quote">Request a Quote</button></section><section class="preview"><div class="studio-stage"><canvas id="canvas" width="600" height="600" aria-label="Garment artwork preview"></canvas><div class="art-actions" id="art-actions" hidden><button type="button" id="smaller" aria-label="Decrease artwork size" title="Decrease size">−</button><button type="button" id="larger" aria-label="Increase artwork size" title="Increase size">+</button><button type="button" id="reset-art" title="Reset position and size">Reset</button><button type="button" id="remove-art" aria-label="Remove artwork" title="Remove artwork"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6m4-6v6"/></svg></button></div></div><div class="views" id="views"></div></section></div><div class="studio-preview-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><div><p>Our team will prepare a professional proof of your artwork before production.</p></div></div></main><dialog id="dialog"><form id="request"><h2>Request a Quote</h2><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Notes<textarea name="notes"></textarea></label><p class="note">Download your quote request package to share with True Print Shop. Online submission is not connected yet.</p><button class="primary">Download quote package</button><button type="button" id="cancel">Cancel</button></form></dialog><script>const $=id=>document.getElementById(id),c=$('canvas'),ctx=c.getContext('2d');let view='Front',art={},drag=false,selected=true,resizeStart=null;const positions={'Front':{'Center chest':[300,245],'Left chest':[365,205],'Right chest':[235,205]},'Back':{'Full back':[300,245]},'Left':{'Left sleeve':[304,211]},'Right':{'Right sleeve':[296,211]}};function syncControls(){const slider=$('size');slider.style.setProperty('--fill',((+slider.value-25)/175*100)+'%');$('color-value').textContent=$('color').value.toUpperCase();$('upload-name').textContent=state()?.name||'Choose artwork'}function state(){return art[view]}function setup(){const p=$('product').value,opts=currentViews(); for(const angle of opts)garmentImage(p,angle);let cap=p==='Cap';if(!opts.includes(view))view='Front';$('views').replaceChildren(...opts.map(v=>{let b=document.createElement('button');b.textContent=v;b.className=v===view?'active':'';b.setAttribute('aria-pressed',String(v===view));b.onclick=()=>{view=v;selected=true;setup()};return b}));$('placement').replaceChildren(...Object.keys(cap?{[view+' panel']: [300,285]}:positions[view]).map(v=>new Option(v,v)));$('size').value=state()?.size||90;draw()}const photoCatalog={"T-Shirt":{"Bright Royal":{"hex":"#164AAB","views":{"Front":"./assets/studio-catalog/t-shirt-bright-royal-front.jpg","Back":"./assets/studio-catalog/t-shirt-bright-royal-back.jpg"}},"White":{"hex":"#FFFFFF","views":{"Front":"./assets/studio-catalog/t-shirt-white-front.jpg","Back":"./assets/studio-catalog/t-shirt-white-back.jpg"}},"Black":{"hex":"#1B1B1D","views":{"Front":"./assets/studio-catalog/t-shirt-black-front.jpg","Back":"./assets/studio-catalog/t-shirt-black-back.jpg"}},"Athletic Heather":{"hex":"#B4B5B4","views":{"Front":"./assets/studio-catalog/t-shirt-athletic-heather-front.jpg","Back":"./assets/studio-catalog/t-shirt-athletic-heather-back.jpg"}},"Navy":{"hex":"#232D43","views":{"Front":"./assets/studio-catalog/t-shirt-navy-front.jpg","Back":"./assets/studio-catalog/t-shirt-navy-back.jpg"}},"Sage":{"hex":"#889280","views":{"Front":"./assets/studio-catalog/t-shirt-sage-front.jpg","Back":"./assets/studio-catalog/t-shirt-sage-back.jpg"}}},"Hoodie":{"Cobalt":{"hex":"#315BB7","views":{"Front":"./assets/studio-catalog/hoodie-cobalt-front.jpg","Back":"./assets/studio-catalog/hoodie-cobalt-back.jpg"}},"White":{"hex":"#FFFFFF","views":{"Front":"./assets/studio-catalog/hoodie-white-front.jpg","Back":"./assets/studio-catalog/hoodie-white-back.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/hoodie-black-front.jpg","Back":"./assets/studio-catalog/hoodie-black-back.jpg"}},"Athletic Heather":{"hex":"#A9A9AA","views":{"Front":"./assets/studio-catalog/hoodie-athletic-heather-front.jpg","Back":"./assets/studio-catalog/hoodie-athletic-heather-back.jpg"}},"Bone":{"hex":"#DBD2C5","views":{"Front":"./assets/studio-catalog/hoodie-bone-front.jpg","Back":"./assets/studio-catalog/hoodie-bone-back.jpg"}},"Pine Green":{"hex":"#3C5146","views":{"Front":"./assets/studio-catalog/hoodie-pine-green-front.jpg","Back":"./assets/studio-catalog/hoodie-pine-green-back.jpg"}}},"Crewneck":{"Cobalt":{"hex":"#315BB7","views":{"Front":"./assets/studio-catalog/crewneck-cobalt-front.jpg","Back":"./assets/studio-catalog/crewneck-cobalt-back.jpg"}},"Ecru":{"hex":"#DDD5C4","views":{"Front":"./assets/studio-catalog/crewneck-ecru-front.jpg","Back":"./assets/studio-catalog/crewneck-ecru-back.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/crewneck-black-front.jpg","Back":"./assets/studio-catalog/crewneck-black-back.jpg"}},"Athletic Heather":{"hex":"#A9A9AA","views":{"Front":"./assets/studio-catalog/crewneck-athletic-heather-front.jpg","Back":"./assets/studio-catalog/crewneck-athletic-heather-back.jpg"}},"Bone":{"hex":"#DBD2C5","views":{"Front":"./assets/studio-catalog/crewneck-bone-front.jpg","Back":"./assets/studio-catalog/crewneck-bone-back.jpg"}},"Pine Green":{"hex":"#3C5146","views":{"Front":"./assets/studio-catalog/crewneck-pine-green-front.jpg","Back":"./assets/studio-catalog/crewneck-pine-green-back.jpg"}}},"Polo":{"Navy":{"hex":"#262E40","views":{"Front":"./assets/studio-catalog/polo-navy-front.jpg","Back":"./assets/studio-catalog/polo-navy-back.jpg"}},"White":{"hex":"#FFFFFF","views":{"Front":"./assets/studio-catalog/polo-white-front.jpg","Back":"./assets/studio-catalog/polo-white-back.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/polo-black-front.jpg","Back":"./assets/studio-catalog/polo-black-back.jpg"}},"Athletic Heather":{"hex":"#A9A9AA","views":{"Front":"./assets/studio-catalog/polo-athletic-heather-front.jpg","Back":"./assets/studio-catalog/polo-athletic-heather-back.jpg"}},"Coal":{"hex":"#444444","views":{"Front":"./assets/studio-catalog/polo-coal-front.jpg","Back":"./assets/studio-catalog/polo-coal-back.jpg"}}},"Cap":{"Navy":{"hex":"#252834","views":{"Front":"./assets/studio-catalog/cap-navy-front.jpg","Back":"./assets/studio-catalog/cap-navy-back.jpg","Side":"./assets/studio-catalog/cap-navy-side.jpg"}},"Khaki":{"hex":"#B59A81","views":{"Front":"./assets/studio-catalog/cap-khaki-front.jpg","Back":"./assets/studio-catalog/cap-khaki-back.jpg","Side":"./assets/studio-catalog/cap-khaki-side.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/cap-black-front.jpg","Back":"./assets/studio-catalog/cap-black-back.jpg","Side":"./assets/studio-catalog/cap-black-side.jpg"}},"Pigeon Blue":{"hex":"#536982","views":{"Front":"./assets/studio-catalog/cap-pigeon-blue-front.jpg","Back":"./assets/studio-catalog/cap-pigeon-blue-back.jpg"}},"Mineral":{"hex":"#7D8077","views":{"Front":"./assets/studio-catalog/cap-mineral-front.jpg","Back":"./assets/studio-catalog/cap-mineral-back.jpg","Side":"./assets/studio-catalog/cap-mineral-side.jpg"}},"Army":{"hex":"#53583B","views":{"Front":"./assets/studio-catalog/cap-army-front.jpg","Back":"./assets/studio-catalog/cap-army-back.jpg","Side":"./assets/studio-catalog/cap-army-side.jpg"}}}};
+</div><div id="catalog-color-field" hidden><div id="catalog-color-label">Garment color <span id="catalog-color-name" role="status"></span></div><select id="catalog-color" hidden aria-label="Garment color"></select><div id="catalog-swatches" role="group" aria-labelledby="catalog-color-label"></div></div><div class="artwork-upload-group" id="artwork-upload-group"><label><span>Upload artwork</span><span class="studio-upload"><input id="upload" type="file" multiple aria-label="Upload artwork" accept="image/png,image/jpeg,image/webp,image/svg+xml"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><span id="upload-name">Choose artwork</span></span></label><ul id="artwork-list" aria-label="Uploaded artwork" hidden></ul><span class="studio-sr-only" id="artwork-status" role="status"></span><p id="artwork-error" role="alert" hidden></p></div><label>Placement<select id="placement"></select></label><label><span class="studio-size-label">Artwork size </span><input id="size" type="range" min="25" max="200" value="90"></label><div class="studio-qty"><label for="qty">Quantity</label><div class="studio-number"><input id="qty" type="number" min="1" max="999" value="12" inputmode="numeric"><div class="studio-number-arrows"><button type="button" id="qty-up" aria-label="Increase quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" id="qty-down" aria-label="Decrease quantity"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div></div></div><button class="primary" id="quote">Request a Quote</button></section><section class="preview"><div class="studio-stage"><canvas id="canvas" width="600" height="600" aria-label="Garment artwork preview"></canvas><div class="art-actions" id="art-actions" hidden><button type="button" id="smaller" aria-label="Decrease artwork size" title="Decrease size">−</button><button type="button" id="larger" aria-label="Increase artwork size" title="Increase size">+</button><button type="button" id="reset-art" title="Reset position and size">Reset</button><button type="button" id="remove-art" aria-label="Remove artwork" title="Remove artwork"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6m4-6v6"/></svg></button></div></div><div class="views" id="views"></div></section></div><div class="studio-preview-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><div><p>Our team will prepare a professional proof of your artwork before production.</p></div></div></main><dialog id="dialog"><form id="request"><h2>Request a Quote</h2><label>Name<input name="name" required></label><label>Email<input name="email" type="email" required></label><label>Notes<textarea name="notes"></textarea></label><p class="note">Download your quote request package to share with True Print Shop. Online submission is not connected yet.</p><button class="primary">Download quote package</button><button type="button" id="cancel">Cancel</button></form></dialog><script>const $=id=>document.getElementById(id),c=$('canvas'),ctx=c.getContext('2d');let view='Front',activeByView={},drag=null;
+const productArtwork=new Map();
+const artworkList=$('artwork-list'),upload=$('upload');
+const positions={'Front':{'Center chest':[300,245],'Left chest':[365,205],'Right chest':[235,205]},'Back':{'Full back':[300,245]},'Left':{'Left sleeve':[304,211]},'Right':{'Right sleeve':[296,211]}};
+function artwork(product=$('product').value){
+  if(!productArtwork.has(product))productArtwork.set(product,[]);
+  return productArtwork.get(product);
+}
+function layers(angle=view){return artwork().filter(a=>a.angle===angle)}
+function state(){return layers().find(a=>a===activeByView[view])}
+function syncControls(){
+  const slider=$('size'),a=state();
+  slider.value=a?Math.round(a.size):90;
+  slider.style.setProperty('--fill',((+slider.value-25)/175*100)+'%');
+  $('placement').value=a?.placement||$('placement').value;
+  $('color-value').textContent=$('color').value.toUpperCase();
+}
+function setup(){
+  const product=$('product').value,opts=currentViews();
+  for(const angle of opts)garmentImage(product,angle);
+  if(!opts.includes(view))view='Front';
+  $('views').replaceChildren(...opts.map(angle=>{
+    const button=document.createElement('button');
+    button.type='button';button.textContent=angle;button.className=angle===view?'active':'';
+    button.setAttribute('aria-pressed',String(angle===view));
+    button.onclick=()=>{
+      view=angle;
+      if(!state())activeByView[view]=layers().at(-1);
+      setup();$('views').querySelector('.active')?.focus();
+    };
+    return button;
+  }));
+  $('placement').replaceChildren(...Object.keys(product==='Cap'?{[view+' panel']:true}:positions[view]).map(value=>new Option(value,value)));
+  renderArtworkList();draw();
+}
+const photoCatalog={"T-Shirt":{"Bright Royal":{"hex":"#164AAB","views":{"Front":"./assets/studio-catalog/t-shirt-bright-royal-front.jpg","Back":"./assets/studio-catalog/t-shirt-bright-royal-back.jpg"}},"White":{"hex":"#FFFFFF","views":{"Front":"./assets/studio-catalog/t-shirt-white-front.jpg","Back":"./assets/studio-catalog/t-shirt-white-back.jpg"}},"Black":{"hex":"#1B1B1D","views":{"Front":"./assets/studio-catalog/t-shirt-black-front.jpg","Back":"./assets/studio-catalog/t-shirt-black-back.jpg"}},"Athletic Heather":{"hex":"#B4B5B4","views":{"Front":"./assets/studio-catalog/t-shirt-athletic-heather-front.jpg","Back":"./assets/studio-catalog/t-shirt-athletic-heather-back.jpg"}},"Navy":{"hex":"#232D43","views":{"Front":"./assets/studio-catalog/t-shirt-navy-front.jpg","Back":"./assets/studio-catalog/t-shirt-navy-back.jpg"}},"Sage":{"hex":"#889280","views":{"Front":"./assets/studio-catalog/t-shirt-sage-front.jpg","Back":"./assets/studio-catalog/t-shirt-sage-back.jpg"}}},"Hoodie":{"Cobalt":{"hex":"#315BB7","views":{"Front":"./assets/studio-catalog/hoodie-cobalt-front.jpg","Back":"./assets/studio-catalog/hoodie-cobalt-back.jpg"}},"White":{"hex":"#FFFFFF","views":{"Front":"./assets/studio-catalog/hoodie-white-front.jpg","Back":"./assets/studio-catalog/hoodie-white-back.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/hoodie-black-front.jpg","Back":"./assets/studio-catalog/hoodie-black-back.jpg"}},"Athletic Heather":{"hex":"#A9A9AA","views":{"Front":"./assets/studio-catalog/hoodie-athletic-heather-front.jpg","Back":"./assets/studio-catalog/hoodie-athletic-heather-back.jpg"}},"Bone":{"hex":"#DBD2C5","views":{"Front":"./assets/studio-catalog/hoodie-bone-front.jpg","Back":"./assets/studio-catalog/hoodie-bone-back.jpg"}},"Pine Green":{"hex":"#3C5146","views":{"Front":"./assets/studio-catalog/hoodie-pine-green-front.jpg","Back":"./assets/studio-catalog/hoodie-pine-green-back.jpg"}}},"Crewneck":{"Cobalt":{"hex":"#315BB7","views":{"Front":"./assets/studio-catalog/crewneck-cobalt-front.jpg","Back":"./assets/studio-catalog/crewneck-cobalt-back.jpg"}},"Ecru":{"hex":"#DDD5C4","views":{"Front":"./assets/studio-catalog/crewneck-ecru-front.jpg","Back":"./assets/studio-catalog/crewneck-ecru-back.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/crewneck-black-front.jpg","Back":"./assets/studio-catalog/crewneck-black-back.jpg"}},"Athletic Heather":{"hex":"#A9A9AA","views":{"Front":"./assets/studio-catalog/crewneck-athletic-heather-front.jpg","Back":"./assets/studio-catalog/crewneck-athletic-heather-back.jpg"}},"Bone":{"hex":"#DBD2C5","views":{"Front":"./assets/studio-catalog/crewneck-bone-front.jpg","Back":"./assets/studio-catalog/crewneck-bone-back.jpg"}},"Pine Green":{"hex":"#3C5146","views":{"Front":"./assets/studio-catalog/crewneck-pine-green-front.jpg","Back":"./assets/studio-catalog/crewneck-pine-green-back.jpg"}}},"Polo":{"Navy":{"hex":"#262E40","views":{"Front":"./assets/studio-catalog/polo-navy-front.jpg","Back":"./assets/studio-catalog/polo-navy-back.jpg"}},"White":{"hex":"#FFFFFF","views":{"Front":"./assets/studio-catalog/polo-white-front.jpg","Back":"./assets/studio-catalog/polo-white-back.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/polo-black-front.jpg","Back":"./assets/studio-catalog/polo-black-back.jpg"}},"Athletic Heather":{"hex":"#A9A9AA","views":{"Front":"./assets/studio-catalog/polo-athletic-heather-front.jpg","Back":"./assets/studio-catalog/polo-athletic-heather-back.jpg"}},"Coal":{"hex":"#444444","views":{"Front":"./assets/studio-catalog/polo-coal-front.jpg","Back":"./assets/studio-catalog/polo-coal-back.jpg"}}},"Cap":{"Navy":{"hex":"#252834","views":{"Front":"./assets/studio-catalog/cap-navy-front.jpg","Back":"./assets/studio-catalog/cap-navy-back.jpg","Side":"./assets/studio-catalog/cap-navy-side.jpg"}},"Khaki":{"hex":"#B59A81","views":{"Front":"./assets/studio-catalog/cap-khaki-front.jpg","Back":"./assets/studio-catalog/cap-khaki-back.jpg","Side":"./assets/studio-catalog/cap-khaki-side.jpg"}},"Black":{"hex":"#19191A","views":{"Front":"./assets/studio-catalog/cap-black-front.jpg","Back":"./assets/studio-catalog/cap-black-back.jpg","Side":"./assets/studio-catalog/cap-black-side.jpg"}},"Pigeon Blue":{"hex":"#536982","views":{"Front":"./assets/studio-catalog/cap-pigeon-blue-front.jpg","Back":"./assets/studio-catalog/cap-pigeon-blue-back.jpg"}},"Mineral":{"hex":"#7D8077","views":{"Front":"./assets/studio-catalog/cap-mineral-front.jpg","Back":"./assets/studio-catalog/cap-mineral-back.jpg","Side":"./assets/studio-catalog/cap-mineral-side.jpg"}},"Army":{"hex":"#53583B","views":{"Front":"./assets/studio-catalog/cap-army-front.jpg","Back":"./assets/studio-catalog/cap-army-back.jpg","Side":"./assets/studio-catalog/cap-army-side.jpg"}}}};
 const usingPhotos=()=>Boolean(photoCatalog[$('product').value]);
 const photoVariant=()=>photoCatalog[$('product').value]?.[$('catalog-color').value];
 const currentViews=()=>Object.keys(photoVariant()?.views||{Front:1,Back:1,Left:1,Right:1});
@@ -337,7 +394,6 @@ function configureProduct(){
 }
 $('catalog-color').onchange=()=>{
  $('color').value=photoVariant().hex;syncCatalogSwatches();
- for(const angle of Object.keys(art))if(!currentViews().includes(angle))delete art[angle];
  setup();
 };
 const garmentKeys={'T-Shirt':'tee','Hoodie':'hoodie','Cap':'cap'};
@@ -410,7 +466,196 @@ function paintGarment(){
   ctx.save();ctx.shadowColor='#14182124';ctx.shadowBlur=15;ctx.shadowOffsetY=7;
   ctx.drawImage(tintCanvas,0,0);ctx.restore();
 }
-function draw(){syncControls();$('art-actions').hidden=!state()||!selected;ctx.clearRect(0,0,600,600);paintGarment();let a=state();if(a?.img){let h=a.size*a.img.height/a.img.width;ctx.drawImage(a.img,a.x-a.size/2,a.y-h/2,a.size,h);if(selected){ctx.strokeStyle='#0052ff';ctx.lineWidth=1.5;ctx.strokeRect(a.x-a.size/2,a.y-h/2,a.size,h);for(const [x,y] of [[a.x-a.size/2,a.y-h/2],[a.x+a.size/2,a.y-h/2],[a.x-a.size/2,a.y+h/2],[a.x+a.size/2,a.y+h/2]]){ctx.fillStyle='#fff';ctx.fillRect(x-4,y-4,8,8);ctx.strokeRect(x-4,y-4,8,8)}const t=$('art-actions');t.style.left=(a.x/6)+'%';t.style.top=(Math.max(0,a.y-h/2)/6)+'%'}}}$('upload').onchange=()=>{let f=$('upload').files[0];if(!f)return;let v=view,p=$('product').value,[x,y]=garmentAnchor(),r=new FileReader();r.onload=()=>{let img=new Image();img.onload=()=>{if(p!==$('product').value)return;selected=true;art[v]={img,original:r.result,name:f.name,x,y,size:90};if(view===v)draw()};img.src=r.result};r.readAsDataURL(f)};$('placement').onchange=()=>{if(state()){let p=garmentAnchor();[state().x,state().y]=p;draw()}};$('size').oninput=()=>{syncControls();if(state()){state().size=+$('size').value;draw()}};$('color').oninput=draw;$('product').onchange=()=>{if(!$('studio-color-field').hidden)renderHex=$('color').value;art={};configureProduct();setup()};function point(e){let r=c.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height]}c.onpointerdown=e=>{let a=state();if(!a)return;let [x,y]=point(e),h=a.size*a.img.height/a.img.width;let dx=x-a.x,dy=y-a.y;selected=Math.abs(dx)<=a.size/2+12&&Math.abs(dy)<=h/2+12;if(selected){resizeStart=Math.abs(Math.abs(dx)-a.size/2)<12&&Math.abs(Math.abs(dy)-h/2)<12?{size:a.size,d:Math.hypot(dx,dy)}:null;drag={dx,dy};c.setPointerCapture(e.pointerId)}draw()};c.onpointermove=e=>{if(drag&&state()){let [x,y]=point(e),a=state();if(resizeStart){a.size=Math.max(25,Math.min(200,resizeStart.size*Math.hypot(x-a.x,y-a.y)/Math.max(1,resizeStart.d)));$('size').value=Math.round(a.size)}else{a.x=Math.max(100,Math.min(500,x-drag.dx));a.y=Math.max(100,Math.min(500,y-drag.dy))}draw()}};c.onpointerup=c.onpointercancel=()=>{drag=false;resizeStart=null};$('quote').onclick=()=>{$('dialog').showModal()};$('cancel').onclick=()=>$('dialog').close();$('request').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button.primary');button.disabled=true;const ready=await Promise.all(Object.keys(art).map(v=>garmentImage($('product').value,v).ready));button.disabled=false;if(ready.includes(false)){alert('Reload the studio to restore the product preview before downloading.');return}if(!$('dialog').open)return;let old=view,oldSelected=selected,items={};selected=false;for(let v of Object.keys(art)){view=v;draw();let a=art[v];items[v]={filename:a.name,original:a.original,x:a.x,y:a.y,size:a.size,preview:c.toDataURL()}}view=old;selected=oldSelected;draw();let data={product:$('product').value,color:$('color').value,...(photoVariant()?{garmentColor:$('catalog-color').value}:{}),quantity:+$('qty').value,contact:Object.fromEntries(new FormData(form)),artwork:items};let url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));let link=document.createElement('a');link.href=url;link.download='true-print-quote.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('dialog').close()};$('qty-up').onclick=()=>{$('qty').value=Math.min(999,Math.max(1,Math.floor(+$('qty').value||1))+1)};$('qty-down').onclick=()=>{$('qty').value=Math.max(1,Math.min(999,Math.floor(+$('qty').value||1))-1)};$('qty').onblur=()=>{$('qty').value=Math.max(1,Math.min(999,Math.floor(+$('qty').value||1)))};$('smaller').onclick=()=>resizeArt(-10);$('larger').onclick=()=>resizeArt(10);function resizeArt(delta){if(!state())return;state().size=Math.max(25,Math.min(200,state().size+delta));$('size').value=state().size;draw()}$('reset-art').onclick=()=>{if(!state())return;let p=garmentAnchor();[state().x,state().y]=p;state().size=90;$('size').value=90;draw()};$('remove-art').onclick=()=>{delete art[view];$('upload').value='';$('size').value=90;draw()};setup();
+function renderArtworkList(){
+  const entries=artwork(),visible=currentViews();
+  artworkList.hidden=!entries.length;
+  $('artwork-upload-group').classList.toggle('has-artwork',!!entries.length);
+  $('upload-name').textContent=entries.length?'Add more artwork':'Choose artwork';
+  artworkList.replaceChildren(...entries.map(a=>{
+    const row=document.createElement('li');row.className='artwork-row';
+    const pick=document.createElement('button');pick.type='button';pick.className='artwork-pick';
+    pick.disabled=!visible.includes(a.angle);
+    pick.setAttribute('aria-label','Select '+a.name+' on '+a.angle.toLowerCase());
+    const thumb=document.createElement('img');thumb.className='artwork-thumb';thumb.alt='';thumb.src=a.original;
+    const details=document.createElement('span');details.className='artwork-details';
+    const name=document.createElement('span');name.className='artwork-filename';name.textContent=a.name;name.title=a.name;
+    const angle=document.createElement('span');angle.className='artwork-side';angle.textContent=a.angle+(pick.disabled?' · unavailable in this color':'');
+    details.append(name,angle);pick.append(thumb,details);
+    pick.onclick=()=>{
+      const nextView=a.angle!==view;
+      view=a.angle;activeByView[view]=a;
+      if(nextView){setup();artworkList.children[entries.indexOf(a)]?.querySelector('.artwork-pick')?.focus()}
+      else {syncArtworkSelection();draw()}
+    };
+    const remove=document.createElement('button');remove.type='button';remove.className='artwork-delete';
+    remove.setAttribute('aria-label','Remove '+a.name);remove.title='Remove artwork';
+    remove.append($('remove-art').querySelector('svg').cloneNode(true));
+    remove.onclick=()=>removeArtwork(a,true);
+    row.append(pick,remove);return row;
+  }));
+  syncArtworkSelection();
+}
+function syncArtworkSelection(){
+  const active=state();
+  artwork().forEach((a,i)=>{
+    const row=artworkList.children[i];
+    row?.classList.toggle('is-active',a===active);
+    row?.querySelector('.artwork-pick').setAttribute('aria-pressed',String(a===active));
+  });
+  const a=state();
+  $('remove-art').setAttribute('aria-label',a?'Remove '+a.name+' from mockup':'Remove artwork from mockup');
+}
+function removeArtwork(a,fromList){
+  const entries=artwork(),index=entries.indexOf(a);
+  if(index<0)return;
+  entries.splice(index,1);
+  if(activeByView[a.angle]===a)activeByView[a.angle]=layers(a.angle).at(-1);
+  renderArtworkList();draw();
+  $('artwork-status').textContent=a.name+' removed.';
+  if(fromList)(artworkList.children[Math.min(index,entries.length-1)]?.querySelector('.artwork-delete')||upload).focus();
+  else if(state())$('remove-art').focus();
+  else $('views').querySelector('.active')?.focus();
+}
+function bounds(a){
+  const h=a.size*a.img.height/a.img.width;
+  return {x:a.x-a.size/2,y:a.y-h/2,w:a.size,h};
+}
+function draw(){
+  syncControls();
+  const a=state(),toolbar=$('art-actions');
+  toolbar.hidden=!a;
+  ctx.clearRect(0,0,600,600);paintGarment();
+  for(const layer of layers()){
+    const b=bounds(layer);
+    ctx.drawImage(layer.img,b.x,b.y,b.w,b.h);
+  }
+  if(!a)return;
+  const {x,y,w,h}=bounds(a);
+  ctx.strokeStyle='#0052ff';ctx.lineWidth=1.5;ctx.strokeRect(x,y,w,h);
+  for(const [cx,cy] of [[x,y],[x+w,y],[x,y+h],[x+w,y+h]]){
+    ctx.fillStyle='#fff';ctx.fillRect(cx-4,cy-4,8,8);ctx.strokeRect(cx-4,cy-4,8,8);
+  }
+  toolbar.style.left='clamp(70px, '+a.x/6+'%, calc(100% - 70px))';
+  toolbar.style.top=Math.max(54,c.clientHeight*y/600)+'px';
+}
+function readArtwork(file){
+  return new Promise(resolve=>{
+    if(!/\.(png|jpe?g|webp|svg)$/i.test(file.name)){resolve(null);return}
+    const reader=new FileReader();
+    reader.onerror=reader.onabort=()=>resolve(null);
+    reader.onload=()=>{
+      const img=new Image();
+      img.onerror=()=>resolve(null);
+      img.onload=()=>resolve(img.naturalWidth&&img.naturalHeight?{img,original:reader.result,name:file.name}:null);
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+let uploadQueue=Promise.resolve();
+upload.onchange=()=>{
+  const files=Array.from(upload.files);
+  upload.value='';
+  if(!files.length)return;
+  const product=$('product').value,angle=view,placement=$('placement').value,anchor=garmentAnchor();
+  uploadQueue=uploadQueue.then(async ()=>{
+    const results=await Promise.all(files.map(readArtwork));
+    const entries=artwork(product);
+    let offset=entries.filter(a=>a.angle===angle).length;
+    const added=results.filter(Boolean).map(result=>{
+      const index=offset++;
+      const step=18*Math.ceil(index/2)*(index%2?1:-1);
+      return {...result,angle,placement,x:Math.max(100,Math.min(500,anchor[0]+step)),y:Math.min(460,anchor[1]+18*index),size:90};
+    });
+    entries.push(...added);
+    if(product!==$('product').value)return;
+    if(added.length&&view===angle)activeByView[angle]=added[0];
+    const error=$('artwork-error');
+    error.hidden=added.length===files.length;
+    error.textContent=error.hidden?'':'Could not open '+files.filter((f,i)=>!results[i]).map(f=>f.name).join(', ')+'. Choose a PNG, JPG, WebP or SVG image.';
+    if(added.length)$('artwork-status').textContent=added.length+' '+(added.length===1?'image':'images')+' added.';
+    renderArtworkList();draw();
+  });
+};
+$('placement').onchange=()=>{
+  const a=state();
+  if(!a)return;
+  a.placement=$('placement').value;[a.x,a.y]=garmentAnchor();draw();
+};
+$('size').oninput=()=>{
+  if(state()){state().size=+$('size').value;draw()}
+  else $('size').style.setProperty('--fill',((+$('size').value-25)/175*100)+'%');
+};
+$('color').oninput=draw;
+$('product').onchange=()=>{
+  if(!$('studio-color-field').hidden)renderHex=$('color').value;
+  activeByView={};$('artwork-error').hidden=true;configureProduct();
+  activeByView[view]=layers().at(-1);setup();
+};
+function point(e){
+  const r=c.getBoundingClientRect();return [(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height];
+}
+function corner(a,x,y){const b=bounds(a);return Math.abs(Math.abs(x-a.x)-b.w/2)<10&&Math.abs(Math.abs(y-a.y)-b.h/2)<10}
+c.onpointerdown=e=>{
+  if(e.button!==0||drag)return;
+  const [x,y]=point(e),active=state();
+  const layer=active&&corner(active,x,y)?active:layers().reverse().find(a=>{
+    const b=bounds(a);return x>=b.x-8&&x<=b.x+b.w+8&&y>=b.y-8&&y<=b.y+b.h+8;
+  });
+  activeByView[view]=layer;
+  if(layer){
+    const dx=x-layer.x,dy=y-layer.y;
+    drag={layer,id:e.pointerId,dx,dy,resize:corner(layer,x,y),size:layer.size,distance:Math.hypot(dx,dy)};
+    c.setPointerCapture(e.pointerId);
+  }
+  syncArtworkSelection();draw();
+};
+c.onpointermove=e=>{
+  if(!drag||drag.id!==e.pointerId||state()!==drag.layer)return;
+  const [x,y]=point(e),a=drag.layer;
+  if(drag.resize)a.size=Math.max(25,Math.min(200,drag.size*Math.hypot(x-a.x,y-a.y)/Math.max(1,drag.distance)));
+  else {
+    a.x=Math.max(100,Math.min(500,x-drag.dx));
+    a.y=Math.max(100,Math.min(500,y-drag.dy));
+  }
+  draw();
+};
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(drag?.id===e.pointerId)drag=null};
+$('quote').onclick=()=>$('dialog').showModal();
+$('cancel').onclick=()=>$('dialog').close();
+$('request').onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.currentTarget,button=form.querySelector('button.primary'),product=$('product').value;
+  const angles=currentViews().filter(angle=>layers(angle).length);
+  button.disabled=true;
+  const ready=await Promise.all(angles.map(angle=>garmentImage(product,angle).ready));
+  button.disabled=false;
+  if(ready.includes(false)){alert('Reload the studio to restore the product preview before downloading.');return}
+  if(!$('dialog').open)return;
+  const old=view,selected=activeByView,items={};
+  activeByView={};
+  try{
+    for(const angle of angles){
+      view=angle;draw();
+      const specs=layers().map(a=>({filename:a.name,original:a.original,x:a.x,y:a.y,size:a.size,placement:a.placement}));
+      items[angle]={...specs[0],preview:c.toDataURL(),...(specs.length>1?{layers:specs}:{})};
+    }
+  }finally{view=old;activeByView=selected;draw()}
+  const data={product,color:$('color').value,...(photoVariant()?{garmentColor:$('catalog-color').value}:{}),quantity:+$('qty').value,contact:Object.fromEntries(new FormData(form)),artwork:items};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;link.download='true-print-quote.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);$('dialog').close();
+};
+$('qty-up').onclick=()=>{$('qty').value=Math.min(999,Math.max(1,Math.floor(+$('qty').value||1))+1)};
+$('qty-down').onclick=()=>{$('qty').value=Math.max(1,Math.min(999,Math.floor(+$('qty').value||1))-1)};
+$('qty').onblur=()=>{$('qty').value=Math.max(1,Math.min(999,Math.floor(+$('qty').value||1)))};
+function resizeArt(delta){const a=state();if(a){a.size=Math.max(25,Math.min(200,a.size+delta));draw()}}
+$('smaller').onclick=()=>resizeArt(-10);
+$('larger').onclick=()=>resizeArt(10);
+$('reset-art').onclick=()=>{const a=state();if(a){[a.x,a.y]=garmentAnchor();a.size=90;draw()}};
+$('remove-art').onclick=()=>{const a=state();if(a)removeArtwork(a,false)};
+new ResizeObserver(draw).observe(c);
+setup();
 (()=>{
   const field=$('studio-color-field'), input=$('color'), button=$('studio-color-trigger'), pop=$('studio-color-popover');
   const hex=$('studio-hex'), error=$('studio-hex-error'), hue=$('studio-color-hue'), square=$('studio-color-square');
